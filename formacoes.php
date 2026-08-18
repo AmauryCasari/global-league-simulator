@@ -1,0 +1,105 @@
+<?php
+/* =====================================================================
+   TELA DAS FORMACOES DOS TIMES (Figura 20)
+   Comparacao lado a lado dos dois times antes do apito inicial,
+   com o botao "Simular" que chama o motor de simulacao (RF5).
+   ===================================================================== */
+
+require_once __DIR__ . '/php/includes/protege.php';
+require_once __DIR__ . '/php/includes/campo.php';
+require_once __DIR__ . '/php/simulacao/preparar_partida.php';
+
+$partida = prepararTimesDaPartida();
+
+if ($partida === null) {
+
+    $modo = $_SESSION['modo_jogo'] ?? '';
+
+    /* Caso mais comum: o usuario apertou "voltar" DEPOIS que a partida ja
+       foi simulada (a simulacao limpa o adversario da sessao). Isso nao e
+       erro dele, entao nao faz sentido mostrar "escalacao incompleta" --
+       so avisamos que aquela partida acabou e levamos para onde da para
+       comecar outra, sem precisar refazer tudo. */
+    if (empty($_SESSION['adversario_escolhido'])) {
+        definirAvisoTexto(
+            'Essa partida já foi simulada. Escolha um adversário para jogar de novo.', 'erro');
+        irPara($modo === 'Meu Time'
+            ? 'meu_time.php'
+            : (!empty($_SESSION['time_escolhido']) ? 'mundo_adversario.php' : 'mundo_time.php'));
+    }
+
+    // Aqui sim e escalacao incompleta de verdade
+    definirAviso('Msg3', 'erro');       // "Escalação incompleta ou parâmetros ausentes"
+    irPara($modo === 'Meu Time' ? 'gerenciar_time.php' : 'mundo_time.php');
+}
+
+$mandante  = $partida['mandante'];
+$visitante = $partida['visitante'];
+
+$tituloPagina  = 'Formações';
+$mostrarVoltar = $partida['modo'] === 'Meu Time' ? 'meu_time.php' : 'escalacao.php';
+require __DIR__ . '/php/includes/cabecalho.php';
+
+/** Mostra a coluna de um time (escudo, nome, tatica, campo e titulares). */
+function colunaDoTime(array $time): void
+{
+    ?>
+    <div class="lado-time">
+        <img src="<?= h(caminhoEscudo($time['escudo'])) ?>" alt="Escudo"
+             style="width:56px;height:56px;object-fit:contain"
+             onerror="this.style.display='none'">
+
+        <div class="nome-grande"><?= h($time['nome']) ?></div>
+        <div class="subtitulo" style="margin:0">
+            <?= h($time['esquema']) ?> &middot; <?= h($time['estilo']) ?>
+        </div>
+        <div style="color:var(--azul-claro);font-weight:700;font-size:14px;margin:6px 0 12px">
+            Força média: <?= mediaForca($time['titulares']) ?>
+        </div>
+
+        <?php
+        // Reindexa os titulares na ordem das vagas do esquema para desenhar o campo
+        desenharCampo($time['esquema'], array_values($time['titulares']), false, $time['cor']);
+        ?>
+
+        <ul class="lista-titulares">
+            <?php foreach (array_values($time['titulares']) as $i => $jogador): ?>
+                <li>
+                    <span>
+                        <span class="lp">
+                            <?= (int) ($i + 1) ?> · <?= h($jogador['vaga']['pos'] ?? $jogador['posicao']) ?>
+                        </span>
+                        <?= h($jogador['nome']) ?>
+                    </span>
+                    <span><?= htmlForcaTitular($jogador) ?></span>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+    <?php
+}
+?>
+
+<h1>Formações</h1>
+<p class="subtitulo">
+    <?= $partida['tipo'] === 'Amistoso'
+        ? 'Partida amistosa — este jogo não dá moedas.'
+        : 'Partida competitiva — você ganha moedas conforme o resultado.' ?>
+</p>
+
+<div class="caixa">
+    <div class="confronto">
+        <?php colunaDoTime($mandante); ?>
+        <div class="versus">X</div>
+        <?php colunaDoTime($visitante); ?>
+    </div>
+</div>
+
+<form method="post" action="partida.php">
+    <?php campoCsrf(); ?>
+    <button type="submit" class="botao botao-largo" style="font-size:18px;padding:16px">
+        SIMULAR PARTIDA
+    </button>
+</form>
+
+<?php require __DIR__ . '/php/includes/rodape.php'; ?>

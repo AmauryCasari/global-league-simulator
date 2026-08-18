@@ -1,0 +1,712 @@
+<?php
+/* =====================================================================
+   FUNCOES AUXILIARES E CONSTANTES DO SISTEMA
+   Aqui ficam as coisas usadas em varias telas: mensagens do TCC,
+   regra de raridade, esquemas taticos, estilos de jogo e helpers.
+   ===================================================================== */
+
+require_once __DIR__ . '/conexao.php';
+
+/* ---------------------------------------------------------------------
+   MENSAGENS DO SISTEMA (Msg1 a Msg14)
+   Sao EXATAMENTE as mensagens definidas no TCC.
+   Cada uma tem versao de sucesso ('ok') e de erro ('erro').
+   --------------------------------------------------------------------- */
+const MENSAGENS = [
+    'Msg1'  => ['ok' => 'Usuário cadastrado com sucesso',
+                'erro' => 'E-mail já cadastrado no sistema'],
+    'Msg2'  => ['ok' => 'Login efetuado com sucesso',
+                'erro' => 'E-mail ou senha incorretos'],
+    'Msg3'  => ['ok' => 'Tática e escalação definidas com sucesso',
+                'erro' => 'Escalação incompleta ou parâmetros ausentes'],
+    'Msg4'  => ['ok' => 'Histórico de partidas exibido em tela',
+                'erro' => 'Nenhum histórico de partida encontrado'],
+    'Msg5'  => ['ok' => 'Simulação concluída com sucesso',
+                'erro' => 'Falha ao processar a simulação'],
+    'Msg6'  => ['ok' => 'Vitrine de pacotes da loja exibida em tela',
+                'erro' => 'Loja indisponível no momento'],
+    'Msg7'  => ['ok' => 'Compra realizada com sucesso',
+                'erro' => 'Saldo de moedas virtuais insuficiente'],
+    'Msg8'  => ['ok' => 'Coleção de jogadores exibida em tela',
+                'erro' => 'Coleção vazia'],
+    'Msg9'  => ['ok' => 'Modo de jogo selecionado com sucesso',
+                'erro' => 'Times pré-cadastrados indisponíveis no momento'],
+    'Msg10' => ['ok' => 'Time definido com sucesso para a partida',
+                'erro' => 'Erro ao carregar as equipes'],
+    'Msg11' => ['ok' => 'Dados do perfil alterados com sucesso',
+                'erro' => 'E-mail já em uso por outro usuário'],
+    'Msg12' => ['ok' => 'Adversário de amistoso definido com sucesso',
+                'erro' => 'Erro ao carregar as equipes adversárias'],
+    'Msg13' => ['ok' => 'Identidade do time definida com sucesso',
+                'erro' => "Ação restrita ao modo 'Meu Time'"],
+    'Msg14' => ['ok' => 'Partida encontrada com sucesso',
+                'erro' => 'Erro ao escolher adversário para o seu time'],
+];
+
+/**
+ * Pega o texto de uma mensagem do TCC.
+ * Exemplo: msg('Msg1', 'erro') devolve "E-mail já cadastrado no sistema".
+ */
+function msg(string $codigo, string $tipo = 'ok'): string
+{
+    return MENSAGENS[$codigo][$tipo] ?? '';
+}
+
+/* ---------------------------------------------------------------------
+   MENSAGENS "FLASH": guardam um aviso na sessao para mostrar na
+   proxima tela (depois de um redirecionamento).
+   --------------------------------------------------------------------- */
+
+/** Guarda a mensagem para ser exibida na proxima pagina. */
+function definirAviso(string $codigo, string $tipo = 'ok'): void
+{
+    $_SESSION['aviso'] = ['texto' => msg($codigo, $tipo), 'tipo' => $tipo];
+}
+
+/** Guarda um texto livre (usado em validacoes simples de formulario). */
+function definirAvisoTexto(string $texto, string $tipo = 'erro'): void
+{
+    $_SESSION['aviso'] = ['texto' => $texto, 'tipo' => $tipo];
+}
+
+/** Mostra e apaga a mensagem guardada. Chamado dentro do cabecalho. */
+function exibirAviso(): void
+{
+    if (empty($_SESSION['aviso'])) {
+        return;
+    }
+    $aviso = $_SESSION['aviso'];
+    unset($_SESSION['aviso']);           // some depois de exibida uma vez
+    $classe = ($aviso['tipo'] === 'ok') ? 'aviso-ok' : 'aviso-erro';
+    echo '<div class="aviso ' . $classe . '">' . h($aviso['texto']) . '</div>';
+}
+
+/* ---------------------------------------------------------------------
+   SEGURANCA (RNF01)
+   --------------------------------------------------------------------- */
+
+/**
+ * Escapa texto antes de imprimir no HTML.
+ * Evita que alguem cadastre um nome com <script> e quebre a pagina (XSS).
+ */
+function h(?string $texto): string
+{
+    return htmlspecialchars((string) $texto, ENT_QUOTES, 'UTF-8');
+}
+
+/**
+ * Inicia a sessao com opcoes mais seguras.
+ * Deve ser a PRIMEIRA coisa chamada em toda pagina.
+ */
+function iniciarSessao(): void
+{
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        return;
+    }
+    session_set_cookie_params([
+        'httponly' => true,   // o cookie nao pode ser lido por JavaScript
+        'samesite' => 'Lax',  // reduz risco de CSRF
+        'path'     => '/',
+    ]);
+    session_start();
+}
+
+/**
+ * Gera / devolve o token CSRF da sessao.
+ * Ele e colocado escondido nos formularios e conferido no envio, para
+ * garantir que o formulario saiu mesmo do nosso site.
+ */
+function tokenCsrf(): string
+{
+    if (empty($_SESSION['csrf'])) {
+        $_SESSION['csrf'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf'];
+}
+
+/** Imprime o campo escondido com o token CSRF dentro de um <form>. */
+function campoCsrf(): void
+{
+    echo '<input type="hidden" name="csrf" value="' . h(tokenCsrf()) . '">';
+}
+
+/** Confere o token CSRF enviado pelo formulario. */
+function validarCsrf(): bool
+{
+    return isset($_POST['csrf'], $_SESSION['csrf'])
+        && hash_equals($_SESSION['csrf'], $_POST['csrf']);
+}
+
+/** Redireciona para outra pagina e para a execucao. */
+function irPara(string $pagina): void
+{
+    header('Location: ' . $pagina);
+    exit;
+}
+
+/* ---------------------------------------------------------------------
+   USUARIO LOGADO
+   --------------------------------------------------------------------- */
+
+/** Diz se existe alguem logado na sessao. */
+function estaLogado(): bool
+{
+    return !empty($_SESSION['id_usuario']);
+}
+
+/** Devolve o id do usuario logado (ou 0). */
+function idUsuario(): int
+{
+    return (int) ($_SESSION['id_usuario'] ?? 0);
+}
+
+/**
+ * Valida o endereço de imagem digitado no campo "Foto de perfil".
+ * Se vazio, devolve null (usuario nao quer alterar/definir foto).
+ * Se invalido, guarda o aviso de erro e redireciona de volta para
+ * $paginaVolta (mesmo padrao usado nas validacoes do TCC).
+ */
+function validarUrlFoto(string $valor, string $paginaVolta): ?string
+{
+    $valor = trim($valor);
+    if ($valor === '') {
+        return null;
+    }
+    if (!filter_var($valor, FILTER_VALIDATE_URL) || !str_starts_with($valor, 'http')) {
+        definirAvisoTexto('Digite um endereço de imagem válido (começando com http:// ou https://).', 'erro');
+        irPara($paginaVolta);
+    }
+    return $valor;
+}
+
+/**
+ * Caminho da foto de um usuario, pronto para usar num <img src="...">.
+ * Times reais/clubes guardam um nome de arquivo local ("avatar.png") ou
+ * um endereco completo da internet ("https://..."), digitado pelo
+ * usuario -- mesma ideia usada em caminhoEscudo().
+ */
+function caminhoFotoPerfil(?array $usuario): string
+{
+    $foto = trim((string) ($usuario['foto_perfil'] ?? ''));
+    if ($foto === '') {
+        return 'img/avatar.png';
+    }
+    if (str_starts_with($foto, 'http://') || str_starts_with($foto, 'https://')) {
+        return $foto;
+    }
+    $caminho = 'img/' . $foto;
+    return is_file(__DIR__ . '/../../' . $caminho) ? $caminho : 'img/avatar.png';
+}
+
+/** Busca no banco os dados atualizados do usuario logado. */
+function usuarioAtual(): ?array
+{
+    if (!estaLogado()) {
+        return null;
+    }
+    $sql = conectar()->prepare(
+        'SELECT id_usuario, nome_usuario, email, foto_perfil, saldo_moedas, data_cadastro
+         FROM usuario WHERE id_usuario = ?'
+    );
+    $sql->execute([idUsuario()]);
+    $usuario = $sql->fetch();
+    return $usuario ?: null;
+}
+
+/** Saldo de moedas do usuario logado. */
+function saldoUsuario(): int
+{
+    $sql = conectar()->prepare('SELECT saldo_moedas FROM usuario WHERE id_usuario = ?');
+    $sql->execute([idUsuario()]);
+    return (int) $sql->fetchColumn();
+}
+
+/* ---------------------------------------------------------------------
+   RARIDADE DAS CARTAS
+   Regra do TCC: >=85 Lendario | 78-84 Epico | 73-77 Raro | <73 Comum
+   --------------------------------------------------------------------- */
+function definirRaridade(int $forca): string
+{
+    if ($forca >= 85) return 'Lendario';
+    if ($forca >= 78) return 'Epico';
+    if ($forca >= 73) return 'Raro';
+    return 'Comum';
+}
+
+/** Classe CSS que pinta a borda/selo da carta conforme a raridade. */
+function classeRaridade(string $raridade): string
+{
+    return 'r-' . strtolower($raridade);
+}
+
+/* ---------------------------------------------------------------------
+   ESQUEMAS TATICOS
+   Cada esquema define as 11 vagas (posicao + coordenadas x/y em % para
+   desenhar o jogador no campo) e um ajuste de ataque/defesa.
+   --------------------------------------------------------------------- */
+const ESQUEMAS = [
+    '4-4-2' => [
+        'ajuste' => ['ataque' => 0, 'defesa' => 0, 'posse' => 0],
+        'vagas'  => [
+            ['pos' => 'GOL', 'x' => 50, 'y' => 90],
+            ['pos' => 'LE',  'x' => 14, 'y' => 73], ['pos' => 'ZAG', 'x' => 38, 'y' => 78],
+            ['pos' => 'ZAG', 'x' => 62, 'y' => 78], ['pos' => 'LD',  'x' => 86, 'y' => 73],
+            ['pos' => 'PE',  'x' => 14, 'y' => 50], ['pos' => 'MC',  'x' => 38, 'y' => 53],
+            ['pos' => 'MC',  'x' => 62, 'y' => 53], ['pos' => 'PD',  'x' => 86, 'y' => 50],
+            ['pos' => 'ATA', 'x' => 38, 'y' => 22], ['pos' => 'ATA', 'x' => 62, 'y' => 22],
+        ],
+    ],
+    '4-3-3' => [
+        'ajuste' => ['ataque' => 5, 'defesa' => -3, 'posse' => 2],
+        'vagas'  => [
+            ['pos' => 'GOL', 'x' => 50, 'y' => 90],
+            ['pos' => 'LE',  'x' => 14, 'y' => 73], ['pos' => 'ZAG', 'x' => 38, 'y' => 78],
+            ['pos' => 'ZAG', 'x' => 62, 'y' => 78], ['pos' => 'LD',  'x' => 86, 'y' => 73],
+            ['pos' => 'VOL', 'x' => 50, 'y' => 62], ['pos' => 'MC',  'x' => 27, 'y' => 48],
+            ['pos' => 'MC',  'x' => 73, 'y' => 48],
+            ['pos' => 'PE',  'x' => 17, 'y' => 24], ['pos' => 'ATA', 'x' => 50, 'y' => 17],
+            ['pos' => 'PD',  'x' => 83, 'y' => 24],
+        ],
+    ],
+    '4-2-3-1' => [
+        'ajuste' => ['ataque' => 3, 'defesa' => 2, 'posse' => 4],
+        'vagas'  => [
+            ['pos' => 'GOL', 'x' => 50, 'y' => 90],
+            ['pos' => 'LE',  'x' => 14, 'y' => 73], ['pos' => 'ZAG', 'x' => 38, 'y' => 78],
+            ['pos' => 'ZAG', 'x' => 62, 'y' => 78], ['pos' => 'LD',  'x' => 86, 'y' => 73],
+            ['pos' => 'VOL', 'x' => 36, 'y' => 60], ['pos' => 'VOL', 'x' => 64, 'y' => 60],
+            ['pos' => 'PE',  'x' => 17, 'y' => 40], ['pos' => 'MC',  'x' => 50, 'y' => 42],
+            ['pos' => 'PD',  'x' => 83, 'y' => 40],
+            ['pos' => 'ATA', 'x' => 50, 'y' => 16],
+        ],
+    ],
+    '3-5-2' => [
+        'ajuste' => ['ataque' => 4, 'defesa' => -5, 'posse' => 6],
+        'vagas'  => [
+            ['pos' => 'GOL', 'x' => 50, 'y' => 90],
+            ['pos' => 'ZAG', 'x' => 30, 'y' => 78], ['pos' => 'ZAG', 'x' => 50, 'y' => 80],
+            ['pos' => 'ZAG', 'x' => 70, 'y' => 78],
+            ['pos' => 'LE',  'x' => 11, 'y' => 55], ['pos' => 'MC',  'x' => 32, 'y' => 47],
+            ['pos' => 'VOL', 'x' => 50, 'y' => 61], ['pos' => 'MC',  'x' => 68, 'y' => 47],
+            ['pos' => 'LD',  'x' => 89, 'y' => 55],
+            ['pos' => 'ATA', 'x' => 38, 'y' => 20], ['pos' => 'ATA', 'x' => 62, 'y' => 20],
+        ],
+    ],
+    '5-3-2' => [
+        'ajuste' => ['ataque' => -5, 'defesa' => 8, 'posse' => -4],
+        'vagas'  => [
+            ['pos' => 'GOL', 'x' => 50, 'y' => 90],
+            ['pos' => 'LE',  'x' => 10, 'y' => 66], ['pos' => 'ZAG', 'x' => 30, 'y' => 80],
+            ['pos' => 'ZAG', 'x' => 50, 'y' => 82], ['pos' => 'ZAG', 'x' => 70, 'y' => 80],
+            ['pos' => 'LD',  'x' => 90, 'y' => 66],
+            ['pos' => 'MC',  'x' => 28, 'y' => 46], ['pos' => 'VOL', 'x' => 50, 'y' => 57],
+            ['pos' => 'MC',  'x' => 72, 'y' => 46],
+            ['pos' => 'ATA', 'x' => 38, 'y' => 20], ['pos' => 'ATA', 'x' => 62, 'y' => 20],
+        ],
+    ],
+];
+
+/* ---------------------------------------------------------------------
+   ESTILOS DE JOGO
+   Ajustes percentuais aplicados na forca de ataque e defesa.
+   --------------------------------------------------------------------- */
+const ESTILOS = [
+    'Equilibrado'   => ['ataque' => 0,  'defesa' => 0,  'posse' => 0,
+                        'texto' => 'Sem exageros: nem muito ofensivo, nem muito recuado.'],
+    'Ofensivo'      => ['ataque' => 10, 'defesa' => -8, 'posse' => 4,
+                        'texto' => 'Ataca mais e cria mais chances, mas fica exposto atras.'],
+    'Defensivo'     => ['ataque' => -7, 'defesa' => 12, 'posse' => -6,
+                        'texto' => 'Prioriza nao sofrer gols; cria menos chances.'],
+    'Contra-Ataque' => ['ataque' => 5,  'defesa' => 5,  'posse' => -12,
+                        'texto' => 'Cede a bola e explora os espacos deixados pelo adversario.'],
+    'Posse de Bola' => ['ataque' => 4,  'defesa' => 3,  'posse' => 12,
+                        'texto' => 'Controla o jogo com a bola no pe e cansa o adversario.'],
+];
+
+/* ---------------------------------------------------------------------
+   COMPATIBILIDADE DE POSICOES
+   Se nao houver um jogador exato para a vaga, o sistema aceita posicoes
+   parecidas (ex: um LE pode jogar de LD). A ordem indica a preferencia.
+   --------------------------------------------------------------------- */
+const POSICOES_COMPATIVEIS = [
+    'GOL' => ['GOL'],
+    'LD'  => ['LD',  'LE',  'ZAG', 'VOL'],
+    'LE'  => ['LE',  'LD',  'ZAG', 'VOL'],
+    'ZAG' => ['ZAG', 'VOL', 'LD',  'LE'],
+    'VOL' => ['VOL', 'MC',  'ZAG'],
+    'MC'  => ['MC',  'VOL', 'PD',  'PE'],
+    'PD'  => ['PD',  'PE',  'ATA', 'MC'],
+    'PE'  => ['PE',  'PD',  'ATA', 'MC'],
+    'ATA' => ['ATA', 'PD',  'PE',  'MC'],
+];
+
+/* ---------------------------------------------------------------------
+   JOGADOR FORA DE POSICAO
+   Um zagueiro escalado como atacante nao rende o mesmo. Aqui esta a regra
+   que desconta pontos do "over" quando o jogador nao esta na posicao dele.
+
+   A "distancia" ate a posicao ideal e medida pela ordem da lista
+   POSICOES_COMPATIVEIS acima: a primeira posicao da lista e a natural
+   (desconto zero), a segunda e uma troca leve, e assim por diante.
+   Quem nem aparece na lista da vaga esta claramente fora do lugar.
+   --------------------------------------------------------------------- */
+const PENALIDADE_POSICAO = [
+    0 => 0,    // posicao natural do jogador (ex: ZAG na vaga de ZAG)
+    1 => 4,    // troca leve      (ex: um LE jogando de LD)
+    2 => 8,    // troca moderada  (ex: um ZAG jogando de LD)
+    3 => 12,   // troca forcada   (ex: um VOL jogando de LD)
+];
+const PENALIDADE_INCOMPATIVEL = 20;   // posicao que nem consta na lista da vaga
+const PENALIDADE_GOLEIRO      = 25;   // goleiro na linha, ou jogador de linha no gol
+const FORCA_MINIMA_POSICAO    = 40;   // piso: ninguem cai abaixo disso
+
+/**
+ * Devolve o "over" que o jogador realmente tem NA VAGA em que foi escalado.
+ * Se ele estiver na posicao certa, o valor volta igual ao original.
+ *
+ * @param int    $forca          over original do jogador
+ * @param string $posicaoJogador posicao natural dele (ex: 'ZAG')
+ * @param string $posicaoVaga    posicao da vaga onde foi escalado (ex: 'ATA')
+ */
+function forcaNaPosicao(int $forca, string $posicaoJogador, string $posicaoVaga): int
+{
+    // Na posicao certa: nada muda
+    if ($posicaoJogador === $posicaoVaga) {
+        return $forca;
+    }
+
+    /* Caso extremo: goleiro jogando na linha (ou o contrario). E a troca
+       mais drastica possivel no futebol, entao leva o maior desconto. */
+    if ($posicaoJogador === 'GOL' || $posicaoVaga === 'GOL') {
+        return max(FORCA_MINIMA_POSICAO, $forca - PENALIDADE_GOLEIRO);
+    }
+
+    $compativeis = POSICOES_COMPATIVEIS[$posicaoVaga] ?? [];
+    $distancia   = array_search($posicaoJogador, $compativeis, true);
+
+    $desconto = ($distancia === false)
+        ? PENALIDADE_INCOMPATIVEL
+        : (PENALIDADE_POSICAO[$distancia] ?? PENALIDADE_INCOMPATIVEL);
+
+    return max(FORCA_MINIMA_POSICAO, $forca - $desconto);
+}
+
+/**
+ * Quanto o jogador PERDEU por estar fora de posicao (0 = esta no lugar
+ * certo). Usado nas telas para mostrar a queda ao lado do over.
+ */
+function perdaPorPosicao(array $jogador): int
+{
+    if (empty($jogador['vaga']['pos'])) {
+        return 0;
+    }
+    $forca = (int) $jogador['forca_geral'];
+    return $forca - forcaNaPosicao($forca, $jogador['posicao'], $jogador['vaga']['pos']);
+}
+
+/**
+ * Monta o pedacinho de HTML com o over de um titular, para as listas de
+ * escalacao. Quem esta fora de posicao aparece com o valor JA descontado
+ * e o quanto caiu, para o usuario entender o motivo da queda.
+ */
+function htmlForcaTitular(array $jogador): string
+{
+    $original = (int) $jogador['forca_geral'];
+    $perda    = perdaPorPosicao($jogador);
+
+    if ($perda === 0) {
+        return (string) $original;
+    }
+
+    $explicacao = $jogador['nome'] . ' é ' . nomePosicao($jogador['posicao'])
+                . ' e está escalado como ' . nomePosicao($jogador['vaga']['pos'])
+                . ' (over ' . $original . ' cai para ' . ($original - $perda) . ')';
+
+    return '<span class="forca-caiu" title="' . h($explicacao) . '">'
+         . ($original - $perda)
+         . ' <small class="forca-queda">&minus;' . $perda . '</small></span>';
+}
+
+/**
+ * Cola em cada titular a vaga que ele ocupa no esquema tatico.
+ *
+ * A escalacao salva no banco nao guarda a vaga de cada jogador: ela guarda
+ * os 11 titulares NA ORDEM das vagas. Entao o 1o titular ocupa a 1a vaga
+ * do esquema, o 2o a 2a, e assim por diante. E isso que esta funcao faz --
+ * sem ela, o sistema nao teria como saber que alguem esta fora de posicao.
+ */
+function anexarVagas(array $titulares, string $esquema): array
+{
+    $vagas = ESQUEMAS[$esquema]['vagas'] ?? ESQUEMAS['4-4-2']['vagas'];
+
+    foreach ($titulares as $indice => $jogador) {
+        if (isset($vagas[$indice])) {
+            $titulares[$indice]['vaga'] = $vagas[$indice];
+        }
+    }
+    return $titulares;
+}
+
+/** Nome por extenso da posicao (usado nas telas). */
+function nomePosicao(string $sigla): string
+{
+    $nomes = [
+        'GOL' => 'Goleiro',   'LD'  => 'Lateral Direito', 'ZAG' => 'Zagueiro',
+        'LE'  => 'Lateral Esquerdo', 'VOL' => 'Volante',  'MC'  => 'Meia Central',
+        'PD'  => 'Ponta Direita',    'PE'  => 'Ponta Esquerda', 'ATA' => 'Atacante',
+    ];
+    return $nomes[$sigla] ?? $sigla;
+}
+
+/* ---------------------------------------------------------------------
+   MONTAGEM AUTOMATICA DE ESCALACAO
+   Recebe uma lista de jogadores e um esquema tatico, e escolhe os 11
+   melhores respeitando as posicoes de cada vaga.
+   --------------------------------------------------------------------- */
+function montarEscalacaoAutomatica(array $jogadores, string $esquema): array
+{
+    $vagas = ESQUEMAS[$esquema]['vagas'];
+
+    // Ordena do mais forte para o mais fraco
+    usort($jogadores, fn($a, $b) => $b['forca_geral'] <=> $a['forca_geral']);
+
+    $usados     = [];   // ids ja escalados
+    $escalacao  = [];
+
+    // Passa por cada vaga e pega o melhor jogador ainda livre que sirva nela
+    foreach ($vagas as $indice => $vaga) {
+        $escolhido = null;
+
+        // 1a tentativa: respeitando a lista de posicoes compativeis, em ordem
+        foreach (POSICOES_COMPATIVEIS[$vaga['pos']] as $posicaoAceita) {
+            foreach ($jogadores as $jogador) {
+                if (in_array($jogador['id_jogador'], $usados, true)) continue;
+                if ($jogador['posicao'] !== $posicaoAceita) continue;
+                $escolhido = $jogador;
+                break 2;
+            }
+        }
+
+        // 2a tentativa: elenco curto -> pega qualquer jogador de linha livre
+        if ($escolhido === null) {
+            foreach ($jogadores as $jogador) {
+                if (in_array($jogador['id_jogador'], $usados, true)) continue;
+                if ($vaga['pos'] !== 'GOL' && $jogador['posicao'] === 'GOL') continue;
+                $escolhido = $jogador;
+                break;
+            }
+        }
+
+        if ($escolhido !== null) {
+            $usados[] = $escolhido['id_jogador'];
+            $escalacao[$indice] = $escolhido + ['vaga' => $vaga];
+        }
+    }
+
+    return $escalacao;
+}
+
+/** Busca todos os jogadores de um time real. */
+function jogadoresDoTime(int $idTimeReal): array
+{
+    $sql = conectar()->prepare(
+        'SELECT id_jogador, id_time_real, nome, posicao, raridade, forca_geral
+         FROM jogadores WHERE id_time_real = ? ORDER BY forca_geral DESC'
+    );
+    $sql->execute([$idTimeReal]);
+    return $sql->fetchAll();
+}
+
+/**
+ * Coloca o elenco inicial ("Base Global") na colecao do usuario.
+ *
+ * Sem isso, quem acabou de se cadastrar tem a colecao vazia e nao
+ * consegue escalar 11 jogadores no modo "Meu Time" -- teria que comprar
+ * pacotes antes de jogar a primeira partida.
+ *
+ * Usa INSERT IGNORE por causa da chave unica (usuario + jogador): se a
+ * funcao for chamada duas vezes para o mesmo usuario, as cartas que ele
+ * ja tem sao simplesmente puladas, sem erro e sem duplicar.
+ *
+ * @return int quantas cartas foram entregues
+ */
+function darElencoInicial(int $idUsuario): int
+{
+    $sql = conectar()->prepare(
+        'INSERT IGNORE INTO colecao_usuario (id_usuario, id_jogador, quantidade_copias)
+         SELECT ?, j.id_jogador, 1
+         FROM jogadores j
+         JOIN times_reais t ON t.id_time_real = j.id_time_real
+         WHERE t.disponivel_mundo = 0'
+    );
+    $sql->execute([$idUsuario]);
+    return $sql->rowCount();
+}
+
+/** Busca os jogadores que o usuario tem na colecao. */
+function jogadoresDaColecao(int $idUsuario): array
+{
+    $sql = conectar()->prepare(
+        'SELECT j.id_jogador, j.id_time_real, j.nome, j.posicao, j.raridade,
+                j.forca_geral, c.quantidade_copias, t.nome_time
+         FROM colecao_usuario c
+         JOIN jogadores j    ON j.id_jogador   = c.id_jogador
+         JOIN times_reais t  ON t.id_time_real = j.id_time_real
+         WHERE c.id_usuario = ?
+         ORDER BY j.forca_geral DESC'
+    );
+    $sql->execute([$idUsuario]);
+    return $sql->fetchAll();
+}
+
+/**
+ * Media de forca de uma lista de jogadores (usada como nivel do time).
+ *
+ * Se a lista ja vier com a vaga de cada jogador (ver anexarVagas), a conta
+ * usa a forca JA DESCONTADA de quem esta fora de posicao. Assim o "nivel
+ * do time" reflete a escalacao de verdade, e nao so o over no papel.
+ */
+function mediaForca(array $jogadores): int
+{
+    if (empty($jogadores)) return 0;
+
+    $soma = 0;
+    foreach ($jogadores as $j) {
+        $forca = (int) $j['forca_geral'];
+        if (!empty($j['vaga']['pos'])) {
+            $forca = forcaNaPosicao($forca, $j['posicao'], $j['vaga']['pos']);
+        }
+        $soma += $forca;
+    }
+    return (int) round($soma / count($jogadores));
+}
+
+/**
+ * Monta o caminho da imagem do escudo.
+ * Times reais guardam um nome de arquivo ("milan.svg") que fica na pasta
+ * /img. O clube criado pelo usuario pode guardar um endereco completo da
+ * internet ("https://..."), digitado na tela de criacao do time.
+ */
+function caminhoEscudo(?string $valor): string
+{
+    $valor = trim((string) $valor);
+    if ($valor === '') {
+        return 'img/escudo_padrao.svg';
+    }
+    if (str_starts_with($valor, 'http://') || str_starts_with($valor, 'https://')) {
+        return $valor;
+    }
+    return 'img/' . $valor;
+}
+
+/** Busca o clube criado pelo usuario no modo Meu Time (ou null). */
+function timeDoUsuario(int $idUsuario): ?array
+{
+    $sql = conectar()->prepare('SELECT * FROM time_usuario WHERE id_usuario = ?');
+    $sql->execute([$idUsuario]);
+    $time = $sql->fetch();
+    return $time ?: null;
+}
+
+/* ---------------------------------------------------------------------
+   SALVAR E CARREGAR A TATICA (RF3)
+   --------------------------------------------------------------------- */
+
+/**
+ * Salva (ou atualiza) a escalacao do usuario para um modo de jogo.
+ * Grava a tatica em "escalacoes" e os 11 titulares em
+ * "titulares_escalacao".
+ *
+ * Tudo dentro de uma transacao (RNF03): ou salva a tatica E os titulares,
+ * ou nao salva nada -- nunca fica uma escalacao pela metade.
+ *
+ * @param array $idsTitulares lista com os ids dos jogadores titulares
+ */
+function salvarEscalacao(int $idUsuario, string $modoJogo, string $esquema,
+                         string $estilo, array $idsTitulares): int
+{
+    $banco = conectar();
+
+    try {
+        $banco->beginTransaction();
+
+        // Ja existe uma escalacao desse usuario para esse modo?
+        $procura = $banco->prepare(
+            'SELECT id_escalacao FROM escalacoes WHERE id_usuario = ? AND modo_jogo = ?'
+        );
+        $procura->execute([$idUsuario, $modoJogo]);
+        $idEscalacao = $procura->fetchColumn();
+
+        if ($idEscalacao) {
+            // Ja existe: atualiza a tatica e apaga os titulares antigos
+            $idEscalacao = (int) $idEscalacao;
+
+            $atualiza = $banco->prepare(
+                'UPDATE escalacoes SET esquema_tatico = ?, estilo_jogo = ? WHERE id_escalacao = ?'
+            );
+            $atualiza->execute([$esquema, $estilo, $idEscalacao]);
+
+            $limpa = $banco->prepare('DELETE FROM titulares_escalacao WHERE id_escalacao = ?');
+            $limpa->execute([$idEscalacao]);
+        } else {
+            // Ainda nao existe: cria
+            $cria = $banco->prepare(
+                'INSERT INTO escalacoes (id_usuario, esquema_tatico, estilo_jogo, modo_jogo)
+                 VALUES (?, ?, ?, ?)'
+            );
+            $cria->execute([$idUsuario, $esquema, $estilo, $modoJogo]);
+            $idEscalacao = (int) $banco->lastInsertId();
+        }
+
+        // Grava os titulares
+        $insereTitular = $banco->prepare(
+            'INSERT INTO titulares_escalacao (id_escalacao, id_jogador) VALUES (?, ?)'
+        );
+        foreach ($idsTitulares as $idJogador) {
+            $insereTitular->execute([$idEscalacao, (int) $idJogador]);
+        }
+
+        $banco->commit();
+    } catch (PDOException $e) {
+        if ($banco->inTransaction()) {
+            $banco->rollBack();
+        }
+        error_log('Erro ao salvar escalacao: ' . $e->getMessage());
+        throw $e;
+    }
+
+    return $idEscalacao;
+}
+
+/**
+ * Carrega a tatica salva do usuario para um modo de jogo.
+ * Devolve ['esquema_tatico'=>..., 'estilo_jogo'=>..., 'titulares'=>[...]]
+ * ou null se ainda nao existir.
+ */
+function carregarEscalacao(int $idUsuario, string $modoJogo): ?array
+{
+    $banco = conectar();
+
+    $procura = $banco->prepare(
+        'SELECT id_escalacao, esquema_tatico, estilo_jogo
+         FROM escalacoes WHERE id_usuario = ? AND modo_jogo = ?'
+    );
+    $procura->execute([$idUsuario, $modoJogo]);
+    $escalacao = $procura->fetch();
+
+    if (!$escalacao) {
+        return null;
+    }
+
+    $titulares = $banco->prepare(
+        'SELECT j.id_jogador, j.id_time_real, j.nome, j.posicao, j.raridade, j.forca_geral
+         FROM titulares_escalacao t
+         JOIN jogadores j ON j.id_jogador = t.id_jogador
+         WHERE t.id_escalacao = ?
+         ORDER BY t.id_titular'
+    );
+    $titulares->execute([(int) $escalacao['id_escalacao']]);
+
+    $escalacao['titulares'] = $titulares->fetchAll();
+    return $escalacao;
+}

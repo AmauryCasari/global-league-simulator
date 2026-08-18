@@ -1,0 +1,248 @@
+<?php
+/* =====================================================================
+   TELA DA PARTIDA (Figura 21) - RF5 Realizar Simulacao
+   Mostra o placar final, a posse de bola e a lista de eventos
+   (gols e cartoes com o minuto), alem do botao "Encerrar Jogo".
+   Msg5: "Simulação concluída com sucesso" / "Falha ao processar a simulação"
+
+   COMO FUNCIONA:
+   - Ao receber o POST vindo da tela de formacoes, o sistema simula,
+     salva no banco e REDIRECIONA para partida.php?id=N.
+   - Assim, se o usuario apertar F5, a pagina apenas mostra de novo o
+     resultado ja salvo, sem simular outra partida nem creditar moedas
+     duas vezes (RNF03).
+   ===================================================================== */
+
+require_once __DIR__ . '/php/includes/protege.php';
+require_once __DIR__ . '/php/simulacao/motor.php';
+require_once __DIR__ . '/php/simulacao/preparar_partida.php';
+
+/* =================== 1) SIMULAR (recebe o POST) ====================== */
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    if (!validarCsrf()) {
+        /* Volta para onde o usuario estava, e nao para o menu: cair no menu
+           faz parecer que o botao simplesmente nao funcionou. */
+        definirAvisoTexto('Sessão expirada. Tente simular a partida de novo.', 'erro');
+        irPara(($_SESSION['modo_jogo'] ?? '') === 'Meu Time' ? 'meu_time.php' : 'modo.php');
+    }
+
+    $partida = prepararTimesDaPartida();
+
+    if ($partida === null) {
+        definirAviso('Msg5', 'erro');       // "Falha ao processar a simulação"
+        irPara('modo.php');
+    }
+
+    try {
+        // ---- Chama o motor de simulacao
+        $resultado = simularPartida($partida['mandante'], $partida['visitante']);
+
+        // ---- Salva no banco (e credita moedas quando for Meu Time competitivo)
+        $salvo = salvarSimulacao(
+            idUsuario(),
+            $partida['modo'],
+            $partida['tipo'],
+            $partida['mandante']['nome'],
+            $partida['mandante']['escudo'],
+            $partida['visitante']['nome'],
+            $partida['visitante']['escudo'],
+            $resultado
+        );
+    } catch (Throwable $e) {
+        error_log('Falha na simulacao: ' . $e->getMessage());
+        definirAviso('Msg5', 'erro');
+        irPara('modo.php');
+    }
+
+    // Limpa o adversario para a proxima partida ser sorteada/escolhida de novo
+    unset($_SESSION['adversario_escolhido'], $_SESSION['tatica_adversario']);
+
+    definirAviso('Msg5', 'ok');             // "Simulação concluída com sucesso"
+    irPara('partida.php?id=' . $salvo['id_partida']);
+}
+
+/* =================== 2) MOSTRAR O RESULTADO ========================== */
+$idPartida = (int) ($_GET['id'] ?? 0);
+
+// Busca a partida SO se ela for do usuario logado (RNF01)
+$busca = conectar()->prepare(
+    'SELECT * FROM simulacoes_partidas WHERE id_partida = ? AND id_usuario = ?'
+);
+$busca->execute([$idPartida, idUsuario()]);
+$partidaSalva = $busca->fetch();
+
+if (!$partidaSalva) {
+    /* Sem id valido nao ha o que mostrar (acontece ao abrir partida.php na
+       mao, ou ao voltar para uma partida de outro usuario). Mandar para o
+       menu com "falha na simulacao" assusta e nao ajuda: nada falhou, a
+       partida so nao existe. O historico e o lugar util aqui. */
+    definirAvisoTexto('Partida não encontrada. Aqui estão as suas partidas.', 'erro');
+    irPara('historico.php');
+}
+
+$eventos      = json_decode($partidaSalva['eventos_partida'], true) ?: [];
+$estatisticas = json_decode($partidaSalva['estatisticas'], true) ?: [];
+
+$golsMandante  = (int) $partidaSalva['placar_mandante'];
+$golsVisitante = (int) $partidaSalva['placar_visitante'];
+
+// Resultado do ponto de vista do usuario (ele sempre e o mandante)
+if     ($golsMandante >  $golsVisitante) { $texto = 'VITÓRIA!'; $classe = 'resultado-vitoria'; }
+elseif ($golsMandante === $golsVisitante) { $texto = 'EMPATE';  $classe = 'resultado-empate'; }
+else                                      { $texto = 'DERROTA'; $classe = 'resultado-derrota'; }
+
+$posseM = (int) ($estatisticas['posse_mandante'] ?? 50);
+$posseV = (int) ($estatisticas['posse_visitante'] ?? 50);
+
+/* Para onde vai o botao "Jogar outra partida".
+   Mandar sempre para modo.php obriga o usuario a refazer TODA a escolha
+   (modo -> time -> adversario) so para jogar de novo. Aqui o botao volta
+   para o ponto mais proximo de uma nova partida:
+     - Meu Time: a tela do clube, que ja tem o botao "Jogar";
+     - Mundo:    a escolha de adversario, mantendo o time que ele escolheu
+                 (o time escolhido continua na sessao depois da partida). */
+if ($partidaSalva['modo_jogo'] === 'Meu Time') {
+    $jogarDeNovo = 'meu_time.php';
+} elseif (!empty($_SESSION['time_escolhido'])) {
+    $jogarDeNovo = 'mundo_adversario.php';
+} else {
+    $jogarDeNovo = 'mundo_time.php';
+}
+
+$tituloPagina = 'Partida';
+require __DIR__ . '/php/includes/cabecalho.php';
+
+/** Icone de cada tipo de evento. */
+function iconeEvento(string $tipo): string
+{
+    return match ($tipo) {
+        'gol'      => '<span class="icone-ev">&#9917;</span>',
+        'amarelo'  => '<span class="icone-ev cartao-amarelo">&#9646;</span>',
+        'vermelho' => '<span class="icone-ev cartao-vermelho">&#9646;</span>',
+        default    => '<span class="icone-ev">&bull;</span>',
+    };
+}
+
+/** Texto de cada tipo de evento. */
+function textoEvento(array $evento): string
+{
+    return match ($evento['tipo']) {
+        'gol'      => 'Gol de ' . $evento['jogador'],
+        'amarelo'  => 'Cartão amarelo — ' . $evento['jogador'],
+        'vermelho' => 'Cartão vermelho — ' . $evento['jogador'],
+        default    => $evento['jogador'],
+    };
+}
+
+/** Uma linha de estatistica com os dois valores lado a lado. */
+function linhaEstatistica(string $rotulo, $valorM, $valorV): void
+{
+    ?>
+    <div class="linha-stat">
+        <div class="rotulo-stat"><?= h($rotulo) ?></div>
+        <strong style="text-align:center"><?= h((string) $valorM) ?></strong>
+        <div style="height:6px;background:var(--fundo-caixa2);border-radius:3px;overflow:hidden;display:flex">
+            <?php
+            $total = max(1, (int) $valorM + (int) $valorV);
+            $pct   = (int) round((int) $valorM / $total * 100);
+            ?>
+            <span style="width:<?= $pct ?>%;background:var(--azul)"></span>
+            <span style="width:<?= 100 - $pct ?>%;background:#3a3f36"></span>
+        </div>
+        <strong style="text-align:center"><?= h((string) $valorV) ?></strong>
+    </div>
+    <?php
+}
+?>
+
+<h1>Resultado da partida</h1>
+<p class="subtitulo">
+    <?= h($partidaSalva['modo_jogo']) ?> &middot; <?= h($partidaSalva['tipo_partida']) ?>
+    &middot; <?= h(date('d/m/Y H:i', strtotime($partidaSalva['data_hora']))) ?>
+</p>
+
+<!-- ---------- Placar ---------- -->
+<div class="placar">
+    <div>
+        <img src="<?= h(caminhoEscudo($partidaSalva['escudo_mandante'])) ?>" alt="Escudo" class="placar-escudo" width="48" height="48">
+        <div class="time-nome"><?= h($partidaSalva['time_mandante']) ?></div>
+        <div class="numero"><?= $golsMandante ?></div>
+    </div>
+    <div class="traco">×</div>
+    <div>
+        <img src="<?= h(caminhoEscudo($partidaSalva['escudo_visitante'])) ?>" alt="Escudo" class="placar-escudo" width="48" height="48">
+        <div class="time-nome"><?= h($partidaSalva['time_visitante']) ?></div>
+        <div class="numero"><?= $golsVisitante ?></div>
+    </div>
+</div>
+
+<div class="resultado-texto <?= $classe ?>"><?= $texto ?></div>
+
+<?php if ((int) $partidaSalva['moedas_ganhas'] > 0): ?>
+    <div class="aviso aviso-ok">
+        Você ganhou <strong><?= (int) $partidaSalva['moedas_ganhas'] ?> moedas</strong> nesta partida!
+    </div>
+<?php elseif ($partidaSalva['tipo_partida'] === 'Amistoso'): ?>
+    <div class="aviso aviso-erro">
+        Partida amistosa: amistosos não dão moedas virtuais.
+    </div>
+<?php endif; ?>
+
+<!-- ---------- Estatisticas ---------- -->
+<div class="caixa">
+    <h2>Estatísticas</h2>
+
+    <div style="text-align:center;color:var(--texto-fraco);font-size:12px">Posse de bola</div>
+    <div class="barra-posse">
+        <span class="p1" style="width:<?= $posseM ?>%"><?= $posseM ?>%</span>
+        <span class="p2" style="width:<?= $posseV ?>%"><?= $posseV ?>%</span>
+    </div>
+
+    <?php
+    linhaEstatistica('Finalizações',
+        $estatisticas['finalizacoes_mandante']  ?? 0, $estatisticas['finalizacoes_visitante']  ?? 0);
+    linhaEstatistica('Chutes a gol',
+        $estatisticas['chutes_gol_mandante']    ?? 0, $estatisticas['chutes_gol_visitante']    ?? 0);
+    linhaEstatistica('Escanteios',
+        $estatisticas['escanteios_mandante']    ?? 0, $estatisticas['escanteios_visitante']    ?? 0);
+    linhaEstatistica('Faltas',
+        $estatisticas['faltas_mandante']        ?? 0, $estatisticas['faltas_visitante']        ?? 0);
+    ?>
+
+    <p class="subtitulo" style="margin:16px 0 0;font-size:12px">
+        Gols esperados pelo modelo (Poisson):
+        <?= h((string) ($estatisticas['gols_esperados_mandante'] ?? '-')) ?>
+        ×
+        <?= h((string) ($estatisticas['gols_esperados_visitante'] ?? '-')) ?>
+    </p>
+</div>
+
+<!-- ---------- Eventos ---------- -->
+<div class="caixa">
+    <h2>Eventos da partida</h2>
+
+    <?php if (empty($eventos)): ?>
+        <p class="subtitulo">Partida sem gols e sem cartões.</p>
+    <?php else: ?>
+        <ul class="eventos">
+            <?php foreach ($eventos as $evento): ?>
+                <li>
+                    <span class="minuto"><?= (int) $evento['minuto'] ?>'</span>
+                    <?= iconeEvento($evento['tipo']) ?>
+                    <span><?= h(textoEvento($evento)) ?></span>
+                    <span class="quem-time"><?= h($evento['nome_time']) ?></span>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+</div>
+
+<div class="linha-botoes">
+    <a class="botao" href="<?= h($jogarDeNovo) ?>">Jogar outra partida</a>
+    <a class="botao botao-cinza" href="historico.php">Ver histórico</a>
+    <a class="botao botao-cinza" href="modo.php">Trocar de modo</a>
+    <a class="botao botao-cinza" href="menu.php">Encerrar Jogo</a>
+</div>
+
+<?php require __DIR__ . '/php/includes/rodape.php'; ?>

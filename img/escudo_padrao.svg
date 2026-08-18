@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 110" width="100" height="110">
+  <defs><clipPath id="c"><path d="M50 4 L94 18 V58 C94 84 74 100 50 106 C26 100 6 84 6 58 V18 Z"/></clipPath></defs>
+  <path d="M50 4 L94 18 V58 C94 84 74 100 50 106 C26 100 6 84 6 58 V18 Z" fill="#1e211d"/>
+  <g clip-path="url(#c)">
+    <rect width="100" height="110" fill="#1e211d"/>
+    <rect y="60" width="100" height="50" fill="#243026"/>
+  </g>
+  <path d="M50 4 L94 18 V58 C94 84 74 100 50 106 C26 100 6 84 6 58 V18 Z"
+        fill="none" stroke="#c9962f" stroke-width="4"/>
+  <text x="50" y="70" font-family="Arial Narrow,Arial,Helvetica,sans-serif" font-size="32" font-weight="bold"
+        letter-spacing="1" fill="#e9e5d9" text-anchor="middle">FC</text>
+</svg>

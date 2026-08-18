@@ -1,0 +1,74 @@
+<?php
+/* =====================================================================
+   JOGAR PARTIDA - MODO MEU TIME - RF14
+   Aqui o adversario e escolhido ALEATORIAMENTE PELO SISTEMA, com base no
+   nivel de forca do time do usuario -- diferente do Amistoso (RF12), em
+   que o usuario escolhe o adversario na mao.
+   Pos-condicao: a partida credita moedas conforme vitoria/empate/derrota
+   (isso acontece no motor de simulacao, em salvarSimulacao()).
+   Msg14: "Partida encontrada com sucesso"
+        / "Erro ao escolher adversário para o seu time"
+   ===================================================================== */
+
+require_once __DIR__ . '/php/includes/protege.php';
+
+$_SESSION['modo_jogo'] = 'Meu Time';
+
+$clube = timeDoUsuario(idUsuario());
+if (!$clube) {
+    definirAviso('Msg13', 'erro');
+    irPara('criar_time.php');
+}
+
+/* ---- Pre-condicao: escalacao completa (RF3) ------------------------ */
+$escalacao = carregarEscalacao(idUsuario(), 'Meu Time');
+if (!$escalacao || count($escalacao['titulares']) < 11) {
+    definirAviso('Msg3', 'erro');       // "Escalação incompleta ou parâmetros ausentes"
+    irPara('gerenciar_time.php');
+}
+
+/* Forca real do time = media dos 11 titulares escalados agora, JA com o
+   desconto de quem esta fora de posicao (por isso o anexarVagas). Assim o
+   adversario sorteado corresponde ao time que vai entrar em campo de
+   verdade, e nao ao over dos jogadores no papel. */
+$forcaUsuario = mediaForca(
+    anexarVagas($escalacao['titulares'], $escalacao['esquema_tatico'])
+);
+
+/* ---- Sorteio do adversario ----------------------------------------
+   1) pega todos os times reais;
+   2) ordena pela DIFERENCA de forca em relacao ao time do usuario;
+   3) fica com os 3 mais parecidos ("times do seu nivel");
+   4) sorteia um deles.
+   Assim o confronto e sempre equilibrado, mas nunca previsivel. */
+try {
+    $times = conectar()
+        ->query('SELECT id_time_real, nome_time, escudo, pais_origem, nivel_forca
+                 FROM times_reais WHERE disponivel_mundo = 1')
+        ->fetchAll();
+} catch (PDOException $e) {
+    $times = [];
+}
+
+if (empty($times)) {
+    definirAviso('Msg14', 'erro');      // "Erro ao escolher adversário para o seu time"
+    irPara('meu_time.php');
+}
+
+// ordena do mais parecido para o menos parecido
+usort($times, function ($a, $b) use ($forcaUsuario) {
+    $diferencaA = abs((int) $a['nivel_forca'] - $forcaUsuario);
+    $diferencaB = abs((int) $b['nivel_forca'] - $forcaUsuario);
+    return $diferencaA <=> $diferencaB;
+});
+
+$candidatos  = array_slice($times, 0, min(3, count($times)));
+$adversario  = $candidatos[array_rand($candidatos)];
+
+/* ---- Guarda a escolha e segue para a tela de formacoes -------------- */
+$_SESSION['adversario_escolhido'] = (int) $adversario['id_time_real'];
+$_SESSION['tipo_partida']         = 'Competitiva';   // esta partida PAGA moedas
+unset($_SESSION['tatica_adversario']);               // sorteia tatica nova
+
+definirAviso('Msg14', 'ok');            // "Partida encontrada com sucesso"
+irPara('formacoes.php');
