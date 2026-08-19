@@ -18,6 +18,19 @@ if (!estaLogado()) {
     irPara('index.php');
 }
 
+/* A sessao pode dizer "logado" mesmo que o usuario nao exista mais no
+   banco (ex.: a conta foi apagada, ou o banco foi restaurado de um
+   backup mais antigo). Sem essa checagem, as telas internas tentam usar
+   um usuario que veio vazio do banco e quebram com erro de PHP, em vez
+   de mandar a pessoa de volta para o login como deveria. */
+if (!usuarioAtual()) {
+    session_unset();
+    session_destroy();
+    iniciarSessao();
+    definirAvisoTexto('Sua sessão expirou. Entre novamente.', 'erro');
+    irPara('index.php');
+}
+
 /* Regenera o id da sessao de tempos em tempos.
    Dificulta o roubo de sessao (session fixation). */
 if (empty($_SESSION['ultima_regeneracao'])) {
