@@ -195,7 +195,7 @@ CREATE TABLE titulares_escalacao (
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem) VALUES
 (1, 'Corinthians', 'https://upload.wikimedia.org/wikipedia/pt/b/b4/Corinthians_simbolo.png', 'Brasil'),
 (2, 'Milan',       'https://www.ogol.com.br/img/logos/equipas_a_data/5356_logo__20260720120416.png', 'Italia'),
-(3, 'Sao Paulo',   'https://i.pinimg.com/564x/90/aa/20/90aa20934b40b086bab0ed1793475b8d.jpg', 'Brasil'),
+(3, 'Sao Paulo',   'https://upload.wikimedia.org/wikipedia/commons/4/4b/S%C3%A3o_Paulo_Futebol_Clube.png?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original', 'Brasil'),
 (4, 'Barcelona',   'https://assets.football-logos.cc/logos/spain/1500x1500/barcelona.8e8b43a3.png', 'Espanha');
 
 -- ---- Corinthians (Brasil) -------------------------------------------
