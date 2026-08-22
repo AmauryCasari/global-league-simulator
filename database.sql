@@ -91,9 +91,6 @@ CREATE TABLE colecao_usuario (
 CREATE TABLE pacotes_loja (
     id_pacote             INT          NOT NULL AUTO_INCREMENT,
     nome_pacote           VARCHAR(50)  NOT NULL,
-    -- URL da logo do campeonato (loja.php). Vazio = usa img/pacote_N.svg
-    -- (arquivo local, pelo id_pacote) ou, se nem esse existir, um emoji.
-    icone                 VARCHAR(255) NOT NULL DEFAULT '',
     custo_moedas          INT          NOT NULL,
     raridade_contida      VARCHAR(30)  NOT NULL,
     quantidade_jogadores  INT          NOT NULL,
@@ -333,17 +330,12 @@ SET t.nivel_forca = (
 -- =====================================================================
 -- LOJA: pacotes (Figura 23 do TCC)
 -- =====================================================================
--- O icone do "Copa do Mundo" e um arquivo local (img/pacote_5_copa.png),
--- nao uma URL: o site de origem manda um cabecalho Cross-Origin-Resource-
--- Policy que bloqueia a imagem de ser carregada como <img> em qualquer
--- outro site -- diferente de hotlink por Referer, isso nao tem contorno
--- possivel do nosso lado, entao a imagem foi baixada uma vez.
-INSERT INTO pacotes_loja (id_pacote, nome_pacote, icone, custo_moedas, raridade_contida, quantidade_jogadores) VALUES
-(1, 'Brasileirao',      'https://dasports.com.br/cdn/shop/collections/Brasileirao_1ca53654-785b-4ec0-81c5-5ec3150aa9b3-5998846.webp?v=1769042170', 20, 'Comum e Raro',   3),
-(2, 'Libertadores',     'https://logodownload.org/wp-content/uploads/2018/10/copa-libertadores-logo.png', 30, 'Raro',           3),
-(3, 'Premier League',   'https://loodibee.com/wp-content/uploads/Premier-League-Logo.png', 40, 'Raro e Epico',   4),
-(4, 'Champions League', 'https://upload.wikimedia.org/wikipedia/commons/e/e2/UEFA_Champions_League_logo.png', 50, 'Epico',          4),
-(5, 'Copa do Mundo',    'pacote_5_copa.png', 70, 'Lendario',       5);
+INSERT INTO pacotes_loja (id_pacote, nome_pacote, custo_moedas, raridade_contida, quantidade_jogadores) VALUES
+(1, 'Brasileirao',      20, 'Comum e Raro',   3),
+(2, 'Libertadores',     30, 'Raro',           3),
+(3, 'Premier League',   40, 'Raro e Epico',   4),
+(4, 'Champions League', 50, 'Epico',          4),
+(5, 'Copa do Mundo',    70, 'Lendario',       5);
 
 -- Vincula quais cartas podem sair de cada pacote.
 -- Usamos INSERT ... SELECT para nao precisar digitar centenas de linhas.

@@ -463,8 +463,6 @@ input[type=color] {
 }
 .pacote:hover { border-color: #3d423a; }
 .pacote .icone { font-size: 38px; margin-bottom: 8px; }
-/* logo do campeonato: object-fit porque cada logo tem uma proporcao diferente */
-.pacote-icone { width: 70px; height: 70px; object-fit: contain; margin-bottom: 8px; }
 .pacote .nome-pacote {
     font-family: var(--fonte-titulo);
     font-size: 19px; font-weight: 700;
@@ -855,7 +853,6 @@ input[type=color] {
     .grade-pacotes { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
     .pacote { padding: 16px 12px; }
     .pacote .icone { font-size: 30px; }
-    .pacote-icone { width: 54px; height: 54px; }
     .pacote .nome-pacote { font-size: 16px; }
     .lista-times { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
     .time-card { padding: 13px 10px; }
