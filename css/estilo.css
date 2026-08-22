@@ -82,8 +82,11 @@ a:hover { text-decoration: underline; }
 .topo {
     background: #0a0b09;
     border-bottom: 1px solid var(--borda);
-    padding: 0 22px;
-    height: 58px;
+    padding: 8px 22px;
+    /* min-height (e nao height fixo): se o nome do usuario ou o saldo
+       fizerem o conteudo quebrar linha em telas estreitas, a barra cresce
+       junto em vez de deixar o conteudo vazar para fora dela. */
+    min-height: 58px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -754,9 +757,151 @@ input[type=color] {
 }
 .duas-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 
+/* =====================================================================
+   RESPONSIVO
+   ---------------------------------------------------------------------
+   Tres tamanhos de tela, do maior para o menor. Cada um so mexe no que
+   realmente precisa mudar naquela largura -- o resto continua valendo do
+   bloco de cima.
+
+     ate 900px  tablet deitado: aperta os espacos maiores
+     ate 700px  tablet em pe / celular grande: o que era lado a lado
+                passa a ficar um embaixo do outro
+     ate 480px  celular: reduz tamanhos de fonte e transforma a tabela
+                do historico em cartoes
+   ===================================================================== */
+
+/* ---- Tablet deitado ------------------------------------------------ */
+@media (max-width: 900px) {
+    .conteudo { padding: 26px 16px 46px; }
+    h1 { font-size: 30px; }
+
+    .menu-hero { padding: 26px 24px; }
+    .menu-hero-titulo { font-size: 30px; }
+}
+
+/* ---- Tablet em pe / celular grande --------------------------------- */
 @media (max-width: 700px) {
+    /* o que era em duas colunas passa a empilhar */
     .duas-colunas, .confronto { grid-template-columns: 1fr; }
     .confronto .versus { text-align: center; }
+
     h1 { font-size: 27px; }
     .placar .numero { font-size: 48px; }
+
+    /* o campo de futebol nao precisa ocupar a tela toda */
+    .campo { max-width: 380px; }
+
+    /* botoes de acao ocupam a largura toda e ficam faceis de acertar */
+    .linha-botoes { flex-direction: column; }
+    .linha-botoes .botao { width: 100%; }
+
+    /* ---- Tabela do historico vira uma lista de cartoes --------------
+       Uma tabela de 5 colunas nao cabe num celular: ou estoura a tela,
+       ou vira uma coluna de texto espremido. Aqui cada linha da tabela
+       vira um cartao, e o titulo de cada coluna (que estava no <thead>)
+       reaparece do lado do valor, vindo do atributo data-rotulo. */
+    .tabela thead { display: none; }
+    .tabela, .tabela tbody, .tabela tr, .tabela td { display: block; width: 100%; }
+    .tabela tr {
+        border: 1px solid var(--borda);
+        border-radius: var(--canto);
+        margin-bottom: 10px;
+        padding: 4px 14px;
+    }
+    .tabela tr:hover td { background: none; }
+    .tabela td {
+        border-bottom: 1px solid var(--borda);
+        padding: 9px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 14px;
+        text-align: right;
+    }
+    .tabela tr td:last-child { border-bottom: none; }
+    .tabela td::before {
+        content: attr(data-rotulo);
+        color: var(--texto-fraco);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        text-align: left;
+        flex-shrink: 0;
+    }
+}
+
+/* ---- Celular ------------------------------------------------------- */
+@media (max-width: 480px) {
+    .conteudo { padding: 20px 13px 40px; }
+    .caixa { padding: 16px 14px; }
+    h1 { font-size: 23px; }
+    h2 { font-size: 15px; }
+    .subtitulo { font-size: 13px; margin-bottom: 18px; }
+
+    /* topo: encolhe a marca e aperta os espacos para caber mais coisa */
+    .topo { padding: 8px 13px; gap: 8px; }
+    .topo-marca { font-size: 16px; letter-spacing: 1px; }
+    .topo-marca::before { width: 7px; height: 7px; }
+    .topo-usuario { gap: 11px; font-size: 12px; }
+    .moedas { padding: 3px 8px; font-size: 12px; }
+    .topo-avatar { width: 24px; height: 24px; }
+
+    /* menu principal */
+    .menu-hero { padding: 20px 18px; gap: 15px; margin-top: 20px; }
+    .menu-hero-icone { width: 34px; height: 34px; }
+    .menu-hero-titulo { font-size: 25px; }
+    .menu-hero-sub { font-size: 12px; }
+    .menu-hero-seta { display: none; }   /* nao cabe, e a faixa toda ja e clicavel */
+
+    /* dois cartoes por linha em vez de um, para rolar menos */
+    .menu-grade { gap: 10px; margin-top: 10px; }
+    .menu-card { flex: 1 1 calc(50% - 5px); padding: 16px 14px 18px; }
+    .menu-card-icone { width: 24px; height: 24px; margin-bottom: 12px; }
+    .menu-card-titulo { font-size: 17px; }
+    .menu-card-sub { font-size: 11px; }
+    .menu-card-num { top: 12px; right: 12px; font-size: 10px; }
+
+    /* tela de escolha de modo */
+    .menu-botoes { gap: 10px; margin-top: 18px; }
+    .menu-item { padding: 20px 16px; font-size: 20px; }
+
+    /* cartas de jogador: cabem duas por linha com folga */
+    .grade-cartas { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 9px; }
+    .carta { padding: 14px 9px 10px; }
+    .carta .forca { font-size: 24px; }
+    .carta .nome { font-size: 12px; min-height: 28px; }
+
+    /* loja e listas de times tambem em duas colunas */
+    .grade-pacotes { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .pacote { padding: 16px 12px; }
+    .pacote .icone { font-size: 30px; }
+    .pacote .nome-pacote { font-size: 16px; }
+    .lista-times { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .time-card { padding: 13px 10px; }
+    .time-card img, .time-card .escudo-txt { width: 46px; height: 46px; }
+    .time-card .nome-time { font-size: 15px; }
+
+    /* placar da partida */
+    .placar { padding: 20px 10px; gap: 8px; }
+    .placar .numero { font-size: 40px; letter-spacing: -1px; }
+    .placar .time-nome { font-size: 14px; margin-bottom: 8px; }
+    .placar-escudo { width: 40px; height: 40px; margin-bottom: 7px; }
+    .placar .traco { font-size: 20px; }
+    .resultado-texto { font-size: 18px; letter-spacing: 1.5px; }
+
+    /* eventos da partida: deixa quebrar em vez de espremer */
+    .eventos li { gap: 10px; font-size: 13px; flex-wrap: wrap; }
+    .eventos .quem-time { font-size: 11px; }
+
+    /* campo de futebol: jogadores menores para os nomes nao se sobreporem */
+    .jogador-campo { width: 54px; }
+    .jogador-campo .camisa { width: 30px; height: 30px; font-size: 11px; }
+    .jogador-campo .rotulo { font-size: 9px; }
+    .jogador-campo .rotulo-pos { font-size: 8px; }
+
+    /* formularios e botoes com area de toque confortavel */
+    .botao { padding: 13px 20px; }
+    .caixa-estreita { margin: 24px auto; }
+    .filtro { padding: 6px 11px; font-size: 11px; }
 }

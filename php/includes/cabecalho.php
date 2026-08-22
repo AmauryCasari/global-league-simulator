@@ -17,7 +17,7 @@ $usuarioLogado = estaLogado() ? usuarioAtual() : null;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= h($tituloPagina) ?> | Global League Simulator</title>
     <link rel="stylesheet" href="css/fontes.css">
-    <link rel="stylesheet" href="css/estilo.css?v=12">
+    <link rel="stylesheet" href="css/estilo.css?v=13">
 </head>
 <body>
 

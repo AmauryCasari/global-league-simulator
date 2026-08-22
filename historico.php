@@ -64,22 +64,29 @@ require __DIR__ . '/php/includes/cabecalho.php';
                 elseif ($gm === $gv) { $sigla = 'E'; $classe = 'tag-e'; }
                 else                 { $sigla = 'D'; $classe = 'tag-d'; }
             ?>
+                <?php /* data-rotulo: em telas pequenas o CSS esconde o cabecalho
+                         da tabela e usa esse texto como etiqueta de cada linha,
+                         transformando cada partida num cartao empilhado. */ ?>
                 <tr>
-                    <td><?= h(date('d/m/Y H:i', strtotime($p['data_hora']))) ?></td>
-                    <td>
-                        <a href="partida.php?id=<?= (int) $p['id_partida'] ?>">
-                            <?= h($p['time_mandante']) ?> × <?= h($p['time_visitante']) ?>
-                        </a>
-                        <div style="font-size:11px;color:var(--texto-fraco)">
-                            <?= h($p['modo_jogo']) ?> · <?= h($p['tipo_partida']) ?>
-                        </div>
+                    <td data-rotulo="Data e hora"><?= h(date('d/m/Y H:i', strtotime($p['data_hora']))) ?></td>
+                    <td data-rotulo="Partida">
+                        <span>
+                            <a href="partida.php?id=<?= (int) $p['id_partida'] ?>">
+                                <?= h($p['time_mandante']) ?> × <?= h($p['time_visitante']) ?>
+                            </a>
+                            <div style="font-size:11px;color:var(--texto-fraco)">
+                                <?= h($p['modo_jogo']) ?> · <?= h($p['tipo_partida']) ?>
+                            </div>
+                        </span>
                     </td>
-                    <td><?= h($tatica) ?></td>
-                    <td>
-                        <strong><?= $gm ?> × <?= $gv ?></strong>
-                        <span class="<?= $classe ?>">(<?= $sigla ?>)</span>
+                    <td data-rotulo="Tática"><?= h($tatica) ?></td>
+                    <td data-rotulo="Resultado">
+                        <span>
+                            <strong><?= $gm ?> × <?= $gv ?></strong>
+                            <span class="<?= $classe ?>">(<?= $sigla ?>)</span>
+                        </span>
                     </td>
-                    <td>
+                    <td data-rotulo="Moedas">
                         <?php if ((int) $p['moedas_ganhas'] > 0): ?>
                             <span style="color:var(--amarelo);font-weight:700">
                                 +<?= (int) $p['moedas_ganhas'] ?>
