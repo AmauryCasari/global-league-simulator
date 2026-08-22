@@ -1,21 +1,23 @@
 <?php
 /* =====================================================================
    TELA DA ESCALACAO (Figura 19) - RF3 Configurar Tatica
-   Mostra os 11 titulares (posicao / numero / forca) e permite trocar o
-   esquema tatico e o estilo de jogo.
-   No Modo Mundo o sistema escala automaticamente os melhores jogadores
-   do time real escolhido; no Modo Meu Time quem escala e o usuario, na
-   tela "Gerenciar Time".
+   Modo Mundo. Mostra o campo com as 11 vagas CLICAVEIS: o sistema ja
+   entra com a escalacao automatica (os melhores do elenco para cada
+   posicao) e o usuario pode trocar quem joga em cada vaga, escolhendo
+   qualquer jogador do elenco do time real -- inclusive alguem fora da
+   posicao natural, pagando o desconto de over do forcaNaPosicao().
+   O campo e o painel lateral sao desenhados por js/gerenciar_time.js,
+   o mesmo arquivo usado no Modo Meu Time.
+   No Modo Meu Time quem escala e o usuario, na tela "Gerenciar Time".
    Msg3: "Tática e escalação definidas com sucesso"
        / "Escalação incompleta ou parâmetros ausentes"
    ===================================================================== */
 
 require_once __DIR__ . '/php/includes/protege.php';
-require_once __DIR__ . '/php/includes/campo.php';
 
 $modo = $_SESSION['modo_jogo'] ?? '';
 
-// No Modo Meu Time os titulares sao escolhidos manualmente
+// No Modo Meu Time os titulares sao escolhidos na outra tela
 if ($modo === 'Meu Time') {
     irPara('gerenciar_time.php');
 }
@@ -61,11 +63,29 @@ $estilo  = $_REQUEST['estilo']  ?? ($_SESSION['estilo_jogo']    ?? 'Equilibrado'
 if (!isset(ESQUEMAS[$esquema])) { $esquema = '4-4-2'; }
 if (!isset(ESTILOS[$estilo]))   { $estilo  = 'Equilibrado'; }
 
-/* ---- Monta a escalacao automatica do time real --------------------- */
-$elenco    = jogadoresDoTime($idMeuTime);
-$escalacao = montarEscalacaoAutomatica($elenco, $esquema);
+// Elenco completo do time escolhido (os titulares e os reservas)
+$elenco      = jogadoresDoTime($idMeuTime);
+$idsDoElenco = array_map('intval', array_column($elenco, 'id_jogador'));
 
-/* ---- Confirmar a tatica (salva no banco) --------------------------- */
+/** Endereco desta tela mantendo o esquema e o estilo atuais. */
+function voltarParaEscalacao(string $esquema, string $estilo): string
+{
+    return 'escalacao.php?esquema=' . urlencode($esquema) . '&estilo=' . urlencode($estilo);
+}
+
+/** Ids da escalacao automatica, na ordem das vagas do esquema. */
+function idsDaEscalacaoAutomatica(array $elenco, string $esquema): array
+{
+    $automatica = montarEscalacaoAutomatica($elenco, $esquema);
+
+    $ids = [];
+    foreach (ESQUEMAS[$esquema]['vagas'] as $indice => $vaga) {
+        $ids[] = isset($automatica[$indice]) ? (int) $automatica[$indice]['id_jogador'] : 0;
+    }
+    return $ids;
+}
+
+/* ===================== SALVAR (POST) ================================ */
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!validarCsrf()) {
@@ -73,20 +93,57 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         irPara('escalacao.php');
     }
 
-    // Pre-condicao do RF3: precisa dos 11 titulares e dos parametros
-    if (count($escalacao) < 11 || !isset(ESQUEMAS[$esquema]) || !isset(ESTILOS[$estilo])) {
-        definirAviso('Msg3', 'erro');
-        irPara('escalacao.php');
+    $acao = $_POST['acao'] ?? 'salvar';
+
+    if ($acao === 'auto') {
+        /* Botao "Escalar automaticamente": joga fora as trocas manuais e
+           volta para a escalacao que o proprio sistema monta. */
+        $idsTitulares = idsDaEscalacaoAutomatica($elenco, $esquema);
+    } else {
+        /* Botao "Confirmar tática": recebe os ids escolhidos no campo,
+           separados por virgula, na ordem das 11 vagas. */
+        $texto = trim($_POST['titulares'] ?? '');
+        $idsTitulares = ($texto === '') ? [] : array_map('intval', explode(',', $texto));
     }
 
-    salvarEscalacao(idUsuario(), 'Mundo', $esquema, $estilo, array_column($escalacao, 'id_jogador'));
+    /* ---- Validacoes do RF3 (feitas no servidor, nunca so no navegador).
+       Alem dos 11 diferentes, todos precisam ser do elenco deste time --
+       senao daria para escalar jogador de outro clube mexendo no HTML. */
+    $completa = (count($idsTitulares) === 11)
+             && !in_array(0, $idsTitulares, true)
+             && (count(array_unique($idsTitulares)) === 11)
+             && (count(array_diff($idsTitulares, $idsDoElenco)) === 0);
+
+    if (!$completa) {
+        definirAviso('Msg3', 'erro');   // "Escalação incompleta ou parâmetros ausentes"
+        irPara(voltarParaEscalacao($esquema, $estilo));
+    }
+
+    salvarEscalacao(idUsuario(), 'Mundo', $esquema, $estilo, $idsTitulares);
 
     $_SESSION['esquema_tatico'] = $esquema;
     $_SESSION['estilo_jogo']    = $estilo;
 
+    // "Escalar automaticamente" so refaz a escalacao: continua nesta tela
+    if ($acao === 'auto') {
+        definirAvisoTexto('Escalação automática aplicada.', 'ok');
+        irPara(voltarParaEscalacao($esquema, $estilo));
+    }
+
     definirAviso('Msg3', 'ok');     // "Tática e escalação definidas com sucesso"
     irPara('formacoes.php');
 }
+
+/* ===================== MONTA A TELA (GET) =========================== */
+
+/* Escalacao com que a tela abre: a que o usuario confirmou, se ela ainda
+   servir para este time e este esquema; senao, a automatica. Assim o Modo
+   Mundo continua funcionando sozinho para quem nao quiser mexer em nada. */
+$titularesSalvos = titularesSalvosDoMundo(idUsuario(), $elenco, $esquema);
+
+$titularesAtuais = $titularesSalvos !== null
+    ? array_map('intval', array_column($titularesSalvos, 'id_jogador'))
+    : idsDaEscalacaoAutomatica($elenco, $esquema);
 
 $tituloPagina  = 'Escalação';
 $mostrarVoltar = 'mundo_adversario.php';
@@ -95,8 +152,8 @@ require __DIR__ . '/php/includes/cabecalho.php';
 
 <h1>Escalação do <?= h($meuTime['nome_time']) ?></h1>
 <p class="subtitulo">
-    Escolha o esquema tático e o estilo de jogo. O sistema escala automaticamente
-    os melhores jogadores do elenco para cada posição.
+    Escolha o esquema tático e o estilo de jogo. O time já vem escalado com os
+    melhores do elenco &mdash; clique em uma posição do campo para trocar o jogador.
 </p>
 
 <!-- Trocar esquema/estilo: o formulario se envia sozinho ao mudar o select -->
@@ -132,36 +189,73 @@ require __DIR__ . '/php/includes/cabecalho.php';
 
     <div class="caixa">
         <h2><?= h($esquema) ?></h2>
-        <?php desenharCampo($esquema, $escalacao); ?>
+        <!-- O campo e desenhado pelo JavaScript (js/gerenciar_time.js) -->
+        <div id="area-campo"></div>
+        <p class="subtitulo" style="text-align:center;margin-top:14px" id="resumo-escalacao"></p>
     </div>
 
     <div class="caixa">
         <h2>Titulares</h2>
-        <ul class="lista-titulares">
-            <?php foreach ($escalacao as $indice => $jogador): ?>
-                <li>
-                    <span>
-                        <span class="lp"><?= (int) ($indice + 1) ?> · <?= h($jogador['vaga']['pos']) ?></span>
-                        <?= h($jogador['nome']) ?>
-                    </span>
-                    <span><?= htmlForcaTitular($jogador) ?></span>
-                </li>
-            <?php endforeach; ?>
-        </ul>
+        <ul class="lista-titulares" id="lista-titulares"></ul>
 
-        <p class="subtitulo" style="margin-top:16px">
-            Força média dos titulares: <strong style="color:var(--azul-claro)">
-            <?= mediaForca($escalacao) ?></strong>
-        </p>
-
-        <form method="post" action="escalacao.php">
+        <form method="post" action="escalacao.php" id="form-salvar" style="margin-top:18px">
             <?php campoCsrf(); ?>
+            <input type="hidden" name="acao" value="salvar">
             <input type="hidden" name="esquema" value="<?= h($esquema) ?>">
             <input type="hidden" name="estilo"  value="<?= h($estilo) ?>">
-            <button type="submit" class="botao botao-largo">Confirmar tática</button>
+            <input type="hidden" name="titulares" id="campo-titulares" value="">
+            <button type="submit" class="botao botao-largo" id="botao-confirmar" data-rotulo="Confirmar tática">Confirmar tática</button>
+        </form>
+
+        <form method="post" action="escalacao.php" style="margin-top:10px">
+            <?php campoCsrf(); ?>
+            <input type="hidden" name="acao" value="auto">
+            <input type="hidden" name="esquema" value="<?= h($esquema) ?>">
+            <input type="hidden" name="estilo"  value="<?= h($estilo) ?>">
+            <button type="submit" class="botao botao-cinza botao-largo" style="margin-top:0">
+                Escalar automaticamente
+            </button>
         </form>
     </div>
 
 </div>
+
+<!-- Painel lateral com os jogadores disponiveis para a vaga clicada -->
+<div class="painel-lateral" id="painel-jogadores">
+    <button type="button" class="painel-fechar" id="fechar-painel">&times;</button>
+    <h3 id="painel-titulo">Escolher jogador</h3>
+    <p class="subtitulo" id="painel-subtitulo"></p>
+    <div id="painel-lista"></div>
+</div>
+
+<script>
+/* Dados que o PHP envia para o JavaScript montar a tela. Sao os mesmos
+   nomes usados em gerenciar_time.php, porque as duas telas compartilham o
+   js/gerenciar_time.js. A diferenca e que aqui a "COLECAO" e o elenco do
+   time real escolhido, e nao as cartas do usuario. */
+const VAGAS      = <?= json_encode(ESQUEMAS[$esquema]['vagas'], JSON_UNESCAPED_UNICODE) ?>;
+const COLECAO    = <?= json_encode(array_map(fn($j) => [
+                        'id'       => (int) $j['id_jogador'],
+                        'nome'     => $j['nome'],
+                        'posicao'  => $j['posicao'],
+                        'raridade' => $j['raridade'],
+                        'forca'    => (int) $j['forca_geral'],
+                        'clube'    => $meuTime['nome_time'],
+                    ], $elenco), JSON_UNESCAPED_UNICODE) ?>;
+const COMPATIVEIS = <?= json_encode(POSICOES_COMPATIVEIS, JSON_UNESCAPED_UNICODE) ?>;
+const ESCALACAO_INICIAL = <?= json_encode($titularesAtuais, JSON_UNESCAPED_UNICODE) ?>;
+const COR_TIME = '#c9962f';
+
+/* Descontos de over de quem joga fora de posicao. Vem do PHP para a regra
+   existir num lugar so: se ela mudar em funcoes.php, muda aqui junto e o
+   que a tela mostra nunca fica diferente do que a simulacao calcula. */
+const PENALIDADES = <?= json_encode([
+    'porDistancia' => array_values(PENALIDADE_POSICAO),
+    'incompativel' => PENALIDADE_INCOMPATIVEL,
+    'goleiro'      => PENALIDADE_GOLEIRO,
+    'minima'       => FORCA_MINIMA_POSICAO,
+]) ?>;
+</script>
+<script src="js/gerenciar_time.js?v=3"></script>
 
 <?php require __DIR__ . '/php/includes/rodape.php'; ?>

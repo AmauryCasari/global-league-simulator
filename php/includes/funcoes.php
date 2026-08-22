@@ -710,3 +710,37 @@ function carregarEscalacao(int $idUsuario, string $modoJogo): ?array
     $escalacao['titulares'] = $titulares->fetchAll();
     return $escalacao;
 }
+
+/**
+ * Titulares que o usuario confirmou para o Modo Mundo, ja com a vaga de
+ * cada um colada (ver anexarVagas).
+ *
+ * Devolve null quando a escalacao salva nao serve mais para a tela atual,
+ * e nesse caso quem chamou escala automaticamente. Isso acontece quando:
+ *   - o usuario ainda nao confirmou nenhuma escalacao no Modo Mundo;
+ *   - ele trocou o esquema tatico (as vagas viraram outras);
+ *   - ele trocou de time, e os titulares salvos sao do time anterior.
+ *
+ * @param array $elenco jogadores do time real escolhido agora
+ */
+function titularesSalvosDoMundo(int $idUsuario, array $elenco, string $esquema): ?array
+{
+    $salva = carregarEscalacao($idUsuario, 'Mundo');
+
+    if (!$salva
+        || $salva['esquema_tatico'] !== $esquema
+        || count($salva['titulares']) !== 11) {
+        return null;
+    }
+
+    $idsDoElenco = array_map('intval', array_column($elenco, 'id_jogador'));
+    $idsSalvos   = array_map('intval', array_column($salva['titulares'], 'id_jogador'));
+
+    // 11 jogadores diferentes e todos do elenco do time escolhido agora
+    if (count(array_unique($idsSalvos)) !== 11
+        || count(array_diff($idsSalvos, $idsDoElenco)) > 0) {
+        return null;
+    }
+
+    return anexarVagas($salva['titulares'], $esquema);
+}

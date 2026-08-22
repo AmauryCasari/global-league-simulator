@@ -78,6 +78,18 @@ function prepararTimesDaPartida(): ?array
         if (!isset(ESQUEMAS[$esquema])) { $esquema = '4-4-2'; }
         if (!isset(ESTILOS[$estilo]))   { $estilo  = 'Equilibrado'; }
 
+        /* Os titulares sao os que o usuario confirmou na tela de escalacao
+           (Figura 19), onde ele pode trocar quem joga em cada posicao.
+           Quando ainda nao ha uma escalacao salva que sirva -- primeira
+           partida, ou o usuario trocou de time ou de esquema --, o sistema
+           escala automaticamente os melhores do elenco. */
+        $elencoUsuario = jogadoresDoTime((int) $timeUsuario['id_time_real']);
+        $titulares     = titularesSalvosDoMundo(idUsuario(), $elencoUsuario, $esquema);
+
+        if ($titulares === null) {
+            $titulares = array_values(montarEscalacaoAutomatica($elencoUsuario, $esquema));
+        }
+
         $mandante = [
             'nome'      => $timeUsuario['nome_time'],
             'escudo'    => $timeUsuario['escudo'],
@@ -85,9 +97,7 @@ function prepararTimesDaPartida(): ?array
             'cor'       => '#c9962f',
             'esquema'   => $esquema,
             'estilo'    => $estilo,
-            'titulares' => array_values(
-                montarEscalacaoAutomatica(jogadoresDoTime((int) $timeUsuario['id_time_real']), $esquema)
-            ),
+            'titulares' => $titulares,
         ];
 
         return ['modo' => 'Mundo', 'tipo' => $tipo,

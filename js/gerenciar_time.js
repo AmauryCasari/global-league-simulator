@@ -1,15 +1,19 @@
 /* =====================================================================
-   GERENCIAMENTO DO TIME (Figuras 26 a 28)
+   CAMPO INTERATIVO DA ESCALACAO
+   Usado em duas telas: "Gerenciar Time" no Modo Meu Time (Figuras 26 a
+   28) e "Escalacao" no Modo Mundo (Figura 19).
    O que este arquivo faz:
    1) desenha os 11 lugares do campo conforme o esquema tatico;
    2) ao clicar num lugar, abre o painel lateral com os jogadores da
-      colecao que servem para aquela posicao;
+      colecao/elenco que servem para aquela posicao;
    3) ao escolher um jogador, coloca ele naquele lugar;
    4) monta a lista de titulares e preenche o campo escondido que o
       formulario "Confirmar" envia para o PHP.
 
    As variaveis VAGAS, COLECAO, COMPATIVEIS, ESCALACAO_INICIAL e COR_TIME
-   vem do PHP (json_encode) na propria pagina gerenciar_time.php.
+   vem do PHP (json_encode) na propria pagina que carrega este arquivo.
+   No Modo Mundo a COLECAO e o elenco do time real escolhido; no Modo Meu
+   Time sao as cartas do usuario. O resto da logica e igual nos dois.
    ===================================================================== */
 
 /* escalacao[vaga] = id do jogador (ou null se a vaga estiver vazia) */
@@ -161,7 +165,7 @@ function atualizarLista() {
     botao.classList.toggle('botao-desativado', preenchidas < 11);
     botao.textContent = (preenchidas < 11)
         ? 'Escale os 11 titulares'
-        : 'Confirmar';
+        : (botao.dataset.rotulo || 'Confirmar');
 }
 
 /* ------------------------------------------------------------------
