@@ -105,14 +105,6 @@ a:hover { text-decoration: underline; }
     text-transform: uppercase;
     text-decoration: none;
 }
-/* bolinha verde antes do nome, como um apito/bola de marcador */
-.topo-marca::before {
-    content: "";
-    width: 9px; height: 9px;
-    border-radius: 50%;
-    background: var(--azul);
-    flex-shrink: 0;
-}
 .topo-marca:hover { color: var(--azul-claro); text-decoration: none; }
 
 .topo-usuario { display: flex; align-items: center; gap: 18px; font-size: 13px; }
@@ -128,18 +120,24 @@ a:hover { text-decoration: underline; }
 .topo-sair { color: var(--texto-fraco); }
 .topo-sair:hover { color: var(--vermelho); }
 
-/* saldo de moedas: chapado, com o numero em monoespacada */
+/* Saldo de moedas: fundo com leve tom ambar (nao so uma borda em cima do
+   fundo escuro), para funcionar como um "selo" do que e precioso no jogo,
+   igual a como a raridade lendaria tambem usa o dourado. */
 .moedas {
-    display: inline-flex; align-items: center; gap: 6px;
-    border: 1px solid var(--borda);
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(201, 150, 47, .12);
+    border: 1px solid rgba(201, 150, 47, .4);
     color: var(--amarelo);
-    padding: 4px 10px;
+    padding: 5px 12px;
     border-radius: var(--canto);
     font-family: var(--fonte-numero);
     font-size: 13px;
     font-weight: 700;
 }
-.moeda-icone { color: var(--amarelo); font-size: 9px; }
+/* Icone de moeda desenhado (disco + friso interno, como uma cunhagem),
+   no lugar do "bullet" de texto -- currentColor pega a cor do .moedas. */
+.moeda-icone { width: 14px; height: 14px; flex-shrink: 0; }
+.moeda-icone svg { width: 100%; height: 100%; display: block; }
 
 /* ---- Area central -------------------------------------------------- */
 .conteudo {
@@ -831,7 +829,6 @@ input[type=color] {
     /* topo: encolhe a marca e aperta os espacos para caber mais coisa */
     .topo { padding: 8px 13px; gap: 8px; }
     .topo-marca { font-size: 16px; letter-spacing: 1px; }
-    .topo-marca::before { width: 7px; height: 7px; }
     .topo-usuario { gap: 11px; font-size: 12px; }
     .moedas { padding: 3px 8px; font-size: 12px; }
     .topo-avatar { width: 24px; height: 24px; }
