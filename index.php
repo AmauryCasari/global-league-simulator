@@ -46,6 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['id_usuario']  = (int) $usuario['id_usuario'];
         $_SESSION['nome_usuario'] = $usuario['nome_usuario'];
         $_SESSION['ultima_regeneracao'] = time();
+        $_SESSION['ultima_atividade']   = time();
 
         definirAviso('Msg2', 'ok');    // "Login efetuado com sucesso"
         irPara('menu.php');

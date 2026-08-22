@@ -25,3 +25,7 @@ define('MOEDAS_DERROTA',  5);
 
 /* Saldo inicial de moedas de um usuario novo */
 define('MOEDAS_INICIAIS', 100);
+
+/* Tempo (em segundos) sem carregar nenhuma pagina ate a sessao expirar
+   sozinha. 1800 = 30 minutos. */
+define('TEMPO_LIMITE_INATIVIDADE', 1800);

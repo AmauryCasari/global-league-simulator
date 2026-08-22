@@ -42,7 +42,6 @@ $svg = 'fill="none" stroke="currentColor" stroke-width="1.6"
 <div class="menu-grade">
 
     <a class="menu-card" href="loja.php">
-        <span class="menu-card-num">01</span>
         <span class="menu-card-icone">
             <svg <?= $svg ?>>
                 <path d="M5.5 8h13l-1.1 12.5H6.6z"/>
@@ -54,7 +53,6 @@ $svg = 'fill="none" stroke="currentColor" stroke-width="1.6"
     </a>
 
     <a class="menu-card" href="colecao.php">
-        <span class="menu-card-num">02</span>
         <span class="menu-card-icone">
             <svg <?= $svg ?>>
                 <rect x="3.2" y="7" width="12" height="14" rx="1.6"/>
@@ -66,7 +64,6 @@ $svg = 'fill="none" stroke="currentColor" stroke-width="1.6"
     </a>
 
     <a class="menu-card" href="historico.php">
-        <span class="menu-card-num">03</span>
         <span class="menu-card-icone">
             <svg <?= $svg ?>>
                 <circle cx="12" cy="12" r="9"/>
@@ -78,7 +75,6 @@ $svg = 'fill="none" stroke="currentColor" stroke-width="1.6"
     </a>
 
     <a class="menu-card" href="perfil.php">
-        <span class="menu-card-num">04</span>
         <span class="menu-card-icone">
             <svg <?= $svg ?>>
                 <circle cx="12" cy="8.4" r="3.7"/>

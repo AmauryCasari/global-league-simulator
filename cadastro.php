@@ -77,6 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $_SESSION['id_usuario']   = (int) $banco->lastInsertId();
     $_SESSION['nome_usuario'] = $nome;
     $_SESSION['ultima_regeneracao'] = time();
+    $_SESSION['ultima_atividade']   = time();
 
     /* Entrega o elenco inicial, senao o usuario novo abre o "Meu Time"
        com a colecao vazia e nao consegue escalar ninguem. */
