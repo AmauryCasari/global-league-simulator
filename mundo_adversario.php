@@ -134,6 +134,6 @@ require __DIR__ . '/php/includes/cabecalho.php';
 const TIMES   = <?= json_encode($times, JSON_UNESCAPED_UNICODE) ?>;
 const ELENCOS = <?= json_encode($elencos, JSON_UNESCAPED_UNICODE) ?>;
 </script>
-<script src="js/escolha_time.js?v=2"></script>
+<script src="js/escolha_time.js?v=3"></script>
 
 <?php require __DIR__ . '/php/includes/rodape.php'; ?>

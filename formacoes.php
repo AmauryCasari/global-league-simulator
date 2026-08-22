@@ -47,7 +47,7 @@ function colunaDoTime(array $time): void
     <div class="lado-time">
         <img src="<?= h(caminhoEscudo($time['escudo'])) ?>" alt="Escudo"
              style="width:56px;height:56px;object-fit:contain"
-             onerror="this.style.display='none'">
+             referrerpolicy="no-referrer" onerror="this.style.display='none'">
 
         <div class="nome-grande"><?= h($time['nome']) ?></div>
         <div class="subtitulo" style="margin:0">

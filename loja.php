@@ -144,7 +144,7 @@ function sortearCartasDoPacote(array $cartasPossiveis, int $quantidade): array
 /* =================== VITRINE (RF6) ================================== */
 try {
     $pacotes = $banco->query(
-        'SELECT id_pacote, nome_pacote, custo_moedas, raridade_contida, quantidade_jogadores
+        'SELECT id_pacote, nome_pacote, icone, custo_moedas, raridade_contida, quantidade_jogadores
          FROM pacotes_loja ORDER BY custo_moedas'
     )->fetchAll();
 } catch (PDOException $e) {
@@ -214,11 +214,28 @@ require __DIR__ . '/php/includes/cabecalho.php';
     <div class="grade-pacotes">
         <?php foreach ($pacotes as $p):
             $podeComprar = $saldo >= (int) $p['custo_moedas'];
-            $icone = 'img/pacote_' . (int) $p['id_pacote'] . '.svg';
+
+            /* Icone do pacote: mesma ideia da caminhoEscudo() dos times --
+               "icone" vazio usa o arquivo antigo pacote_N.svg (se existir);
+               comecando com http(s) e uma URL externa (logo do campeonato);
+               qualquer outro valor e um arquivo dentro de /img (usado
+               quando a logo precisou ser baixada por bloqueio de CORS/CORP
+               do site de origem, como a Copa do Mundo). */
+            $icone = trim($p['icone'] ?? '');
+            if ($icone === '') {
+                $iconeCaminho = 'img/pacote_' . (int) $p['id_pacote'] . '.svg';
+                $temIcone     = is_file(__DIR__ . '/' . $iconeCaminho);
+            } elseif (str_starts_with($icone, 'http://') || str_starts_with($icone, 'https://')) {
+                $iconeCaminho = $icone;
+                $temIcone     = true;
+            } else {
+                $iconeCaminho = 'img/' . $icone;
+                $temIcone     = is_file(__DIR__ . '/' . $iconeCaminho);
+            }
         ?>
             <div class="pacote">
-                <?php if (is_file(__DIR__ . '/' . $icone)): ?>
-                    <img src="<?= h($icone) ?>" alt="" style="width:70px;height:70px">
+                <?php if ($temIcone): ?>
+                    <img src="<?= h($iconeCaminho) ?>" alt="" class="pacote-icone" referrerpolicy="no-referrer">
                 <?php else: ?>
                     <div class="icone">&#127183;</div>
                 <?php endif; ?>

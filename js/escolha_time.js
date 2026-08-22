@@ -67,7 +67,7 @@ function mostrarTime() {
 
     // Cabecalho do painel: escudo + nome + pais + forca
     let html = '<div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">'
-             + '<img src="' + caminhoEscudo(time.escudo) + '" alt="Escudo" style="width:64px;height:64px;object-fit:contain"'
+             + '<img src="' + caminhoEscudo(time.escudo) + '" alt="Escudo" referrerpolicy="no-referrer" style="width:64px;height:64px;object-fit:contain"'
              + ' onerror="this.style.display=\'none\'">'
              + '<div>'
              + '<div style="font-size:22px;font-weight:800">' + time.nome_time + '</div>'

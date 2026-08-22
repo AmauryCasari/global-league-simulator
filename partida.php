@@ -165,13 +165,13 @@ function linhaEstatistica(string $rotulo, $valorM, $valorV): void
 <!-- ---------- Placar ---------- -->
 <div class="placar">
     <div>
-        <img src="<?= h(caminhoEscudo($partidaSalva['escudo_mandante'])) ?>" alt="Escudo" class="placar-escudo" width="48" height="48">
+        <img src="<?= h(caminhoEscudo($partidaSalva['escudo_mandante'])) ?>" alt="Escudo" class="placar-escudo" width="48" height="48" referrerpolicy="no-referrer">
         <div class="time-nome"><?= h($partidaSalva['time_mandante']) ?></div>
         <div class="numero"><?= $golsMandante ?></div>
     </div>
     <div class="traco">×</div>
     <div>
-        <img src="<?= h(caminhoEscudo($partidaSalva['escudo_visitante'])) ?>" alt="Escudo" class="placar-escudo" width="48" height="48">
+        <img src="<?= h(caminhoEscudo($partidaSalva['escudo_visitante'])) ?>" alt="Escudo" class="placar-escudo" width="48" height="48" referrerpolicy="no-referrer">
         <div class="time-nome"><?= h($partidaSalva['time_visitante']) ?></div>
         <div class="numero"><?= $golsVisitante ?></div>
     </div>

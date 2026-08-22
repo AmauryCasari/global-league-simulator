@@ -34,9 +34,6 @@ $svg = 'fill="none" stroke="currentColor" stroke-width="1.6"
         <span class="menu-hero-titulo">Jogar</span>
         <span class="menu-hero-sub">Escolher o modo e simular uma partida</span>
     </span>
-    <span class="menu-hero-seta">
-        <svg <?= $svg ?>><path d="M5 12h13M12.5 6l6 6-6 6"/></svg>
-    </span>
 </a>
 
 <div class="menu-grade">

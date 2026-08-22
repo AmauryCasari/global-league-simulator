@@ -30,7 +30,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
 <div class="caixa" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
     <img src="<?= h(caminhoEscudo($clube['escudo'])) ?>" alt="Escudo"
          style="width:72px;height:72px;object-fit:contain;border-radius:8px"
-         onerror="this.style.display='none'">
+         referrerpolicy="no-referrer" onerror="this.style.display='none'">
     <div>
         <h1 style="margin:0"><?= h($clube['nome_time']) ?></h1>
         <p class="subtitulo" style="margin:6px 0 0">

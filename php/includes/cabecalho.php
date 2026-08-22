@@ -17,7 +17,7 @@ $usuarioLogado = estaLogado() ? usuarioAtual() : null;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= h($tituloPagina) ?> | Global League Simulator</title>
     <link rel="stylesheet" href="css/fontes.css">
-    <link rel="stylesheet" href="css/estilo.css?v=14">
+    <link rel="stylesheet" href="css/estilo.css?v=15">
     <script>
     /* Se esta pagina foi restaurada do cache de navegacao do proprio
        navegador (o "bfcache" usado nos botoes Voltar/Avancar), forca um
@@ -43,17 +43,11 @@ $usuarioLogado = estaLogado() ? usuarioAtual() : null;
     <?php if ($usuarioLogado): ?>
         <div class="topo-usuario">
             <span class="moedas" title="Suas moedas virtuais">
-                <span class="moeda-icone">
-                    <svg viewBox="0 0 24 24" fill="none">
-                        <circle cx="12" cy="12" r="9.5" fill="currentColor"/>
-                        <circle cx="12" cy="12" r="9.5" fill="none" stroke="rgba(0,0,0,.28)"/>
-                        <circle cx="12" cy="12" r="6.4" fill="none" stroke="rgba(0,0,0,.28)"/>
-                    </svg>
-                </span>
+                <img src="https://cdn-icons-png.flaticon.com/512/1175/1175277.png" alt="" class="moeda-icone">
                 <?= (int) $usuarioLogado['saldo_moedas'] ?>
             </span>
             <a href="perfil.php" class="topo-link topo-perfil">
-                <img src="<?= h(caminhoFotoPerfil($usuarioLogado)) ?>" alt="" class="topo-avatar" width="30" height="30">
+                <img src="<?= h(caminhoFotoPerfil($usuarioLogado)) ?>" alt="" class="topo-avatar" width="30" height="30" referrerpolicy="no-referrer">
                 <?= h($usuarioLogado['nome_usuario']) ?>
             </a>
             <a href="logout.php" class="topo-link topo-sair">Sair</a>

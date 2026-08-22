@@ -90,7 +90,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
         <button type="submit" name="modo" value="Meu Time" class="menu-item" style="cursor:pointer">
             <span class="icone">
                 <img src="<?= h(caminhoEscudo($clube['escudo'] ?? '')) ?>" alt=""
-                     class="icone-escudo" width="34" height="34">
+                     class="icone-escudo" width="34" height="34" referrerpolicy="no-referrer">
             </span>
             MEU TIME
             <small>
