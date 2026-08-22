@@ -17,17 +17,21 @@ $usuarioLogado = estaLogado() ? usuarioAtual() : null;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= h($tituloPagina) ?> | Global League Simulator</title>
     <link rel="stylesheet" href="css/fontes.css">
-    <link rel="stylesheet" href="css/estilo.css?v=15">
+    <link rel="stylesheet" href="css/estilo.css?v=16">
     <script>
-    /* Se esta pagina foi restaurada do cache de navegacao do proprio
-       navegador (o "bfcache" usado nos botoes Voltar/Avancar), forca um
-       recarregamento de verdade. Sem isso, em navegadores como o Chrome,
-       o Cache-Control: no-store (que ja mandamos no cabecalho HTTP para
-       paginas protegidas) nao impede sozinho que uma copia antiga da
-       tela -- de quando o usuario ainda estava logado, por exemplo --
-       reapareca ao apertar Voltar, porque o bfcache guarda a pagina
-       inteira em memoria e e um mecanismo separado do cache HTTP normal.
-       O evento "pageshow" com persisted=true e como se detecta isso. */
+    /* Impede esta pagina de ficar no "bfcache" (o cache de navegacao usado
+       nos botoes Voltar/Avancar, que guarda a pagina inteira em memoria).
+       O Chrome trata a simples presenca de um listener de "unload" como
+       sinal de que a pagina nao deve ir para esse cache -- e assim o
+       botao Voltar precisa buscar a pagina de novo no servidor, sem nem
+       chegar a mostrar uma copia antiga na tela (nem por um instante). */
+    window.addEventListener('unload', function () {});
+
+    /* Reforco para os navegadores onde o truque acima nao for suficiente
+       (ex.: Firefox e Safari ainda podem guardar a pagina no bfcache mesmo
+       com o listener de unload). Se mesmo assim uma copia em cache for
+       restaurada, isto forca um recarregamento de verdade assim que ela
+       aparecer -- sem esperar clique nenhum do usuario. */
     window.addEventListener('pageshow', function (evento) {
         if (evento.persisted) {
             location.reload();
