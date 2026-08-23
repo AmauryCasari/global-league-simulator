@@ -83,6 +83,11 @@ $mostrarVoltar = $clube ? 'meu_time.php' : 'modo.php';
 require __DIR__ . '/php/includes/cabecalho.php';
 ?>
 
+<!-- Coluna estreita centralizada na pagina: o titulo acompanha a caixa,
+     senao ele ficaria colado na esquerda e a caixa no meio (mesmo
+     padrao usado em perfil.php). -->
+<div class="coluna-centrada">
+
 <h1><?= $clube ? 'Editar identidade do clube' : 'Crie o seu clube' ?></h1>
 <p class="subtitulo">
     <?= $clube
@@ -90,7 +95,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
         : 'Antes de jogar no modo Meu Time, defina a identidade do seu clube.' ?>
 </p>
 
-<div class="caixa" style="max-width:520px">
+<div class="caixa">
     <form method="post" action="criar_time.php">
         <?php campoCsrf(); ?>
 
@@ -113,5 +118,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
         </button>
     </form>
 </div>
+
+</div><!-- /coluna-centrada -->
 
 <?php require __DIR__ . '/php/includes/rodape.php'; ?>
