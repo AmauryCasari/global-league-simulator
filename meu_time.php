@@ -58,37 +58,46 @@ require __DIR__ . '/php/includes/cabecalho.php';
             <?php campoCsrf(); ?>
             <button type="submit" class="menu-item" style="cursor:pointer">
                 <span class="icone">&#9917;</span>
-                JOGAR
-                <small>O sistema sorteia um adversário do seu nível e você ganha moedas</small>
+                <span class="menu-item-texto">
+                    <span class="menu-item-titulo">Jogar</span>
+                    <small>O sistema sorteia um adversário do seu nível e você ganha moedas</small>
+                </span>
             </button>
         </form>
     <?php else: ?>
         <span class="menu-item" style="opacity:.5;cursor:not-allowed">
             <span class="icone">&#9917;</span>
-            JOGAR
-            <small>Complete os 11 titulares para liberar</small>
+            <span class="menu-item-texto">
+                <span class="menu-item-titulo">Jogar</span>
+                <small>Complete os 11 titulares para liberar</small>
+            </span>
         </span>
     <?php endif; ?>
 
     <a class="menu-item" href="gerenciar_time.php">
         <span class="icone">&#128203;</span>
-        GERENCIAR TIME
-        <small>Escolher os titulares, o esquema tático e o estilo de jogo</small>
+        <span class="menu-item-texto">
+            <span class="menu-item-titulo">Gerenciar time</span>
+            <small>Escolher os titulares, o esquema tático e o estilo de jogo</small>
+        </span>
     </a>
 
-</div>
-
-<div class="menu-botoes">
     <a class="menu-item" href="loja.php">
         <span class="icone">&#128722;</span>
-        LOJA
-        <small>Comprar mais jogadores</small>
+        <span class="menu-item-texto">
+            <span class="menu-item-titulo">Loja</span>
+            <small>Comprar mais jogadores</small>
+        </span>
     </a>
+
     <a class="menu-item" href="colecao.php">
         <span class="icone">&#127183;</span>
-        COLEÇÃO
-        <small>Ver todas as suas cartas</small>
+        <span class="menu-item-texto">
+            <span class="menu-item-titulo">Coleção</span>
+            <small>Ver todas as suas cartas</small>
+        </span>
     </a>
+
 </div>
 
 <?php require __DIR__ . '/php/includes/rodape.php'; ?>

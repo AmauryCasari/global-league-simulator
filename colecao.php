@@ -60,14 +60,11 @@ require __DIR__ . '/php/includes/cabecalho.php';
                 <div class="forca"><?= (int) $carta['forca_geral'] ?></div>
                 <div class="nome"><?= h($carta['nome']) ?></div>
                 <div class="pos"><?= h($carta['posicao']) ?> — <?= h(nomePosicao($carta['posicao'])) ?></div>
-                <div class="clube"><?= h($carta['nome_time']) ?></div>
             </div>
         <?php endforeach; ?>
     </div>
 
-    <p class="subtitulo" id="contador-filtro" style="margin-top:16px"></p>
-
-    <script src="js/colecao.js"></script>
+    <script src="js/colecao.js?v=2"></script>
 
 <?php endif; ?>
 

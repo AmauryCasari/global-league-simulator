@@ -6,22 +6,13 @@
 
 const botoesFiltro = document.querySelectorAll('#filtros-posicao .filtro');
 const cartasColecao = document.querySelectorAll('#grade-colecao .carta');
-const contador = document.getElementById('contador-filtro');
 
 /* Aplica o filtro escolhido */
 function aplicarFiltro(posicao) {
-    let visiveis = 0;
-
     cartasColecao.forEach(function (carta) {
         const combina = (posicao === 'todas' || carta.dataset.posicao === posicao);
         carta.style.display = combina ? '' : 'none';
-        if (combina) { visiveis++; }
     });
-
-    if (contador) {
-        contador.textContent = 'Mostrando ' + visiveis + ' carta(s)'
-            + (posicao === 'todas' ? '.' : ' na posição ' + posicao + '.');
-    }
 }
 
 // Liga o clique de cada botao de filtro

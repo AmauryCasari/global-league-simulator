@@ -45,8 +45,10 @@ $svg = 'fill="none" stroke="currentColor" stroke-width="1.6"
                 <path d="M9 8V5.8a3 3 0 0 1 6 0V8"/>
             </svg>
         </span>
-        <span class="menu-card-titulo">Loja</span>
-        <span class="menu-card-sub">Comprar pacotes de jogadores</span>
+        <span class="menu-card-texto">
+            <span class="menu-card-titulo">Loja</span>
+            <span class="menu-card-sub">Comprar pacotes de jogadores</span>
+        </span>
     </a>
 
     <a class="menu-card" href="colecao.php">
@@ -56,8 +58,10 @@ $svg = 'fill="none" stroke="currentColor" stroke-width="1.6"
                 <path d="M7.6 7V4.6A1.6 1.6 0 0 1 9.2 3h9.6a1.6 1.6 0 0 1 1.6 1.6V17a1.6 1.6 0 0 1-1.6 1.6h-3.6"/>
             </svg>
         </span>
-        <span class="menu-card-titulo">Coleção</span>
-        <span class="menu-card-sub">Ver as cartas que você já tem</span>
+        <span class="menu-card-texto">
+            <span class="menu-card-titulo">Coleção</span>
+            <span class="menu-card-sub">Ver as cartas que você já tem</span>
+        </span>
     </a>
 
     <a class="menu-card" href="historico.php">
@@ -67,8 +71,10 @@ $svg = 'fill="none" stroke="currentColor" stroke-width="1.6"
                 <path d="M12 6.8V12l3.6 2.1"/>
             </svg>
         </span>
-        <span class="menu-card-titulo">Histórico</span>
-        <span class="menu-card-sub">Partidas que você já simulou</span>
+        <span class="menu-card-texto">
+            <span class="menu-card-titulo">Histórico</span>
+            <span class="menu-card-sub">Partidas que você já simulou</span>
+        </span>
     </a>
 
     <a class="menu-card" href="perfil.php">
@@ -78,8 +84,10 @@ $svg = 'fill="none" stroke="currentColor" stroke-width="1.6"
                 <path d="M4.8 20.4c0-3.9 3.2-6.3 7.2-6.3s7.2 2.4 7.2 6.3"/>
             </svg>
         </span>
-        <span class="menu-card-titulo">Perfil</span>
-        <span class="menu-card-sub">Alterar seus dados de usuário</span>
+        <span class="menu-card-texto">
+            <span class="menu-card-titulo">Perfil</span>
+            <span class="menu-card-sub">Alterar seus dados de usuário</span>
+        </span>
     </a>
 
 </div>

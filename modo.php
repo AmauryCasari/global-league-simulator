@@ -83,8 +83,10 @@ require __DIR__ . '/php/includes/cabecalho.php';
                     <path d="M12 3c2.4 2.4 3.6 5.4 3.6 9s-1.2 6.6-3.6 9c-2.4-2.4-3.6-5.4-3.6-9S9.6 5.4 12 3z"/>
                 </svg>
             </span>
-            MUNDO
-            <small>Escolha um time real já cadastrado e jogue um amistoso</small>
+            <span class="menu-item-texto">
+                <span class="menu-item-titulo">Mundo</span>
+                <small>Escolha um time real já cadastrado e jogue um amistoso</small>
+            </span>
         </button>
 
         <button type="submit" name="modo" value="Meu Time" class="menu-item" style="cursor:pointer">
@@ -92,12 +94,14 @@ require __DIR__ . '/php/includes/cabecalho.php';
                 <img src="<?= h(caminhoEscudo($clube['escudo'] ?? '')) ?>" alt=""
                      class="icone-escudo" width="34" height="34" referrerpolicy="no-referrer">
             </span>
-            MEU TIME
-            <small>
-                <?= $clube
-                    ? h($clube['nome_time']) . ' — monte o elenco e ganhe moedas'
-                    : 'Crie seu clube, monte o elenco com suas cartas e ganhe moedas' ?>
-            </small>
+            <span class="menu-item-texto">
+                <span class="menu-item-titulo">Meu Time</span>
+                <small>
+                    <?= $clube
+                        ? h($clube['nome_time']) . ' — monte o elenco e ganhe moedas'
+                        : 'Crie seu clube, monte o elenco com suas cartas e ganhe moedas' ?>
+                </small>
+            </span>
         </button>
 
     </div>
