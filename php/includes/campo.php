@@ -37,7 +37,8 @@ function desenharCampo(string $esquema, array $escalacao, bool $clicavel = false
             $perda       = 0;
             if (!$vazia) {
                 $forcaNaVaga = forcaNaPosicao(
-                    (int) $jogador['forca_geral'], $jogador['posicao'], $vaga['pos']
+                    (int) $jogador['forca_geral'], $jogador['posicao'], $vaga['pos'],
+                    $jogador['posicoes_secundarias'] ?? []
                 );
                 $perda = (int) $jogador['forca_geral'] - $forcaNaVaga;
             }

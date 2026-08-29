@@ -426,6 +426,7 @@ input[type=color] {
 }
 .carta .nome { font-size: 16px; font-weight: 600; margin: 12px 0 6px; min-height: 40px; }
 .carta .pos  { font-size: 13px; color: var(--texto-fraco); text-transform: uppercase; letter-spacing: .5px; }
+.carta .pos-sec { font-size: 11px; color: var(--texto-fraco); margin-top: 3px; }
 .carta .selo {
     position: absolute; top: 12px; right: 13px;
     font-size: 11px; text-transform: uppercase; letter-spacing: .8px; font-weight: 700;

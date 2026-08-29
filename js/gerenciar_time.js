@@ -49,8 +49,11 @@ function nomeCurto(nome) {
 /* Over que o jogador realmente tem NA VAGA em que for escalado.
    E a mesma regra do forcaNaPosicao() do PHP -- os numeros do desconto
    vem de la (constante PENALIDADES), para nao existirem duas versoes. */
-function forcaNaPosicao(forca, posicaoJogador, posicaoVaga) {
-    if (posicaoJogador === posicaoVaga) {
+function forcaNaPosicao(forca, posicaoJogador, posicaoVaga, posicoesSecundarias) {
+    posicoesSecundarias = posicoesSecundarias || [];
+
+    // Na posicao certa (natural ou secundaria) o over e o total, sem desconto
+    if (posicaoJogador === posicaoVaga || posicoesSecundarias.indexOf(posicaoVaga) !== -1) {
         return forca;
     }
     // goleiro na linha (ou jogador de linha no gol): o pior caso
@@ -69,7 +72,7 @@ function forcaNaPosicao(forca, posicaoJogador, posicaoVaga) {
 
 /* Quanto o jogador perde de over se for escalado naquela vaga (0 = nada) */
 function perdaNaVaga(jogador, vaga) {
-    return jogador.forca - forcaNaPosicao(jogador.forca, jogador.posicao, vaga.pos);
+    return jogador.forca - forcaNaPosicao(jogador.forca, jogador.posicao, vaga.pos, jogador.posicoesSecundarias);
 }
 
 /* ------------------------------------------------------------------
@@ -182,19 +185,14 @@ function abrirPainel(indiceVaga) {
         return id !== null && i !== indiceVaga;
     });
 
-    const aceitas = COMPATIVEIS[vaga.pos] || [vaga.pos];
-
-    /* Ordena: primeiro quem joga exatamente na posicao da vaga, depois as
-       posicoes compativeis, e dentro de cada grupo o mais forte primeiro. */
+    /* Ordena: primeiro quem perde menos over jogando nessa vaga (posicao
+       natural ou secundaria empatam em 1o lugar, com perda 0), e dentro de
+       cada grupo o mais forte primeiro. */
     const disponiveis = COLECAO
         .filter(function (j) { return usados.indexOf(j.id) === -1; })
-        .map(function (j) {
-            let prioridade = aceitas.indexOf(j.posicao);
-            if (prioridade === -1) { prioridade = 90; }   // fora de posicao
-            return { jogador: j, prioridade: prioridade };
-        })
+        .map(function (j) { return { jogador: j, perda: perdaNaVaga(j, vaga) }; })
         .sort(function (a, b) {
-            if (a.prioridade !== b.prioridade) { return a.prioridade - b.prioridade; }
+            if (a.perda !== b.perda) { return a.perda - b.perda; }
             return b.jogador.forca - a.jogador.forca;
         });
 
@@ -227,6 +225,9 @@ function abrirPainel(indiceVaga) {
               + '<span class="of">' + forcaNaVaga + '</span>'
               + '<span><strong>' + j.nome + '</strong><br>'
               + '<span class="op">' + j.posicao + ' &middot; ' + j.raridade + ' &middot; ' + j.clube
+              + ((j.posicoesSecundarias && j.posicoesSecundarias.length)
+                    ? ' &middot; tb. joga: ' + j.posicoesSecundarias.join('/')
+                    : '')
               + (perda > 0
                     ? '<br><span class="op-queda">fora de posição: '
                       + j.forca + ' &rarr; ' + forcaNaVaga + ' (&minus;' + perda + ')</span>'

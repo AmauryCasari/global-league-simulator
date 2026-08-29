@@ -70,11 +70,12 @@ function forcaDoSetor(array $titulares, array $posicoes): float
             continue;
         }
 
-        // Fora da posicao natural, ele rende menos (ver forcaNaPosicao)
+        // Fora da posicao natural e das secundarias, ele rende menos (ver forcaNaPosicao)
         $forca = forcaNaPosicao(
             (int) $jogador['forca_geral'],
             $jogador['posicao'],
-            $posicaoVaga
+            $posicaoVaga,
+            $jogador['posicoes_secundarias'] ?? []
         );
 
         // O goleiro pesa 1.5 na defesa porque influencia muito

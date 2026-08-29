@@ -67,6 +67,24 @@ CREATE TABLE jogadores (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ---------------------------------------------------------------------
+-- TABELA: jogador_posicoes_secundarias  (FK -> jogadores)
+-- Alem da posicao natural (coluna "posicao" de jogadores), um jogador
+-- pode ter ate 3 posicoes secundarias, onde ele rende o over TOTAL --
+-- sem o desconto de quem esta fora de posicao (ver forcaNaPosicao() em
+-- php/includes/funcoes.php). E opcional: a maioria dos jogadores nao
+-- tem nenhuma linha aqui.
+-- O limite de 3 nao e imposto pelo banco, so por quem cadastra os dados
+-- diretamente neste arquivo -- nao ha tela para o usuario editar isso.
+-- ---------------------------------------------------------------------
+CREATE TABLE jogador_posicoes_secundarias (
+    id_jogador  INT          NOT NULL,
+    posicao     VARCHAR(30)  NOT NULL,
+    PRIMARY KEY (id_jogador, posicao),
+    CONSTRAINT fk_pos_secundaria_jogador FOREIGN KEY (id_jogador)
+        REFERENCES jogadores (id_jogador) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ---------------------------------------------------------------------
 -- TABELA: colecao_usuario  (FK -> usuario, jogadores)
 -- Cartas que o usuario ganhou abrindo pacotes.
 -- A chave unica (usuario + jogador) permite usar ON DUPLICATE KEY UPDATE
@@ -301,6 +319,33 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (5, 'Sidnei Vasques',    'PE',  69),
 (5, 'Rogerio Manchini',  'ATA', 73),
 (5, 'Bady Correa',       'ATA', 67);
+
+-- ---------------------------------------------------------------------
+-- POSICOES SECUNDARIAS -- so em alguns jogadores versateis, para
+-- demonstrar o recurso (a maioria do elenco continua sem nenhuma).
+-- ids seguem a ordem de insercao acima: 1-16 Corinthians, 17-32 Milan,
+-- 33-48 Sao Paulo, 49-64 Barcelona, 65-80 Base Global.
+-- ---------------------------------------------------------------------
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) VALUES
+(2,  'LE'),                            -- Matheuzinho (LD) tambem joga de lateral esquerdo
+(6,  'ZAG'), (6,  'MC'),               -- Raniele (VOL) tambem cobre a zaga e o meio
+(8,  'PE'),  (8,  'PD'),               -- Rodrigo Garro (MC) tambem joga aberto pelos lados
+(12, 'PD'),                            -- Vitinho (PE) tambem joga do outro lado
+(18, 'PD'), (18, 'MC'),                -- Saelemaekers (LD) versatil, joga de ponta e de meia
+(21, 'LD'),                            -- Estupinan (LE) tambem joga de lateral direito
+(23, 'MC'),                            -- Bennacer (VOL) tambem joga de meia
+(26, 'PE'), (26, 'ATA'), (26, 'MC'),   -- Pulisic (PD) o mais versatil do elenco
+(28, 'PD'), (28, 'ATA'),               -- Rafael Leao (PE) tambem joga do outro lado e centralizado
+(34, 'LE'),                            -- Wendell (LD) tambem joga de lateral esquerdo
+(39, 'VOL'),                           -- Marcos Antonio (MC) tambem joga de volante
+(43, 'PD'), (43, 'MC'),                -- Ferreirinha (PE) tambem joga do outro lado e centralizado
+(50, 'ZAG'),                           -- Jules Kounde (LD) formado como zagueiro
+(54, 'MC'),                            -- Frenkie de Jong (VOL) tambem joga de meia
+(57, 'PE'), (57, 'ATA'),               -- Lamine Yamal (PD) tambem joga do outro lado e centralizado
+(59, 'PD'), (59, 'ATA'),               -- Raphinha (PE) tambem joga do outro lado e centralizado
+(63, 'PD'), (63, 'ATA'),               -- Fermin Lopez (MC) tambem joga aberto e centralizado
+(72, 'ZAG'), (72, 'MC'),               -- Tarcisio Bueno (VOL) tambem cobre a zaga e o meio
+(74, 'PD'), (74, 'PE');                -- Higino Salvatti (MC) tambem joga aberto pelos lados
 
 -- ---------------------------------------------------------------------
 -- REGRA DE RARIDADE (a mesma esta em php/includes/funcoes.php)

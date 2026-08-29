@@ -368,10 +368,12 @@ const FORCA_MINIMA_POSICAO    = 40;   // piso: ninguem cai abaixo disso
  * @param string $posicaoJogador posicao natural dele (ex: 'ZAG')
  * @param string $posicaoVaga    posicao da vaga onde foi escalado (ex: 'ATA')
  */
-function forcaNaPosicao(int $forca, string $posicaoJogador, string $posicaoVaga): int
-{
-    // Na posicao certa: nada muda
-    if ($posicaoJogador === $posicaoVaga) {
+function forcaNaPosicao(
+    int $forca, string $posicaoJogador, string $posicaoVaga, array $posicoesSecundarias = []
+): int {
+    /* Na posicao certa (natural ou secundaria) o jogador rende o over
+       total -- so quem esta escalado fora de todas elas perde pontos. */
+    if ($posicaoJogador === $posicaoVaga || in_array($posicaoVaga, $posicoesSecundarias, true)) {
         return $forca;
     }
 
@@ -401,7 +403,9 @@ function perdaPorPosicao(array $jogador): int
         return 0;
     }
     $forca = (int) $jogador['forca_geral'];
-    return $forca - forcaNaPosicao($forca, $jogador['posicao'], $jogador['vaga']['pos']);
+    return $forca - forcaNaPosicao(
+        $forca, $jogador['posicao'], $jogador['vaga']['pos'], $jogador['posicoes_secundarias'] ?? []
+    );
 }
 
 /**
@@ -477,17 +481,31 @@ function montarEscalacaoAutomatica(array $jogadores, string $esquema): array
     foreach ($vagas as $indice => $vaga) {
         $escolhido = null;
 
-        // 1a tentativa: respeitando a lista de posicoes compativeis, em ordem
-        foreach (POSICOES_COMPATIVEIS[$vaga['pos']] as $posicaoAceita) {
-            foreach ($jogadores as $jogador) {
-                if (in_array($jogador['id_jogador'], $usados, true)) continue;
-                if ($jogador['posicao'] !== $posicaoAceita) continue;
-                $escolhido = $jogador;
-                break 2;
+        /* 1a tentativa: sem nenhum desconto de over -- posicao natural OU
+           uma das posicoes secundarias do jogador (ver forcaNaPosicao). */
+        foreach ($jogadores as $jogador) {
+            if (in_array($jogador['id_jogador'], $usados, true)) continue;
+            $natural    = ($jogador['posicao'] === $vaga['pos']);
+            $secundaria = in_array($vaga['pos'], $jogador['posicoes_secundarias'] ?? [], true);
+            if (!$natural && !$secundaria) continue;
+            $escolhido = $jogador;
+            break;
+        }
+
+        // 2a tentativa: proxima posicao compativel da lista, em ordem
+        if ($escolhido === null) {
+            foreach (POSICOES_COMPATIVEIS[$vaga['pos']] as $posicaoAceita) {
+                if ($posicaoAceita === $vaga['pos']) continue;   // ja tentado acima
+                foreach ($jogadores as $jogador) {
+                    if (in_array($jogador['id_jogador'], $usados, true)) continue;
+                    if ($jogador['posicao'] !== $posicaoAceita) continue;
+                    $escolhido = $jogador;
+                    break 2;
+                }
             }
         }
 
-        // 2a tentativa: elenco curto -> pega qualquer jogador de linha livre
+        // 3a tentativa: elenco curto -> pega qualquer jogador de linha livre
         if ($escolhido === null) {
             foreach ($jogadores as $jogador) {
                 if (in_array($jogador['id_jogador'], $usados, true)) continue;
@@ -506,15 +524,37 @@ function montarEscalacaoAutomatica(array $jogadores, string $esquema): array
     return $escalacao;
 }
 
+/* ---------------------------------------------------------------------
+   POSICOES SECUNDARIAS
+   Pedaco de SQL reaproveitado em toda consulta que busca jogadores: junta
+   as posicoes secundarias de cada um numa string "LD,MC" (ou null se nao
+   tiver nenhuma). comPosicoesSecundarias() desfaz essa string num array,
+   no formato que forcaNaPosicao() e montarEscalacaoAutomatica() esperam.
+   --------------------------------------------------------------------- */
+const SQL_POSICOES_SECUNDARIAS = "(SELECT GROUP_CONCAT(ps.posicao ORDER BY ps.posicao SEPARATOR ',')
+     FROM jogador_posicoes_secundarias ps WHERE ps.id_jogador = j.id_jogador) AS posicoes_secundarias";
+
+function comPosicoesSecundarias(array $jogadores): array
+{
+    foreach ($jogadores as &$jogador) {
+        $jogador['posicoes_secundarias'] = !empty($jogador['posicoes_secundarias'])
+            ? explode(',', $jogador['posicoes_secundarias'])
+            : [];
+    }
+    unset($jogador);
+    return $jogadores;
+}
+
 /** Busca todos os jogadores de um time real. */
 function jogadoresDoTime(int $idTimeReal): array
 {
     $sql = conectar()->prepare(
-        'SELECT id_jogador, id_time_real, nome, posicao, raridade, forca_geral
-         FROM jogadores WHERE id_time_real = ? ORDER BY forca_geral DESC'
+        'SELECT j.id_jogador, j.id_time_real, j.nome, j.posicao, j.raridade, j.forca_geral,
+                ' . SQL_POSICOES_SECUNDARIAS . '
+         FROM jogadores j WHERE j.id_time_real = ? ORDER BY j.forca_geral DESC'
     );
     $sql->execute([$idTimeReal]);
-    return $sql->fetchAll();
+    return comPosicoesSecundarias($sql->fetchAll());
 }
 
 /**
@@ -548,7 +588,8 @@ function jogadoresDaColecao(int $idUsuario): array
 {
     $sql = conectar()->prepare(
         'SELECT j.id_jogador, j.id_time_real, j.nome, j.posicao, j.raridade,
-                j.forca_geral, c.quantidade_copias, t.nome_time
+                j.forca_geral, c.quantidade_copias, t.nome_time,
+                ' . SQL_POSICOES_SECUNDARIAS . '
          FROM colecao_usuario c
          JOIN jogadores j    ON j.id_jogador   = c.id_jogador
          JOIN times_reais t  ON t.id_time_real = j.id_time_real
@@ -556,7 +597,7 @@ function jogadoresDaColecao(int $idUsuario): array
          ORDER BY j.forca_geral DESC'
     );
     $sql->execute([$idUsuario]);
-    return $sql->fetchAll();
+    return comPosicoesSecundarias($sql->fetchAll());
 }
 
 /**
@@ -574,7 +615,7 @@ function mediaForca(array $jogadores): int
     foreach ($jogadores as $j) {
         $forca = (int) $j['forca_geral'];
         if (!empty($j['vaga']['pos'])) {
-            $forca = forcaNaPosicao($forca, $j['posicao'], $j['vaga']['pos']);
+            $forca = forcaNaPosicao($forca, $j['posicao'], $j['vaga']['pos'], $j['posicoes_secundarias'] ?? []);
         }
         $soma += $forca;
     }
@@ -699,7 +740,8 @@ function carregarEscalacao(int $idUsuario, string $modoJogo): ?array
     }
 
     $titulares = $banco->prepare(
-        'SELECT j.id_jogador, j.id_time_real, j.nome, j.posicao, j.raridade, j.forca_geral
+        'SELECT j.id_jogador, j.id_time_real, j.nome, j.posicao, j.raridade, j.forca_geral,
+                ' . SQL_POSICOES_SECUNDARIAS . '
          FROM titulares_escalacao t
          JOIN jogadores j ON j.id_jogador = t.id_jogador
          WHERE t.id_escalacao = ?
@@ -707,7 +749,7 @@ function carregarEscalacao(int $idUsuario, string $modoJogo): ?array
     );
     $titulares->execute([(int) $escalacao['id_escalacao']]);
 
-    $escalacao['titulares'] = $titulares->fetchAll();
+    $escalacao['titulares'] = comPosicoesSecundarias($titulares->fetchAll());
     return $escalacao;
 }
 

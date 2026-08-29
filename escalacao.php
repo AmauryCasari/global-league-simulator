@@ -235,12 +235,13 @@ require __DIR__ . '/php/includes/cabecalho.php';
    time real escolhido, e nao as cartas do usuario. */
 const VAGAS      = <?= json_encode(ESQUEMAS[$esquema]['vagas'], JSON_UNESCAPED_UNICODE) ?>;
 const COLECAO    = <?= json_encode(array_map(fn($j) => [
-                        'id'       => (int) $j['id_jogador'],
-                        'nome'     => $j['nome'],
-                        'posicao'  => $j['posicao'],
-                        'raridade' => $j['raridade'],
-                        'forca'    => (int) $j['forca_geral'],
-                        'clube'    => $meuTime['nome_time'],
+                        'id'                  => (int) $j['id_jogador'],
+                        'nome'                => $j['nome'],
+                        'posicao'             => $j['posicao'],
+                        'raridade'            => $j['raridade'],
+                        'forca'               => (int) $j['forca_geral'],
+                        'clube'               => $meuTime['nome_time'],
+                        'posicoesSecundarias' => $j['posicoes_secundarias'],
                     ], $elenco), JSON_UNESCAPED_UNICODE) ?>;
 const COMPATIVEIS = <?= json_encode(POSICOES_COMPATIVEIS, JSON_UNESCAPED_UNICODE) ?>;
 const ESCALACAO_INICIAL = <?= json_encode($titularesAtuais, JSON_UNESCAPED_UNICODE) ?>;
@@ -256,6 +257,6 @@ const PENALIDADES = <?= json_encode([
     'minima'       => FORCA_MINIMA_POSICAO,
 ]) ?>;
 </script>
-<script src="js/gerenciar_time.js?v=3"></script>
+<script src="js/gerenciar_time.js?v=4"></script>
 
 <?php require __DIR__ . '/php/includes/rodape.php'; ?>

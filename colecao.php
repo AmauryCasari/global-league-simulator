@@ -60,6 +60,9 @@ require __DIR__ . '/php/includes/cabecalho.php';
                 <div class="forca"><?= (int) $carta['forca_geral'] ?></div>
                 <div class="nome"><?= h($carta['nome']) ?></div>
                 <div class="pos"><?= h($carta['posicao']) ?> — <?= h(nomePosicao($carta['posicao'])) ?></div>
+                <?php if (!empty($carta['posicoes_secundarias'])): ?>
+                    <div class="pos-sec">tb. joga: <?= h(implode(' / ', $carta['posicoes_secundarias'])) ?></div>
+                <?php endif; ?>
             </div>
         <?php endforeach; ?>
     </div>
