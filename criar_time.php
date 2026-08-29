@@ -109,7 +109,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
                placeholder="https://exemplo.com/escudo.png"
                value="<?= h(($clube && str_starts_with($clube['escudo'], 'http')) ? $clube['escudo'] : '') ?>">
 
-        <label for="cor_principal">Cor principal <small>(opcional)</small></label>
+        <label for="cor_principal">Cor principal</label>
         <input type="color" id="cor_principal" name="cor_principal"
                value="<?= h($clube['cor_principal'] ?? '#C9962F') ?>">
 
