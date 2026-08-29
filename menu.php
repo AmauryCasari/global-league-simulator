@@ -13,7 +13,6 @@ require __DIR__ . '/php/includes/cabecalho.php';
 ?>
 
 <h1>Olá, <?= h($usuario['nome_usuario']) ?>!</h1>
-<p class="subtitulo">Escolha o que você quer fazer.</p>
 
 <?php
 /* Icones desenhados em SVG (traco), no lugar de emoji: ficam na cor do

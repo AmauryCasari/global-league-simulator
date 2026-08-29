@@ -67,7 +67,6 @@ require __DIR__ . '/php/includes/cabecalho.php';
 ?>
 
 <h1>Modo de jogo</h1>
-<p class="subtitulo">Como você quer jogar?</p>
 
 <form method="post" action="modo.php">
     <?php campoCsrf(); ?>
