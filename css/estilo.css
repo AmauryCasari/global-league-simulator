@@ -749,11 +749,12 @@ body.tela-auth .conteudo { position: relative; z-index: 1; }
    aqui e o logo da propria tela, nao o do cabecalho, que fica igual em
    todas as paginas). */
 .selo-auth {
-    width: 64px; height: 64px;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
     margin: 0 auto 18px;
-    color: var(--azul);
 }
-.selo-auth svg { width: 100%; height: 100%; display: block; }
+.selo-auth img { width: 100%; height: auto; display: block; }
 
 /* ---- Tablet deitado ------------------------------------------------ */
 @media (max-width: 900px) {
@@ -876,5 +877,5 @@ body.tela-auth .conteudo { position: relative; z-index: 1; }
     .caixa-estreita { margin: 24px auto; }
     .filtro { padding: 6px 11px; font-size: 11px; }
 
-    .selo-auth { width: 52px; height: 52px; margin-bottom: 14px; }
+    .selo-auth { margin-bottom: 14px; }
 }

@@ -94,10 +94,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
 
 <div class="caixa caixa-estreita tela-auth-card">
     <div class="selo-auth" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
-            <path d="M12 2.6l7.2 2.6v5.8c0 5.2-3.1 8.9-7.2 10.4-4.1-1.5-7.2-5.2-7.2-10.4V5.2z"/>
-            <path d="M12 8l1.3 2.7 3 .4-2.2 2.1.5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.2-2.1 3-.4z"/>
-        </svg>
+        <img src="img/comp.png" alt="">
     </div>
     <h1>Cadastro</h1>
     <p class="subtitulo">Crie sua conta para começar a simular partidas.</p>
