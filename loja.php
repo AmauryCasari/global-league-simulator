@@ -178,7 +178,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
 
     <p class="subtitulo">
         Seu saldo: <strong style="color:var(--amarelo)"><?= $saldo ?> moedas</strong>.
-        Ganhe mais moedas jogando partidas no modo <a href="modo.php">Meu Time</a>.
+        Ganhe mais moedas jogando partidas no modo <a href="meu_time.php">Meu Time</a>.
     </p>
 
     <?php if ($pacoteConfirm): ?>
