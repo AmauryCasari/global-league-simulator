@@ -51,51 +51,69 @@ require __DIR__ . '/php/includes/cabecalho.php';
     </div>
 <?php endif; ?>
 
-<div class="menu-botoes">
+<?php
+$svg = 'fill="none" stroke="currentColor" stroke-width="1.6"
+        stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"';
+?>
+
+<div class="menu-lista">
 
     <?php if ($escalacaoOk): ?>
         <form method="post" action="jogar_partida.php" style="display:contents">
             <?php campoCsrf(); ?>
-            <button type="submit" class="menu-item" style="cursor:pointer">
-                <span class="icone">&#9917;</span>
-                <span class="menu-item-texto">
-                    <span class="menu-item-titulo">Jogar</span>
-                    <small>O sistema sorteia um adversário do seu nível e você ganha moedas</small>
+            <button type="submit" class="menu-linha">
+                <span class="menu-linha-icone">
+                    <svg <?= $svg ?>>
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 7.4l3.7 2.7-1.4 4.4H9.7l-1.4-4.4z"/>
+                        <path d="M12 3v4.4M20.6 10.1l-4.9 0M18.3 19.2l-2.9-4.7M5.7 19.2l2.9-4.7M3.4 10.1l4.9 0"/>
+                    </svg>
                 </span>
+                <span class="menu-linha-titulo">Jogar</span>
             </button>
         </form>
     <?php else: ?>
-        <span class="menu-item" style="opacity:.5;cursor:not-allowed">
-            <span class="icone">&#9917;</span>
-            <span class="menu-item-texto">
-                <span class="menu-item-titulo">Jogar</span>
-                <small>Complete os 11 titulares para liberar</small>
+        <span class="menu-linha menu-linha-desativada">
+            <span class="menu-linha-icone">
+                <svg <?= $svg ?>>
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7.4l3.7 2.7-1.4 4.4H9.7l-1.4-4.4z"/>
+                    <path d="M12 3v4.4M20.6 10.1l-4.9 0M18.3 19.2l-2.9-4.7M5.7 19.2l2.9-4.7M3.4 10.1l4.9 0"/>
+                </svg>
             </span>
+            <span class="menu-linha-titulo">Jogar</span>
         </span>
     <?php endif; ?>
 
-    <a class="menu-item" href="gerenciar_time.php">
-        <span class="icone">&#128203;</span>
-        <span class="menu-item-texto">
-            <span class="menu-item-titulo">Gerenciar time</span>
-            <small>Escolher os titulares, o esquema tático e o estilo de jogo</small>
+    <a class="menu-linha" href="gerenciar_time.php">
+        <span class="menu-linha-icone">
+            <svg <?= $svg ?>>
+                <path d="M6.5 4.5h11a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1z"/>
+                <path d="M9 4V3.4A1.4 1.4 0 0 1 10.4 2h3.2A1.4 1.4 0 0 1 15 3.4V4"/>
+                <path d="M8.5 10h7M8.5 13.5h7M8.5 17h4.5"/>
+            </svg>
         </span>
+        <span class="menu-linha-titulo">Gerenciar time</span>
     </a>
 
-    <a class="menu-item" href="loja.php">
-        <span class="icone">&#128722;</span>
-        <span class="menu-item-texto">
-            <span class="menu-item-titulo">Loja</span>
-            <small>Comprar mais jogadores</small>
+    <a class="menu-linha" href="loja.php">
+        <span class="menu-linha-icone">
+            <svg <?= $svg ?>>
+                <path d="M5.5 8h13l-1.1 12.5H6.6z"/>
+                <path d="M9 8V5.8a3 3 0 0 1 6 0V8"/>
+            </svg>
         </span>
+        <span class="menu-linha-titulo">Loja</span>
     </a>
 
-    <a class="menu-item" href="colecao.php">
-        <span class="icone">&#127183;</span>
-        <span class="menu-item-texto">
-            <span class="menu-item-titulo">Coleção</span>
-            <small>Ver todas as suas cartas</small>
+    <a class="menu-linha" href="colecao.php">
+        <span class="menu-linha-icone">
+            <svg <?= $svg ?>>
+                <rect x="3.2" y="7" width="12" height="14" rx="1.6"/>
+                <path d="M7.6 7V4.6A1.6 1.6 0 0 1 9.2 3h9.6a1.6 1.6 0 0 1 1.6 1.6V17a1.6 1.6 0 0 1-1.6 1.6h-3.6"/>
+            </svg>
         </span>
+        <span class="menu-linha-titulo">Coleção</span>
     </a>
 
 </div>

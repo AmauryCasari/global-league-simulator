@@ -72,10 +72,10 @@ require __DIR__ . '/php/includes/cabecalho.php';
 <form method="post" action="modo.php">
     <?php campoCsrf(); ?>
 
-    <div class="menu-botoes">
+    <div class="menu-lista">
 
-        <button type="submit" name="modo" value="Mundo" class="menu-item" style="cursor:pointer">
-            <span class="icone icone-traco">
+        <button type="submit" name="modo" value="Mundo" class="menu-linha">
+            <span class="menu-linha-icone">
                 <svg fill="none" stroke="currentColor" stroke-width="1.6"
                      stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                     <circle cx="12" cy="12" r="9"/>
@@ -83,25 +83,15 @@ require __DIR__ . '/php/includes/cabecalho.php';
                     <path d="M12 3c2.4 2.4 3.6 5.4 3.6 9s-1.2 6.6-3.6 9c-2.4-2.4-3.6-5.4-3.6-9S9.6 5.4 12 3z"/>
                 </svg>
             </span>
-            <span class="menu-item-texto">
-                <span class="menu-item-titulo">Mundo</span>
-                <small>Escolha um time real já cadastrado e jogue um amistoso</small>
-            </span>
+            <span class="menu-linha-titulo">Mundo</span>
         </button>
 
-        <button type="submit" name="modo" value="Meu Time" class="menu-item" style="cursor:pointer">
-            <span class="icone">
+        <button type="submit" name="modo" value="Meu Time" class="menu-linha">
+            <span class="menu-linha-icone">
                 <img src="<?= h(caminhoEscudo($clube['escudo'] ?? '')) ?>" alt=""
-                     class="icone-escudo" width="34" height="34" referrerpolicy="no-referrer">
+                     width="34" height="34" referrerpolicy="no-referrer">
             </span>
-            <span class="menu-item-texto">
-                <span class="menu-item-titulo">Meu Time</span>
-                <small>
-                    <?= $clube
-                        ? h($clube['nome_time']) . ' — monte o elenco e ganhe moedas'
-                        : 'Crie seu clube, monte o elenco com suas cartas e ganhe moedas' ?>
-                </small>
-            </span>
+            <span class="menu-linha-titulo">Meu Time</span>
         </button>
 
     </div>

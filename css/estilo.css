@@ -272,134 +272,57 @@ input[type=color] {
 
 .link-rodape { text-align: center; margin-top: 20px; font-size: 14px; color: var(--texto-fraco); }
 
-/* ---- Menu principal: acao em destaque (Jogar) ---------------------- */
-.menu-hero {
-    display: flex;
-    align-items: center;
-    gap: 26px;
-    background: var(--fundo-caixa);
-    border: 1px solid var(--borda);
-    border-radius: var(--canto);
-    padding: 46px 42px;
-    margin-top: 30px;
-    color: var(--texto);
-    transition: background .15s, border-color .15s;
-}
-.menu-hero:hover {
-    text-decoration: none;
-    background: var(--fundo-caixa2);
-    border-color: #3d423a;
-}
-.menu-hero-icone {
-    width: 58px; height: 58px;
-    color: var(--azul);
-    flex-shrink: 0;
-}
-.menu-hero-icone svg { width: 100%; height: 100%; display: block; }
-.menu-hero-texto { flex: 1; }
-.menu-hero-titulo {
-    display: block;
-    font-family: var(--fonte-titulo);
-    font-size: 42px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    line-height: 1.1;
-}
-.menu-hero-sub { display: block; font-size: 16px; color: var(--texto-fraco); margin-top: 7px; }
-
-/* ---- Menu principal: demais itens ----------------------------------
-   Uma barra retangular embaixo da outra (nunca lado a lado). Mesmo
-   tamanho do card "Jogar" (.menu-hero) -- nenhum item se destaca mais
-   que o outro. */
-.menu-grade {
+/* ---- Menus de navegacao (menu principal, modo de jogo, painel do
+   time) ----------------------------------------------------------------
+   Uma unica lista continua com fios finos entre as linhas, no lugar de
+   varios quadros separados repetindo a mesma caixa -- e o que separa
+   isto de um grid generico de "cards". Cada linha e identica as outras
+   (nenhuma se destaca por tamanho ou cor), so o icone e o titulo, sem
+   descricao -- o nome de cada destino ja diz o que ela faz. */
+.menu-lista {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    margin-top: 14px;
-}
-.menu-card {
-    display: flex;
-    align-items: center;
-    gap: 26px;
-    width: 100%;
-    background: var(--fundo-caixa);
+    margin-top: 24px;
     border: 1px solid var(--borda);
     border-radius: var(--canto);
-    padding: 46px 42px;
+    overflow: hidden;
+}
+.menu-linha {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    background: var(--fundo-caixa);
+    border: none;
+    border-bottom: 1px solid var(--borda);
+    padding: 30px 32px;
     color: var(--texto);
-    transition: background .15s, border-color .15s;
-}
-.menu-card:hover {
-    text-decoration: none;
-    background: var(--fundo-caixa2);
-    border-color: #3d423a;
-}
-.menu-card-icone {
-    width: 58px; height: 58px;
-    color: var(--azul);
-    flex-shrink: 0;
-}
-.menu-card-icone svg { width: 100%; height: 100%; display: block; }
-.menu-card-texto { flex: 1; }
-.menu-card-titulo {
-    display: block;
-    font-family: var(--fonte-titulo);
-    font-size: 42px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    line-height: 1.1;
-}
-.menu-card-sub { display: block; font-size: 16px; color: var(--texto-fraco); margin-top: 7px; }
-
-/* ---- Menu antigo (tela de modo de jogo / painel do Meu Time) -------
-   Mesma ideia do .menu-card: barras retangulares empilhadas, nunca
-   lado a lado, icone a esquerda e texto a direita. */
-.menu-botoes {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 22px;
-}
-.menu-item {
-    display: flex;
-    align-items: center;
-    gap: 26px;
-    width: 100%;
-    background: var(--fundo-caixa);
-    border: 1px solid var(--borda);
-    border-radius: var(--canto);
-    padding: 40px 42px;
     text-align: left;
-    color: var(--texto);
-    transition: background .15s, border-color .15s;
+    font: inherit;
+    cursor: pointer;
+    transition: background .15s, padding-left .2s;
 }
-.menu-item:hover {
-    border-color: #3d423a;
+.menu-lista .menu-linha:last-child { border-bottom: none; }
+.menu-linha:hover {
     background: var(--fundo-caixa2);
     text-decoration: none;
+    padding-left: 40px;
 }
-.menu-item .icone { display: block; font-size: 50px; flex-shrink: 0; }
-/* icone desenhado em SVG (traco), na cor da marca */
-.menu-item .icone-traco { width: 54px; height: 54px; color: var(--azul); flex-shrink: 0; }
-.menu-item .icone-traco svg { width: 100%; height: 100%; display: block; }
-/* escudo de verdade do clube do usuario (imagem vinda da URL) */
-.icone-escudo { width: 54px; height: 54px; object-fit: contain; display: block; flex-shrink: 0; }
-.menu-item-texto { flex: 1; }
-.menu-item-titulo {
-    display: block;
+.menu-linha-desativada { opacity: .45; cursor: not-allowed; }
+.menu-linha-desativada:hover { background: var(--fundo-caixa); padding-left: 32px; }
+.menu-linha-icone {
+    width: 34px; height: 34px;
+    color: var(--azul);
+    flex-shrink: 0;
+}
+.menu-linha-icone svg,
+.menu-linha-icone img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.menu-linha-titulo {
     font-family: var(--fonte-titulo);
-    font-size: 38px;
+    font-size: 30px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
-    line-height: 1.1;
-}
-.menu-item small {
-    display: block; font-family: var(--fonte-corpo);
-    font-weight: 400; font-size: 15px; text-transform: none; letter-spacing: 0;
-    color: var(--texto-fraco); margin-top: 6px; line-height: 1.4;
 }
 
 /* ---- Grade de cartas de jogador (colecao, pacote aberto) ----------- */
@@ -768,8 +691,8 @@ input[type=color] {
     .conteudo { padding: 26px 16px 46px; }
     h1 { font-size: 30px; }
 
-    .menu-hero, .menu-card { padding: 26px 24px; }
-    .menu-hero-titulo, .menu-card-titulo { font-size: 30px; }
+    .menu-linha { padding: 24px 26px; }
+    .menu-linha-titulo { font-size: 26px; }
 }
 
 /* ---- Tablet em pe / celular grande --------------------------------- */
@@ -838,22 +761,12 @@ input[type=color] {
     .moedas { font-size: 12px; }
     .topo-avatar { width: 24px; height: 24px; }
 
-    /* menu principal: "Jogar" e os demais cards do mesmo tamanho */
-    .menu-hero { padding: 20px 18px; gap: 15px; margin-top: 20px; }
-    .menu-card { padding: 20px 18px; gap: 15px; }
-    .menu-hero-icone, .menu-card-icone { width: 34px; height: 34px; }
-    .menu-hero-titulo, .menu-card-titulo { font-size: 25px; }
-    .menu-hero-sub, .menu-card-sub { font-size: 12px; }
-
-    .menu-grade { gap: 9px; margin-top: 10px; }
-
-    /* tela de escolha de modo / painel do Meu Time */
-    .menu-botoes { gap: 12px; margin-top: 18px; }
-    .menu-item { padding: 22px 20px; gap: 16px; }
-    .menu-item-titulo { font-size: 22px; }
-    .menu-item small { font-size: 12px; }
-    .menu-item .icone { font-size: 30px; }
-    .menu-item .icone-traco, .icone-escudo { width: 32px; height: 32px; }
+    /* menus de navegacao (menu principal, modo de jogo, painel do time) */
+    .menu-lista { margin-top: 16px; }
+    .menu-linha { padding: 20px 18px; gap: 16px; }
+    .menu-linha:hover { padding-left: 24px; }
+    .menu-linha-icone { width: 26px; height: 26px; }
+    .menu-linha-titulo { font-size: 20px; }
 
     /* cartas de jogador: cabem duas por linha com folga */
     .grade-cartas { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
