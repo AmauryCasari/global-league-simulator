@@ -107,7 +107,7 @@ a:hover { text-decoration: underline; }
 }
 .topo-marca:hover { color: var(--azul-claro); text-decoration: none; }
 
-.topo-usuario { display: flex; align-items: center; gap: 18px; font-size: 13px; }
+.topo-usuario { display: flex; align-items: center; gap: 18px; font-size: 13px; font-weight: 700; }
 .topo-link { color: var(--texto-fraco); }
 .topo-link:hover { color: var(--texto); text-decoration: none; }
 .topo-perfil { display: flex; align-items: center; gap: 9px; }
