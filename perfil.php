@@ -112,7 +112,6 @@ require __DIR__ . '/php/includes/cabecalho.php';
     </form>
 
     <p class="link-rodape">
-        Saldo atual: <strong style="color:var(--amarelo)"><?= (int) $usuario['saldo_moedas'] ?> moedas</strong><br>
         Cadastrado em <?= h(date('d/m/Y', strtotime($usuario['data_cadastro']))) ?>
     </p>
 </div>
