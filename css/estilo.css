@@ -708,7 +708,7 @@ body.tela-auth { position: relative; }
     display: block;
     /* leve escurecida so para aproximar do tema escuro -- o grosso do
        trabalho de contraste fica por conta do degrade abaixo */
-    filter: brightness(.75) saturate(1);
+    filter: brightness(.62) saturate(1);
 }
 /* Degrade de cima para baixo: forte logo no topo (crua o ceu claro da
    foto, onde fica o texto do cabecalho) e suave depois (deixa ver o
@@ -720,10 +720,10 @@ body.tela-auth { position: relative; }
     content: "";
     position: absolute; inset: 0;
     background: linear-gradient(to bottom,
-        rgba(10,11,9,.88) 0%,
-        rgba(10,11,9,.55) 18%,
-        rgba(10,11,9,.2)  40%,
-        rgba(10,11,9,.3)  100%);
+        rgba(10,11,9,.92) 0%,
+        rgba(10,11,9,.65) 18%,
+        rgba(10,11,9,.35) 40%,
+        rgba(10,11,9,.45) 100%);
 }
 
 /* topo e conteudo precisam ficar por cima do cenario fixo */
