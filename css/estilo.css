@@ -101,7 +101,7 @@ a:hover { text-decoration: underline; }
     font-family: var(--fonte-titulo);
     font-weight: 700;
     letter-spacing: 1.5px;
-    font-size: 21px;
+    font-size: 26px;
     text-transform: uppercase;
     text-decoration: none;
 }
@@ -826,7 +826,7 @@ body.tela-auth .conteudo { position: relative; z-index: 1; }
 
     /* topo: encolhe a marca e aperta os espacos para caber mais coisa */
     .topo { padding: 8px 13px; gap: 8px; }
-    .topo-marca { font-size: 16px; letter-spacing: 1px; }
+    .topo-marca { font-size: 19px; letter-spacing: 1px; }
     .topo-usuario { gap: 11px; font-size: 12px; }
     .moedas { font-size: 12px; }
     .topo-avatar { width: 32px; height: 32px; }
