@@ -22,7 +22,7 @@ $corpoClasse = $corpoClasse ?? '';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= h($tituloPagina) ?> | Global League Simulator</title>
     <link rel="stylesheet" href="css/fontes.css">
-    <link rel="stylesheet" href="css/estilo.css?v=31">
+    <link rel="stylesheet" href="css/estilo.css?v=32">
     <script>
     /* Impede esta pagina de ficar no "bfcache" (o cache de navegacao usado
        nos botoes Voltar/Avancar, que guarda a pagina inteira em memoria).
@@ -66,7 +66,7 @@ $corpoClasse = $corpoClasse ?? '';
                 <?= (int) $usuarioLogado['saldo_moedas'] ?>
             </span>
             <a href="perfil.php" class="topo-link topo-perfil">
-                <img src="<?= h(caminhoFotoPerfil($usuarioLogado)) ?>" alt="" class="topo-avatar" width="30" height="30" referrerpolicy="no-referrer">
+                <img src="<?= h(caminhoFotoPerfil($usuarioLogado)) ?>" alt="" class="topo-avatar" width="40" height="40" referrerpolicy="no-referrer">
                 <?= h($usuarioLogado['nome_usuario']) ?>
             </a>
             <a href="logout.php" class="topo-link topo-sair">Sair</a>

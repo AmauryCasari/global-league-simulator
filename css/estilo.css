@@ -52,10 +52,10 @@
        tudo combina. Depois da virgula ficam as fontes de emergencia, caso
        os arquivos nao carreguem.
          Corpo   -> IBM Plex Sans           (texto normal)
-         Titulos -> IBM Plex Sans Condensed (placar, escalacao, secoes)
+         Titulos -> Orbitron                (placar, escalacao, secoes)
          Numeros -> IBM Plex Mono           (placar e forca alinhados) */
     --fonte-corpo:  "IBM Plex Sans", "Segoe UI", Arial, Helvetica, sans-serif;
-    --fonte-titulo: "IBM Plex Sans Condensed", "Arial Narrow", "Franklin Gothic Medium", sans-serif;
+    --fonte-titulo: "Orbitron", "IBM Plex Sans Condensed", "Arial Narrow", "Franklin Gothic Medium", sans-serif;
     --fonte-numero: "IBM Plex Mono", "Consolas", "Courier New", monospace;
 
     --canto: 3px;      /* canto padrao: quase reto */
@@ -112,7 +112,7 @@ a:hover { text-decoration: underline; }
 .topo-link:hover { color: var(--texto); text-decoration: none; }
 .topo-perfil { display: flex; align-items: center; gap: 9px; }
 .topo-avatar {
-    width: 28px; height: 28px;
+    width: 40px; height: 40px;
     border-radius: 50%;
     object-fit: cover;
     border: 1px solid var(--borda);
@@ -829,7 +829,7 @@ body.tela-auth .conteudo { position: relative; z-index: 1; }
     .topo-marca { font-size: 16px; letter-spacing: 1px; }
     .topo-usuario { gap: 11px; font-size: 12px; }
     .moedas { font-size: 12px; }
-    .topo-avatar { width: 24px; height: 24px; }
+    .topo-avatar { width: 32px; height: 32px; }
 
     /* menus de navegacao (menu principal, modo de jogo, painel do time) */
     .menu-lista { margin-top: 16px; }
