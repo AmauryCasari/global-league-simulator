@@ -85,7 +85,6 @@ require __DIR__ . '/php/includes/cabecalho.php';
 ?>
 
 <h1>Escolha o seu time</h1>
-<p class="subtitulo">Modo Mundo — selecione o país e depois a equipe que você vai comandar.</p>
 
 <form method="post" action="mundo_time.php" id="form-time">
     <?php campoCsrf(); ?>
