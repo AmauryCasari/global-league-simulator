@@ -294,36 +294,44 @@ input[type=color] {
     width: 100%;
     background: var(--fundo-caixa);
     border: none;
+    border-left: 3px solid transparent;
     border-bottom: 1px solid var(--borda);
-    padding: 30px 32px;
+    padding: 28px 32px;
     color: var(--texto);
     text-align: left;
     font: inherit;
     cursor: pointer;
-    transition: background .15s, padding-left .2s;
+    transition: background .15s, padding-left .2s, border-left-color .15s;
 }
 .menu-lista .menu-linha:last-child { border-bottom: none; }
 .menu-linha:hover {
     background: var(--fundo-caixa2);
+    border-left-color: var(--azul);
     text-decoration: none;
     padding-left: 40px;
 }
 .menu-linha-desativada { opacity: .45; cursor: not-allowed; }
-.menu-linha-desativada:hover { background: var(--fundo-caixa); padding-left: 32px; }
+.menu-linha-desativada:hover { background: var(--fundo-caixa); border-left-color: transparent; padding-left: 32px; }
 .menu-linha-icone {
-    width: 34px; height: 34px;
+    width: 32px; height: 32px;
     color: var(--azul);
+    opacity: .6;
     flex-shrink: 0;
+    transition: opacity .15s;
 }
 .menu-linha-icone svg,
 .menu-linha-icone img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.menu-linha:hover .menu-linha-icone { opacity: 1; }
 .menu-linha-titulo {
     font-family: var(--fonte-titulo);
     font-size: 30px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
+    color: var(--texto-fraco);
+    transition: color .15s;
 }
+.menu-linha:hover .menu-linha-titulo { color: var(--texto); }
 
 /* ---- Grade de cartas de jogador (colecao, pacote aberto) ----------- */
 .grade-cartas {
@@ -761,7 +769,7 @@ body.tela-auth .conteudo { position: relative; z-index: 1; }
     .conteudo { padding: 26px 16px 46px; }
     h1 { font-size: 30px; }
 
-    .menu-linha { padding: 24px 26px; }
+    .menu-linha { padding: 24px 28px; }
     .menu-linha-titulo { font-size: 26px; }
 }
 
@@ -833,9 +841,9 @@ body.tela-auth .conteudo { position: relative; z-index: 1; }
 
     /* menus de navegacao (menu principal, modo de jogo, painel do time) */
     .menu-lista { margin-top: 16px; }
-    .menu-linha { padding: 20px 18px; gap: 16px; }
+    .menu-linha { padding: 20px 20px; gap: 16px; }
     .menu-linha:hover { padding-left: 24px; }
-    .menu-linha-icone { width: 26px; height: 26px; }
+    .menu-linha-icone { width: 28px; height: 28px; }
     .menu-linha-titulo { font-size: 20px; }
 
     /* cartas de jogador: cabem duas por linha com folga */
