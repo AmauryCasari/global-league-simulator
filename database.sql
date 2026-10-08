@@ -320,11 +320,35 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (5, 'Rogerio Manchini',  'ATA', 73),
 (5, 'Bady Correa',       'ATA', 67);
 
+-- ---- Santos (Brasil) -------------------------------------------------
+-- Entra depois do Base Global (id 5) de proposito: assim os ids dos
+-- jogadores acima nao mudam e as posicoes secundarias continuam certas.
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem) VALUES
+(6, 'Santos', 'https://upload.wikimedia.org/wikipedia/commons/0/0e/Santos_Futebol_Clube_logo_%28with_stars_and_crown%29.png', 'Brasil');
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(6, 'Gabriel Brazao',    'GOL', 76),
+(6, 'Diogenes',          'GOL', 71),
+(6, 'Rodinei',           'LD',  76),
+(6, 'Luan Peres',        'ZAG', 76),
+(6, 'Lucas Verissimo',   'ZAG', 78),
+(6, 'Gustavo Henrique',  'ZAG', 74),
+(6, 'Escobar',           'LE',  72),
+(6, 'Gabriel Menino',    'VOL', 75),
+(6, 'Arthur',            'MC',  76),
+(6, 'Joao Schmidt',      'MC',  74),
+(6, 'Gabriel Bontempo',  'MC',  72),
+(6, 'Rollheiser',        'PD',  75),
+(6, 'Neymar',            'PE',  82),
+(6, 'Thaciano',          'ATA', 74),
+(6, 'Everton Cebolinha', 'ATA', 78),
+(6, 'Gabigol',           'ATA', 79);
+
 -- ---------------------------------------------------------------------
 -- POSICOES SECUNDARIAS -- so em alguns jogadores versateis, para
 -- demonstrar o recurso (a maioria do elenco continua sem nenhuma).
 -- ids seguem a ordem de insercao acima: 1-16 Corinthians, 17-32 Milan,
--- 33-48 Sao Paulo, 49-64 Barcelona, 65-80 Base Global.
+-- 33-48 Sao Paulo, 49-64 Barcelona, 65-80 Base Global, 81-96 Santos.
 -- ---------------------------------------------------------------------
 INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) VALUES
 (2,  'LE'),                            -- Matheuzinho (LD) tambem joga de lateral esquerdo
@@ -345,7 +369,16 @@ INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) VALUES
 (59, 'PD'), (59, 'ATA'),               -- Raphinha (PE) tambem joga do outro lado e centralizado
 (63, 'PD'), (63, 'ATA'),               -- Fermin Lopez (MC) tambem joga aberto e centralizado
 (72, 'ZAG'), (72, 'MC'),               -- Tarcisio Bueno (VOL) tambem cobre a zaga e o meio
-(74, 'PD'), (74, 'PE');                -- Higino Salvatti (MC) tambem joga aberto pelos lados
+(74, 'PD'), (74, 'PE'),                -- Higino Salvatti (MC) tambem joga aberto pelos lados
+(83, 'PD'),                            -- Rodinei (LD) lateral que tambem joga de ponta
+(85, 'VOL'),                           -- Lucas Verissimo (ZAG) tambem joga de volante
+(88, 'MC'), (88, 'ZAG'),               -- Gabriel Menino (VOL) tambem joga de meia e na zaga
+(89, 'VOL'),                           -- Arthur (MC) tambem joga de volante
+(91, 'PE'), (91, 'PD'),                -- Gabriel Bontempo (MC) tambem joga aberto pelos lados
+(92, 'PE'), (92, 'MC'),                -- Rollheiser (PD) tambem joga do outro lado e de meia
+(93, 'PD'), (93, 'ATA'), (93, 'MC'),   -- Neymar (PE) o mais versatil do elenco
+(94, 'MC'), (94, 'PD'),                -- Thaciano (ATA) tambem joga de meia e de ponta
+(95, 'PE'), (95, 'PD');                -- Everton Cebolinha (ATA) tambem joga aberto pelos lados
 
 -- ---------------------------------------------------------------------
 -- REGRA DE RARIDADE (a mesma esta em php/includes/funcoes.php)
