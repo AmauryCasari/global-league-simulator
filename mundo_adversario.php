@@ -82,9 +82,6 @@ foreach ($todosJogadores as $j) {
     ];
 }
 
-$paises = array_values(array_unique(array_column($times, 'pais_origem')));
-sort($paises);
-
 $tituloPagina  = 'Escolha do adversário';
 $mostrarVoltar = 'mundo_time.php';
 require __DIR__ . '/php/includes/cabecalho.php';
@@ -96,54 +93,9 @@ require __DIR__ . '/php/includes/cabecalho.php';
     Atenção: partidas amistosas <strong>não dão moedas</strong>.
 </p>
 
-<form method="post" action="mundo_adversario.php">
-    <?php campoCsrf(); ?>
-
-    <div class="caixa">
-        <div class="tres-colunas">
-            <div>
-                <label for="tipo">Tipo</label>
-                <select id="tipo">
-                    <option value="">Clubes e seleções</option>
-                    <option value="Clube">Clubes</option>
-                    <option value="Selecao">Seleções</option>
-                </select>
-            </div>
-
-            <div>
-                <label for="pais">País</label>
-                <select id="pais">
-                    <option value="">Todos os países</option>
-                    <?php foreach ($paises as $pais): ?>
-                        <option value="<?= h($pais) ?>"><?= h($pais) ?></option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
-
-            <div>
-                <label for="id_time_real">Time adversário</label>
-                <select id="id_time_real" name="id_time_real" required>
-                    <?php foreach ($times as $t): ?>
-                        <option value="<?= (int) $t['id_time_real'] ?>"
-                                data-pais="<?= h($t['pais_origem']) ?>"
-                                data-tipo="<?= h($t['tipo']) ?>">
-                            <?= h($t['nome_time']) ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
-        </div>
-
-        <button type="submit" class="botao botao-largo">Confirmar</button>
-    </div>
-</form>
-
-<div class="caixa" id="painel-time"></div>
-
-<script>
-const TIMES   = <?= json_encode($times, JSON_UNESCAPED_UNICODE) ?>;
-const ELENCOS = <?= json_encode($elencos, JSON_UNESCAPED_UNICODE) ?>;
-</script>
-<script src="js/escolha_time.js?v=4"></script>
+<?php
+$acaoForm = 'mundo_adversario.php';
+require __DIR__ . '/php/includes/seletor_times.php';
+?>
 
 <?php require __DIR__ . '/php/includes/rodape.php'; ?>

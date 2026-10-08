@@ -1,43 +1,22 @@
 /* =====================================================================
    ESCOLHA DE TIME / ADVERSARIO (Figuras 17 e 18)
    O que este arquivo faz:
-   1) filtra a lista de times conforme o tipo (clube/selecao) e o pais escolhidos;
-   2) mostra escudo, nome, pais e o elenco do time selecionado.
+   1) quando o usuario clica no quadrado de um time, marca ele como
+      escolhido e guarda o id no campo escondido do formulario;
+   2) mostra, abaixo da grade, o escudo, o nome, o pais e o elenco do time,
+      com o botao de confirmar.
    As variaveis TIMES e ELENCOS vem do PHP (json_encode) na propria pagina.
    ===================================================================== */
 
-// Pega os elementos da tela
-const selectTipo  = document.getElementById('tipo');
-const selectPais  = document.getElementById('pais');
-const selectTime  = document.getElementById('id_time_real');
-const painelTime  = document.getElementById('painel-time');
+const tiles      = document.querySelectorAll('.tile-time');
+const campoId    = document.getElementById('id_time_real');
+const painelTime = document.getElementById('painel-time');
 
-// Guarda uma copia de todas as <option> de time, para poder refiltrar
-const todasOpcoes = Array.from(selectTime.options).map(function (op) {
-    return { valor: op.value, texto: op.text, pais: op.dataset.pais, tipo: op.dataset.tipo };
-});
-
-/* Refaz a lista de times mostrando so os do tipo e do pais escolhidos */
-function filtrarTimes() {
-    const paisEscolhido = selectPais.value;
-    const tipoEscolhido = selectTipo.value;
-
-    selectTime.innerHTML = '';   // limpa a lista atual
-
-    todasOpcoes.forEach(function (item) {
-        // "" significa "todos os paises" / "clubes e selecoes"
-        if ((paisEscolhido === '' || item.pais === paisEscolhido)
-            && (tipoEscolhido === '' || item.tipo === tipoEscolhido)) {
-            const opcao = document.createElement('option');
-            opcao.value = item.valor;
-            opcao.text = item.texto;
-            opcao.dataset.pais = item.pais;
-            opcao.dataset.tipo = item.tipo;
-            selectTime.appendChild(opcao);
-        }
-    });
-
-    mostrarTime();
+/* Evita que um nome com "<" ou "&" quebre o HTML montado abaixo */
+function esc(texto) {
+    const div = document.createElement('div');
+    div.textContent = String(texto);
+    return div.innerHTML;
 }
 
 /* Cor da borda da carta conforme a raridade */
@@ -54,51 +33,56 @@ function caminhoEscudo(valor) {
     return 'img/' + valor;
 }
 
-/* Desenha o painel com escudo, nome, pais e elenco do time selecionado */
-function mostrarTime() {
-    const id = selectTime.value;
-
-    if (!id) {
-        painelTime.innerHTML = '<p class="subtitulo">Nenhum time selecionado.</p>';
-        return;
-    }
-
-    // Procura o time pelo id
+/* Desenha o painel com escudo, nome, pais e elenco do time escolhido */
+function mostrarTime(id) {
     const time = TIMES.find(function (t) { return String(t.id_time_real) === String(id); });
     if (!time) { return; }
 
     const elenco = ELENCOS[id] || [];
+    const pais   = time.tipo === 'Selecao' ? 'Seleção' : time.pais_origem;
 
-    // Cabecalho do painel: escudo + nome + pais + forca
-    let html = '<div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">'
-             + '<img src="' + caminhoEscudo(time.escudo) + '" alt="Escudo" referrerpolicy="no-referrer" style="width:64px;height:64px;object-fit:contain"'
-             + ' onerror="this.style.display=\'none\'">'
-             + '<div>'
-             + '<div style="font-size:22px;font-weight:800">' + time.nome_time + '</div>'
-             + '<div style="color:var(--texto-fraco);font-size:13px">' + time.pais_origem
-             + (time.tipo === 'Selecao' ? ' · Seleção' : '') + '</div>'
-             + '<div style="color:var(--azul-claro);font-size:13px;font-weight:700">Força do elenco: '
-             + time.nivel_forca + '</div>'
-             + '</div></div>';
+    // Cabecalho: escudo + nome + pais + forca, e o botao de confirmar do lado
+    let html = '<div class="painel-time-topo">'
+             + '<img src="' + esc(caminhoEscudo(time.escudo)) + '" alt="Escudo" referrerpolicy="no-referrer"'
+             + ' onerror="this.style.visibility=\'hidden\'">'
+             + '<div class="painel-time-info">'
+             + '<div class="painel-time-nome">' + esc(time.nome_time) + '</div>'
+             + '<div class="painel-time-pais">' + esc(pais) + '</div>'
+             + '<div class="painel-time-forca">Força do elenco: ' + esc(time.nivel_forca) + '</div>'
+             + '</div>'
+             + '<button type="submit" class="botao">Confirmar</button>'
+             + '</div>';
 
     // Elenco em formato de cartas
     html += '<h3>Elenco (' + elenco.length + ' jogadores)</h3><div class="grade-cartas">';
 
     elenco.forEach(function (j) {
         html += '<div class="carta ' + classeRaridade(j.raridade) + '">'
-              + '<span class="selo">' + j.raridade + '</span>'
-              + '<div class="forca">' + j.forca + '</div>'
-              + '<div class="nome">' + j.nome + '</div>'
-              + '<div class="pos">' + j.posicao + '</div>'
+              + '<span class="selo">' + esc(j.raridade) + '</span>'
+              + '<div class="forca">' + esc(j.forca) + '</div>'
+              + '<div class="nome">' + esc(j.nome) + '</div>'
+              + '<div class="pos">' + esc(j.posicao) + '</div>'
               + '</div>';
     });
 
     html += '</div>';
     painelTime.innerHTML = html;
+    painelTime.hidden = false;
 }
 
-// Liga os eventos e desenha a tela pela primeira vez
-selectTipo.addEventListener('change', filtrarTimes);
-selectPais.addEventListener('change', filtrarTimes);
-selectTime.addEventListener('change', mostrarTime);
-mostrarTime();
+/* Marca o quadrado clicado e mostra o time dele */
+function escolherTime(tile) {
+    tiles.forEach(function (outro) {
+        const ativo = outro === tile;
+        outro.classList.toggle('selecionado', ativo);
+        outro.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+    });
+
+    campoId.value = tile.dataset.id;
+    mostrarTime(tile.dataset.id);
+    painelTime.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+tiles.forEach(function (tile) {
+    tile.addEventListener('click', function () { escolherTime(tile); });
+});
