@@ -43,6 +43,9 @@ CREATE TABLE times_reais (
     nome_time     VARCHAR(100)  NOT NULL,
     escudo        VARCHAR(255)  NOT NULL,
     pais_origem   VARCHAR(50)   NOT NULL,
+    -- 'Clube' ou 'Selecao'. So os clubes entram nos pacotes da loja; as
+    -- selecoes existem apenas no Modo Mundo (ver os pacotes mais abaixo).
+    tipo          ENUM('Clube','Selecao') NOT NULL DEFAULT 'Clube',
     nivel_forca   INT           NOT NULL DEFAULT 0,
     -- O "Base Global" (elenco que todo usuario ganha ao se cadastrar) fica
     -- com 0 aqui, para nao aparecer na lista de times do Modo Mundo.
@@ -344,6 +347,86 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (6, 'Everton Cebolinha', 'ATA', 78),
 (6, 'Gabigol',           'ATA', 79);
 
+-- ---- Brasil (Selecao, Brasil) ---------------------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(7, 'Brasil', 'https://upload.wikimedia.org/wikipedia/commons/9/99/Brazilian_Football_Confederation_logo.svg', 'Brasil', 'Selecao');
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(7, 'Alisson', 'GOL', 89),
+(7, 'Ederson', 'GOL', 88),
+(7, 'Danilo', 'LD', 81),
+(7, 'Alex Sandro', 'LE', 78),
+(7, 'Marquinhos', 'ZAG', 87),
+(7, 'Gabriel Magalhães', 'ZAG', 86),
+(7, 'Bremer', 'ZAG', 84),
+(7, 'Casemiro', 'VOL', 83),
+(7, 'Éderson', 'VOL', 82),
+(7, 'Bruno Guimarães', 'MC', 85),
+(7, 'Lucas Paquetá', 'MC', 84),
+(7, 'Vini Jr.', 'PE', 91),
+(7, 'Neymar Jr', 'PE', 86),
+(7, 'Gabriel Martinelli', 'PE', 84),
+(7, 'Raphinha', 'PD', 85),
+(7, 'Endrick', 'ATA', 83);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ZAG' FROM jogadores WHERE id_time_real = 7 AND nome = 'Danilo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'LE' FROM jogadores WHERE id_time_real = 7 AND nome = 'Danilo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 7 AND nome = 'Danilo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ZAG' FROM jogadores WHERE id_time_real = 7 AND nome = 'Alex Sandro';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 7 AND nome = 'Alex Sandro';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'LD' FROM jogadores WHERE id_time_real = 7 AND nome = 'Marquinhos';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 7 AND nome = 'Marquinhos';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'LE' FROM jogadores WHERE id_time_real = 7 AND nome = 'Gabriel Magalhães';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ZAG' FROM jogadores WHERE id_time_real = 7 AND nome = 'Casemiro';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 7 AND nome = 'Casemiro';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 7 AND nome = 'Éderson';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 7 AND nome = 'Bruno Guimarães';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 7 AND nome = 'Lucas Paquetá';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 7 AND nome = 'Lucas Paquetá';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ATA' FROM jogadores WHERE id_time_real = 7 AND nome = 'Lucas Paquetá';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ATA' FROM jogadores WHERE id_time_real = 7 AND nome = 'Vini Jr.';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 7 AND nome = 'Vini Jr.';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 7 AND nome = 'Neymar Jr';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ATA' FROM jogadores WHERE id_time_real = 7 AND nome = 'Neymar Jr';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 7 AND nome = 'Neymar Jr';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 7 AND nome = 'Gabriel Martinelli';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ATA' FROM jogadores WHERE id_time_real = 7 AND nome = 'Gabriel Martinelli';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 7 AND nome = 'Raphinha';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 7 AND nome = 'Raphinha';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ATA' FROM jogadores WHERE id_time_real = 7 AND nome = 'Raphinha';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 7 AND nome = 'Endrick';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 7 AND nome = 'Endrick';
+
 -- ---------------------------------------------------------------------
 -- POSICOES SECUNDARIAS -- so em alguns jogadores versateis, para
 -- demonstrar o recurso (a maioria do elenco continua sem nenhuma).
@@ -423,29 +506,33 @@ INSERT INTO pacotes_jogadores (id_pacote, id_jogador)
 SELECT 1, j.id_jogador
 FROM jogadores j
 JOIN times_reais t ON t.id_time_real = j.id_time_real
-WHERE t.pais_origem = 'Brasil' AND j.raridade IN ('Comum', 'Raro');
+WHERE t.tipo = 'Clube' AND t.pais_origem = 'Brasil' AND j.raridade IN ('Comum', 'Raro');
 
 -- Pacote 2 (Libertadores): jogadores brasileiros Raros e Epicos
 INSERT INTO pacotes_jogadores (id_pacote, id_jogador)
 SELECT 2, j.id_jogador
 FROM jogadores j
 JOIN times_reais t ON t.id_time_real = j.id_time_real
-WHERE t.pais_origem = 'Brasil' AND j.raridade IN ('Raro', 'Epico');
+WHERE t.tipo = 'Clube' AND t.pais_origem = 'Brasil' AND j.raridade IN ('Raro', 'Epico');
 
 -- Pacote 3 (Premier League): jogadores europeus Raros e Epicos
 INSERT INTO pacotes_jogadores (id_pacote, id_jogador)
 SELECT 3, j.id_jogador
 FROM jogadores j
 JOIN times_reais t ON t.id_time_real = j.id_time_real
-WHERE t.pais_origem IN ('Italia', 'Espanha') AND j.raridade IN ('Raro', 'Epico');
+WHERE t.tipo = 'Clube' AND t.pais_origem IN ('Italia', 'Espanha') AND j.raridade IN ('Raro', 'Epico');
 
--- Pacote 4 (Champions League): qualquer jogador Epico
+-- Pacote 4 (Champions League): qualquer jogador Epico de clube
 INSERT INTO pacotes_jogadores (id_pacote, id_jogador)
-SELECT 4, j.id_jogador FROM jogadores j WHERE j.raridade = 'Epico';
+SELECT 4, j.id_jogador FROM jogadores j
+JOIN times_reais t ON t.id_time_real = j.id_time_real
+WHERE t.tipo = 'Clube' AND j.raridade = 'Epico';
 
--- Pacote 5 (Copa do Mundo): Lendarios + os Epicos mais fortes (>= 83)
+-- Pacote 5 (Copa do Mundo): Lendarios + os Epicos mais fortes (>= 83), de clubes
 INSERT INTO pacotes_jogadores (id_pacote, id_jogador)
-SELECT 5, j.id_jogador FROM jogadores j WHERE j.forca_geral >= 83;
+SELECT 5, j.id_jogador FROM jogadores j
+JOIN times_reais t ON t.id_time_real = j.id_time_real
+WHERE t.tipo = 'Clube' AND j.forca_geral >= 83;
 
 -- =====================================================================
 -- FIM

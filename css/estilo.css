@@ -679,6 +679,7 @@ input[type=color] {
     font-weight: 700; font-size: 22px;
 }
 .duas-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.tres-colunas { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
 
 /* =====================================================================
    RESPONSIVO
@@ -776,7 +777,7 @@ body.tela-auth .conteudo { position: relative; z-index: 1; }
 /* ---- Tablet em pe / celular grande --------------------------------- */
 @media (max-width: 700px) {
     /* o que era em duas colunas passa a empilhar */
-    .duas-colunas, .confronto { grid-template-columns: 1fr; }
+    .duas-colunas, .tres-colunas, .confronto { grid-template-columns: 1fr; }
     .confronto .versus { text-align: center; }
 
     h1 { font-size: 27px; }

@@ -17,7 +17,7 @@ if (($_SESSION['modo_jogo'] ?? '') !== 'Mundo') {
 /* ---- Carrega times e elencos do banco ------------------------------ */
 try {
     $times = conectar()
-        ->query('SELECT id_time_real, nome_time, escudo, pais_origem, nivel_forca
+        ->query('SELECT id_time_real, nome_time, escudo, pais_origem, tipo, nivel_forca
                  FROM times_reais WHERE disponivel_mundo = 1
                  ORDER BY pais_origem, nome_time')
         ->fetchAll();
@@ -90,7 +90,16 @@ require __DIR__ . '/php/includes/cabecalho.php';
     <?php campoCsrf(); ?>
 
     <div class="caixa">
-        <div class="duas-colunas">
+        <div class="tres-colunas">
+            <div>
+                <label for="tipo">Tipo</label>
+                <select id="tipo">
+                    <option value="">Clubes e seleções</option>
+                    <option value="Clube">Clubes</option>
+                    <option value="Selecao">Seleções</option>
+                </select>
+            </div>
+
             <div>
                 <label for="pais">País</label>
                 <select id="pais">
@@ -106,7 +115,8 @@ require __DIR__ . '/php/includes/cabecalho.php';
                 <select id="id_time_real" name="id_time_real" required>
                     <?php foreach ($times as $t): ?>
                         <option value="<?= (int) $t['id_time_real'] ?>"
-                                data-pais="<?= h($t['pais_origem']) ?>">
+                                data-pais="<?= h($t['pais_origem']) ?>"
+                                data-tipo="<?= h($t['tipo']) ?>">
                             <?= h($t['nome_time']) ?>
                         </option>
                     <?php endforeach; ?>
@@ -127,6 +137,6 @@ require __DIR__ . '/php/includes/cabecalho.php';
 const TIMES   = <?= json_encode($times, JSON_UNESCAPED_UNICODE) ?>;
 const ELENCOS = <?= json_encode($elencos, JSON_UNESCAPED_UNICODE) ?>;
 </script>
-<script src="js/escolha_time.js?v=3"></script>
+<script src="js/escolha_time.js?v=4"></script>
 
 <?php require __DIR__ . '/php/includes/rodape.php'; ?>

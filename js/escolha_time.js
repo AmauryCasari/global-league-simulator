@@ -1,34 +1,38 @@
 /* =====================================================================
    ESCOLHA DE TIME / ADVERSARIO (Figuras 17 e 18)
    O que este arquivo faz:
-   1) filtra a lista de times conforme o pais escolhido;
+   1) filtra a lista de times conforme o tipo (clube/selecao) e o pais escolhidos;
    2) mostra escudo, nome, pais e o elenco do time selecionado.
    As variaveis TIMES e ELENCOS vem do PHP (json_encode) na propria pagina.
    ===================================================================== */
 
 // Pega os elementos da tela
+const selectTipo  = document.getElementById('tipo');
 const selectPais  = document.getElementById('pais');
 const selectTime  = document.getElementById('id_time_real');
 const painelTime  = document.getElementById('painel-time');
 
 // Guarda uma copia de todas as <option> de time, para poder refiltrar
 const todasOpcoes = Array.from(selectTime.options).map(function (op) {
-    return { valor: op.value, texto: op.text, pais: op.dataset.pais };
+    return { valor: op.value, texto: op.text, pais: op.dataset.pais, tipo: op.dataset.tipo };
 });
 
-/* Refaz a lista de times mostrando so os do pais escolhido */
-function filtrarPorPais() {
+/* Refaz a lista de times mostrando so os do tipo e do pais escolhidos */
+function filtrarTimes() {
     const paisEscolhido = selectPais.value;
+    const tipoEscolhido = selectTipo.value;
 
     selectTime.innerHTML = '';   // limpa a lista atual
 
     todasOpcoes.forEach(function (item) {
-        // "" significa "todos os paises"
-        if (paisEscolhido === '' || item.pais === paisEscolhido) {
+        // "" significa "todos os paises" / "clubes e selecoes"
+        if ((paisEscolhido === '' || item.pais === paisEscolhido)
+            && (tipoEscolhido === '' || item.tipo === tipoEscolhido)) {
             const opcao = document.createElement('option');
             opcao.value = item.valor;
             opcao.text = item.texto;
             opcao.dataset.pais = item.pais;
+            opcao.dataset.tipo = item.tipo;
             selectTime.appendChild(opcao);
         }
     });
@@ -71,7 +75,8 @@ function mostrarTime() {
              + ' onerror="this.style.display=\'none\'">'
              + '<div>'
              + '<div style="font-size:22px;font-weight:800">' + time.nome_time + '</div>'
-             + '<div style="color:var(--texto-fraco);font-size:13px">' + time.pais_origem + '</div>'
+             + '<div style="color:var(--texto-fraco);font-size:13px">' + time.pais_origem
+             + (time.tipo === 'Selecao' ? ' · Seleção' : '') + '</div>'
              + '<div style="color:var(--azul-claro);font-size:13px;font-weight:700">Força do elenco: '
              + time.nivel_forca + '</div>'
              + '</div></div>';
@@ -93,6 +98,7 @@ function mostrarTime() {
 }
 
 // Liga os eventos e desenha a tela pela primeira vez
-selectPais.addEventListener('change', filtrarPorPais);
+selectTipo.addEventListener('change', filtrarTimes);
+selectPais.addEventListener('change', filtrarTimes);
 selectTime.addEventListener('change', mostrarTime);
 mostrarTime();
