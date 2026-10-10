@@ -89,7 +89,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
 
 <h1>Escolha o adversário</h1>
 <p class="subtitulo">
-    Amistoso do <strong><?= h($meuTime['nome_time']) ?></strong>.
+    Amistoso: <strong><?= h($meuTime['nome_time']) ?></strong>.
     Atenção: partidas amistosas <strong>não dão moedas</strong>.
 </p>
 

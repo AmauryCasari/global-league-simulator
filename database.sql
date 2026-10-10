@@ -228,10 +228,10 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (1, 'Matheus Bidu',      'LE',  76),
 (1, 'Raniele',           'VOL', 75),
 (1, 'Allan',             'VOL', 73),
-(1, 'Rodrigo Garro',     'MC',  80),
+(1, 'Rodrigo Garro',     'MAT', 80),
 (1, 'Breno Bidon',       'MC',  77),
-(1, 'Matheus Pereira',   'MC',  73),
-(1, 'Andre Carrillo',    'MC',  75),
+(1, 'Matheus Pereira',   'MAT', 73),
+(1, 'André Carrillo',    'MC',  75),
 (1, 'Vitinho',           'PE',  69),
 (1, 'Memphis Depay',     'ATA', 83),
 (1, 'Yuri Alberto',      'ATA', 80),
@@ -244,17 +244,17 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (2, 'A. Saelemaekers',   'LD',  78),
 (2, 'Fikayo Tomori',     'ZAG', 79),
 (2, 'Matteo Gabbia',     'ZAG', 78),
-(2, 'Pervis Estupinan',  'LE',  77),
+(2, 'Pervis Estupiñán',  'LE',  77),
 (2, 'Youssouf Fofana',   'VOL', 79),
-(2, 'Ismael Bennacer',   'VOL', 78),
+(2, 'Ismaël Bennacer',   'VOL', 78),
 (2, 'Adrien Rabiot',     'MC',  84),
 (2, 'R. Loftus-Cheek',   'MC',  78),
 (2, 'Christian Pulisic', 'PD',  84),
 (2, 'Samuel Chukwueze',  'PD',  77),
-(2, 'Rafael Leao',       'PE',  83),
+(2, 'Rafael Leão',       'PE',  83),
 (2, 'C. Nkunku',         'ATA', 79),
-(2, 'Goncalo Ramos',     'ATA', 78),
-(2, 'Santiago Gimenez',  'ATA', 77),
+(2, 'Gonçalo Ramos',     'ATA', 78),
+(2, 'Santiago Giménez',  'ATA', 77),
 (2, 'P. Terracciano',    'GOL', 76);
 
 -- ---- Sao Paulo (Brasil) ---------------------------------------------
@@ -263,25 +263,25 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (3, 'Wendell',           'LD',  75),
 (3, 'Alan Franco',       'ZAG', 76),
 (3, 'Rafael Toloi',      'ZAG', 73),
-(3, 'Enzo Diaz',         'LE',  75),
+(3, 'Enzo Díaz',         'LE',  75),
 (3, 'Danielzinho',       'VOL', 73),
-(3, 'Marcos Antonio',    'MC',  77),
-(3, 'Damian Bobadilla',  'MC',  75),
+(3, 'Marcos Antônio',    'MC',  77),
+(3, 'Damián Bobadilla',  'MC',  75),
 (3, 'Gonzalo Tapia',     'PD',  73),
 (3, 'Calleri',           'ATA', 76),
 (3, 'Ferreirinha',       'PE',  76),
 (3, 'Carlos Coronel',    'GOL', 72),
-(3, 'Cedric Soares',     'LD',  71),
+(3, 'Cédric Soares',     'LD',  71),
 (3, 'Robert Arboleda',   'ZAG', 74),
 (3, 'Artur',             'PD',  73),
 (3, 'Luciano',           'ATA', 75);
 
 -- ---- Barcelona (Espanha) --------------------------------------------
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
-(4, 'Joan Garcia',       'GOL', 86),
-(4, 'Jules Kounde',      'LD',  86),
-(4, 'Pau Cubarsi',       'ZAG', 85),
-(4, 'Eric Garcia',       'ZAG', 84),
+(4, 'Joan García',       'GOL', 86),
+(4, 'Jules Koundé',      'LD',  86),
+(4, 'Pau Cubarsí',       'ZAG', 85),
+(4, 'Eric García',       'ZAG', 84),
 (4, 'Alejandro Balde',   'LE',  84),
 (4, 'Frenkie de Jong',   'VOL', 86),
 (4, 'Pedri',             'MC',  90),
@@ -289,10 +289,10 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (4, 'Lamine Yamal',      'PD',  90),
 (4, 'Ferran Torres',     'ATA', 84),
 (4, 'Raphinha',          'PE',  89),
-(4, 'Szczesny',          'GOL', 84),
-(4, 'Ronald Araujo',     'ZAG', 82),
+(4, 'Szczęsny',          'GOL', 84),
+(4, 'Ronald Araújo',     'ZAG', 82),
 (4, 'Gavi',              'MC',  84),
-(4, 'Fermin Lopez',      'MC',  84),
+(4, 'Fermín López',      'MC',  84),
 (4, 'Anthony Gordon',    'PE',  83);
 
 -- ---- Base Global: elenco inicial que todo usuario novo ganha ---------
@@ -310,18 +310,18 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (5, 'Nilso Barreto',     'GOL', 63),
 (5, 'Cleiton Mafra',     'LD',  69),
 (5, 'Jandir Sequeira',   'LE',  68),
-(5, 'Decio Marangoni',   'ZAG', 70),
+(5, 'Décio Marangoni',   'ZAG', 70),
 (5, 'Valter Pontes',     'ZAG', 68),
-(5, 'Aristides Fao',     'ZAG', 65),
-(5, 'Tarcisio Bueno',    'VOL', 73),
+(5, 'Aristides Fão',     'ZAG', 65),
+(5, 'Tarcísio Bueno',    'VOL', 73),
 (5, 'Edmar Cavalli',     'VOL', 66),
 (5, 'Higino Salvatti',   'MC',  73),
 (5, 'Wandeco Prates',    'MC',  70),
 (5, 'Osmar Trindade',    'MC',  66),
 (5, 'Juvenal Braga',     'PD',  73),
 (5, 'Sidnei Vasques',    'PE',  69),
-(5, 'Rogerio Manchini',  'ATA', 73),
-(5, 'Bady Correa',       'ATA', 67);
+(5, 'Rogério Manchini',  'ATA', 73),
+(5, 'Bady Corrêa',       'ATA', 67);
 
 -- ---- Santos (Brasil) -------------------------------------------------
 -- Entra depois do Base Global (id 5) de proposito: assim os ids dos
@@ -330,19 +330,19 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem) VALUES
 (6, 'Santos', 'https://upload.wikimedia.org/wikipedia/commons/0/0e/Santos_Futebol_Clube_logo_%28with_stars_and_crown%29.png', 'Brasil');
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
-(6, 'Gabriel Brazao',    'GOL', 76),
-(6, 'Diogenes',          'GOL', 71),
+(6, 'Gabriel Brazão',    'GOL', 76),
+(6, 'Diógenes',          'GOL', 71),
 (6, 'Rodinei',           'LD',  76),
 (6, 'Luan Peres',        'ZAG', 76),
-(6, 'Lucas Verissimo',   'ZAG', 78),
+(6, 'Lucas Veríssimo',   'ZAG', 78),
 (6, 'Gustavo Henrique',  'ZAG', 74),
 (6, 'Escobar',           'LE',  72),
 (6, 'Gabriel Menino',    'VOL', 75),
 (6, 'Arthur',            'MC',  76),
-(6, 'Joao Schmidt',      'MC',  74),
-(6, 'Gabriel Bontempo',  'MC',  72),
+(6, 'João Schmidt',      'MC',  74),
+(6, 'Gabriel Bontempo',  'MAT', 72),
 (6, 'Rollheiser',        'PD',  75),
-(6, 'Neymar',            'PE',  82),
+(6, 'Neymar',            'MAT', 82),
 (6, 'Thaciano',          'ATA', 74),
 (6, 'Everton Cebolinha', 'ATA', 78),
 (6, 'Gabigol',           'ATA', 79);
@@ -364,104 +364,172 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (7, 'Casemiro', 'VOL', 83),
 (7, 'Éderson', 'VOL', 82),
 (7, 'Bruno Guimarães', 'MC', 85),
-(7, 'Lucas Paquetá', 'MC', 84),
-(7, 'Vini Jr.', 'PE', 91),
-(7, 'Neymar Jr', 'PE', 86),
+(7, 'Lucas Paquetá', 'MAT', 84),
+(7, 'Vinícius Júnior', 'PE', 91),
+(7, 'Neymar', 'MAT', 86),
 (7, 'Gabriel Martinelli', 'PE', 84),
 (7, 'Raphinha', 'PD', 85),
 (7, 'Endrick', 'ATA', 83);
 
--- Posicoes secundarias (achadas pelo nome, sem depender de ids)
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'ZAG' FROM jogadores WHERE id_time_real = 7 AND nome = 'Danilo';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'LE' FROM jogadores WHERE id_time_real = 7 AND nome = 'Danilo';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 7 AND nome = 'Danilo';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'ZAG' FROM jogadores WHERE id_time_real = 7 AND nome = 'Alex Sandro';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 7 AND nome = 'Alex Sandro';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'LD' FROM jogadores WHERE id_time_real = 7 AND nome = 'Marquinhos';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 7 AND nome = 'Marquinhos';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'LE' FROM jogadores WHERE id_time_real = 7 AND nome = 'Gabriel Magalhães';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'ZAG' FROM jogadores WHERE id_time_real = 7 AND nome = 'Casemiro';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 7 AND nome = 'Casemiro';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 7 AND nome = 'Éderson';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 7 AND nome = 'Bruno Guimarães';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 7 AND nome = 'Lucas Paquetá';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 7 AND nome = 'Lucas Paquetá';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'ATA' FROM jogadores WHERE id_time_real = 7 AND nome = 'Lucas Paquetá';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'ATA' FROM jogadores WHERE id_time_real = 7 AND nome = 'Vini Jr.';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 7 AND nome = 'Vini Jr.';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 7 AND nome = 'Neymar Jr';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'ATA' FROM jogadores WHERE id_time_real = 7 AND nome = 'Neymar Jr';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 7 AND nome = 'Neymar Jr';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 7 AND nome = 'Gabriel Martinelli';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'ATA' FROM jogadores WHERE id_time_real = 7 AND nome = 'Gabriel Martinelli';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 7 AND nome = 'Raphinha';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 7 AND nome = 'Raphinha';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'ATA' FROM jogadores WHERE id_time_real = 7 AND nome = 'Raphinha';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 7 AND nome = 'Endrick';
-INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
-SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 7 AND nome = 'Endrick';
+-- ---- Franca (Selecao, Copa do Mundo 2026) ----------------------------
+-- Entra DEPOIS da Selecao Brasileira de proposito: assim os ids dos
+-- jogadores acima nao mudam. Selecao so existe no Modo Mundo (nao entra
+-- nos pacotes da loja).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(8, 'França', 'https://upload.wikimedia.org/wikipedia/en/1/12/France_national_football_team_seal.svg', 'França', 'Selecao');
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(8, 'Mike Maignan', 'GOL', 87),
+(8, 'Brice Samba', 'GOL', 79),
+(8, 'Jules Koundé', 'LD', 86),
+(8, 'Theo Hernández', 'LE', 85),
+(8, 'William Saliba', 'ZAG', 88),
+(8, 'Ibrahima Konaté', 'ZAG', 85),
+(8, 'Dayot Upamecano', 'ZAG', 84),
+(8, 'Aurélien Tchouaméni', 'VOL', 86),
+(8, 'N''Golo Kanté', 'VOL', 82),
+(8, 'Adrien Rabiot', 'MC', 84),
+(8, 'Warren Zaïre-Emery', 'MC', 81),
+(8, 'Manu Koné', 'MC', 80),
+(8, 'Michael Olise', 'MAT', 85),
+(8, 'Ousmane Dembélé', 'PD', 89),
+(8, 'Bradley Barcola', 'PE', 83),
+(8, 'Kylian Mbappé', 'ATA', 94);
+
+-- ---- Portugal (Selecao, Copa do Mundo 2026) --------------------------
+-- Entra DEPOIS da Franca de proposito: assim os ids dos jogadores acima
+-- nao mudam. Selecao so existe no Modo Mundo (nao entra nos pacotes).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(9, 'Portugal', 'https://upload.wikimedia.org/wikipedia/commons/5/52/Federa%C3%A7%C3%A3o_Portuguesa_de_Futebol_logo_%282026%29.svg', 'Portugal', 'Selecao');
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(9, 'Diogo Costa', 'GOL', 85),
+(9, 'Rui Silva', 'GOL', 79),
+(9, 'Rúben Dias', 'ZAG', 88),
+(9, 'Gonçalo Inácio', 'ZAG', 82),
+(9, 'Nuno Mendes', 'LE', 85),
+(9, 'Diogo Dalot', 'LD', 82),
+(9, 'João Cancelo', 'LD', 83),
+(9, 'Bruno Fernandes', 'MAT', 87),
+(9, 'Bernardo Silva', 'MC', 87),
+(9, 'Vitinha', 'MC', 85),
+(9, 'João Neves', 'VOL', 83),
+(9, 'Rúben Neves', 'VOL', 82),
+(9, 'Cristiano Ronaldo', 'ATA', 86),
+(9, 'Rafael Leão', 'PE', 83),
+(9, 'Gonçalo Ramos', 'ATA', 82),
+(9, 'Francisco Conceição', 'PD', 80);
 
 -- ---------------------------------------------------------------------
--- POSICOES SECUNDARIAS -- so em alguns jogadores versateis, para
--- demonstrar o recurso (a maioria do elenco continua sem nenhuma).
--- ids seguem a ordem de insercao acima: 1-16 Corinthians, 17-32 Milan,
--- 33-48 Sao Paulo, 49-64 Barcelona, 65-80 Base Global, 81-96 Santos.
+-- POSICOES SECUNDARIAS
+-- Cada jogador pode ter de 0 a 3 posicoes secundarias, onde rende o over
+-- TOTAL (sem desconto de fora de posicao). Quem nao aparece aqui nao tem
+-- nenhuma. Os ids seguem a ordem de insercao acima: 1-16 Corinthians,
+-- 17-32 Milan, 33-48 Sao Paulo, 49-64 Barcelona, 65-80 Base Global,
+-- 81-96 Santos, 97-112 Brasil (Selecao), 113-128 Franca (Selecao), 129-144 Portugal (Selecao).
 -- ---------------------------------------------------------------------
 INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) VALUES
-(2,  'LE'),                            -- Matheuzinho (LD) tambem joga de lateral esquerdo
-(6,  'ZAG'), (6,  'MC'),               -- Raniele (VOL) tambem cobre a zaga e o meio
-(8,  'PE'),  (8,  'PD'),               -- Rodrigo Garro (MC) tambem joga aberto pelos lados
-(12, 'PD'),                            -- Vitinho (PE) tambem joga do outro lado
-(18, 'PD'), (18, 'MC'),                -- Saelemaekers (LD) versatil, joga de ponta e de meia
-(21, 'LD'),                            -- Estupinan (LE) tambem joga de lateral direito
-(23, 'MC'),                            -- Bennacer (VOL) tambem joga de meia
-(26, 'PE'), (26, 'ATA'), (26, 'MC'),   -- Pulisic (PD) o mais versatil do elenco
-(28, 'PD'), (28, 'ATA'),               -- Rafael Leao (PE) tambem joga do outro lado e centralizado
-(34, 'LE'),                            -- Wendell (LD) tambem joga de lateral esquerdo
-(39, 'VOL'),                           -- Marcos Antonio (MC) tambem joga de volante
-(43, 'PD'), (43, 'MC'),                -- Ferreirinha (PE) tambem joga do outro lado e centralizado
-(50, 'ZAG'),                           -- Jules Kounde (LD) formado como zagueiro
-(54, 'MC'),                            -- Frenkie de Jong (VOL) tambem joga de meia
-(57, 'PE'), (57, 'ATA'),               -- Lamine Yamal (PD) tambem joga do outro lado e centralizado
-(59, 'PD'), (59, 'ATA'),               -- Raphinha (PE) tambem joga do outro lado e centralizado
-(63, 'PD'), (63, 'ATA'),               -- Fermin Lopez (MC) tambem joga aberto e centralizado
-(72, 'ZAG'), (72, 'MC'),               -- Tarcisio Bueno (VOL) tambem cobre a zaga e o meio
-(74, 'PD'), (74, 'PE'),                -- Higino Salvatti (MC) tambem joga aberto pelos lados
-(83, 'PD'),                            -- Rodinei (LD) lateral que tambem joga de ponta
-(85, 'VOL'),                           -- Lucas Verissimo (ZAG) tambem joga de volante
-(88, 'MC'), (88, 'ZAG'),               -- Gabriel Menino (VOL) tambem joga de meia e na zaga
-(89, 'VOL'),                           -- Arthur (MC) tambem joga de volante
-(91, 'PE'), (91, 'PD'),                -- Gabriel Bontempo (MC) tambem joga aberto pelos lados
-(92, 'PE'), (92, 'MC'),                -- Rollheiser (PD) tambem joga do outro lado e de meia
-(93, 'PD'), (93, 'ATA'), (93, 'MC'),   -- Neymar (PE) o mais versatil do elenco
-(94, 'MC'), (94, 'PD'),                -- Thaciano (ATA) tambem joga de meia e de ponta
-(95, 'PE'), (95, 'PD');                -- Everton Cebolinha (ATA) tambem joga aberto pelos lados
+-- Corinthians
+(2, 'LE'), (2, 'PD'),                      -- Matheuzinho (LD)
+(3, 'VOL'),                                -- Gabriel Paulista (ZAG)
+(4, 'VOL'),                                -- Gustavo Henrique (ZAG)
+(5, 'LD'), (5, 'PE'),                      -- Matheus Bidu (LE)
+(6, 'ZAG'), (6, 'MC'),                     -- Raniele (VOL)
+(7, 'MC'), (7, 'ZAG'),                     -- Allan (VOL)
+(8, 'MC'), (8, 'PE'), (8, 'PD'),           -- Rodrigo Garro (MAT)
+(9, 'VOL'), (9, 'MAT'),                    -- Breno Bidon (MC)
+(10, 'MC'), (10, 'PE'), (10, 'PD'),        -- Matheus Pereira (MAT)
+(11, 'PD'), (11, 'MAT'), (11, 'PE'),       -- André Carrillo (MC)
+(12, 'PD'), (12, 'MAT'),                   -- Vitinho (PE)
+(13, 'MAT'), (13, 'PE'), (13, 'PD'),       -- Memphis Depay (ATA)
+(14, 'PD'), (14, 'PE'),                    -- Yuri Alberto (ATA)
+(15, 'MAT'),                               -- Pedro Raul (ATA)
+-- Milan
+(18, 'PD'), (18, 'MC'),                   -- Saelemaekers (LD) versatil, joga de ponta e de meia
+(21, 'LD'),                               -- Estupinan (LE) tambem joga de lateral direito
+(23, 'MC'),                               -- Bennacer (VOL) tambem joga de meia
+(26, 'PE'), (26, 'ATA'), (26, 'MC'),      -- Pulisic (PD) o mais versatil do elenco
+(28, 'PD'), (28, 'ATA'),                  -- Rafael Leão (PE) tambem joga do outro lado e centralizado
+-- Sao Paulo
+(34, 'LE'), (34, 'PD'),                    -- Wendell (LD)
+(35, 'VOL'),                               -- Alan Franco (ZAG)
+(36, 'VOL'),                               -- Rafael Toloi (ZAG)
+(37, 'LD'), (37, 'PE'),                    -- Enzo Díaz (LE)
+(38, 'MC'), (38, 'ZAG'),                   -- Danielzinho (VOL)
+(39, 'VOL'), (39, 'MAT'),                  -- Marcos Antônio (MC)
+(40, 'VOL'), (40, 'MAT'),                  -- Damián Bobadilla (MC)
+(41, 'PE'), (41, 'MAT'),                   -- Gonzalo Tapia (PD)
+(42, 'MAT'),                               -- Calleri (ATA)
+(43, 'PD'), (43, 'MAT'), (43, 'MC'),       -- Ferreirinha (PE)
+(45, 'LE'), (45, 'ZAG'),                   -- Cédric Soares (LD)
+(46, 'LD'), (46, 'VOL'),                   -- Robert Arboleda (ZAG)
+(47, 'PE'), (47, 'MAT'),                   -- Artur (PD)
+(48, 'PD'), (48, 'MAT'),                   -- Luciano (ATA)
+-- Barcelona
+(50, 'ZAG'),                              -- Jules Koundé (LD) formado como zagueiro
+(54, 'MC'),                               -- Frenkie de Jong (VOL) tambem joga de meia
+(57, 'PE'), (57, 'ATA'),                  -- Lamine Yamal (PD) tambem joga do outro lado e centralizado
+(59, 'PD'), (59, 'ATA'),                  -- Raphinha (PE) tambem joga do outro lado e centralizado
+(63, 'PD'), (63, 'ATA'),                  -- Fermín López (MC) tambem joga aberto e centralizado
+-- Base Global
+(72, 'ZAG'), (72, 'MC'),                  -- Tarcísio Bueno (VOL) tambem cobre a zaga e o meio
+(74, 'PD'), (74, 'PE'),                   -- Higino Salvatti (MC) tambem joga aberto pelos lados
+-- Santos
+(83, 'PD'), (83, 'LE'),                    -- Rodinei (LD)
+(84, 'LE'),                                -- Luan Peres (ZAG)
+(85, 'VOL'),                               -- Lucas Veríssimo (ZAG)
+(86, 'VOL'),                               -- Gustavo Henrique (ZAG)
+(87, 'LD'), (87, 'ZAG'),                   -- Escobar (LE)
+(88, 'MC'), (88, 'ZAG'),                   -- Gabriel Menino (VOL)
+(89, 'VOL'), (89, 'MAT'),                  -- Arthur (MC)
+(90, 'VOL'),                               -- João Schmidt (MC)
+(91, 'MC'), (91, 'PE'), (91, 'PD'),        -- Gabriel Bontempo (MAT)
+(92, 'PE'), (92, 'MAT'), (92, 'MC'),       -- Rollheiser (PD)
+(93, 'PE'), (93, 'PD'), (93, 'ATA'),       -- Neymar (MAT)
+(94, 'MAT'), (94, 'PD'),                   -- Thaciano (ATA)
+(95, 'PE'), (95, 'PD'),                    -- Everton Cebolinha (ATA)
+(96, 'MAT'),                               -- Gabigol (ATA)
+-- Brasil (Selecao)
+(99, 'ZAG'), (99, 'LE'), (99, 'VOL'),      -- Danilo (LD)
+(100, 'ZAG'), (100, 'MC'),                 -- Alex Sandro (LE)
+(101, 'LD'), (101, 'VOL'),                 -- Marquinhos (ZAG)
+(102, 'LE'),                               -- Gabriel Magalhães (ZAG)
+(104, 'ZAG'), (104, 'MC'),                 -- Casemiro (VOL)
+(105, 'MC'),                               -- Éderson (VOL)
+(106, 'VOL'), (106, 'MAT'),                -- Bruno Guimarães (MC)
+(107, 'MC'), (107, 'PE'), (107, 'ATA'),    -- Lucas Paquetá (MAT)
+(108, 'PD'), (108, 'ATA'),                 -- Vinícius Júnior (PE)
+(109, 'PE'), (109, 'PD'), (109, 'ATA'),    -- Neymar (MAT)
+(110, 'PD'), (110, 'ATA'),                 -- Gabriel Martinelli (PE)
+(111, 'PE'), (111, 'MAT'), (111, 'ATA'),   -- Raphinha (PD)
+(112, 'PD'), (112, 'PE'),  -- Endrick (ATA)
+-- Franca (Selecao)
+(115, 'ZAG'),                              -- Jules Koundé (LD)
+(116, 'PE'),                               -- Theo Hernández (LE)
+(119, 'LD'),                               -- Dayot Upamecano (ZAG)
+(120, 'ZAG'), (120, 'MC'),                 -- Aurélien Tchouaméni (VOL)
+(121, 'MC'),                               -- N'Golo Kanté (VOL)
+(122, 'VOL'), (122, 'MAT'),                -- Adrien Rabiot (MC)
+(123, 'VOL'), (123, 'LD'),                 -- Warren Zaïre-Emery (MC)
+(124, 'VOL'),                              -- Manu Koné (MC)
+(125, 'PD'), (125, 'PE'), (125, 'MC'),     -- Michael Olise (MAT)
+(126, 'PE'), (126, 'ATA'), (126, 'MAT'),   -- Ousmane Dembélé (PD)
+(127, 'PD'), (127, 'ATA'),                 -- Bradley Barcola (PE)
+(128, 'PE'), (128, 'PD'),                  -- Kylian Mbappé (ATA)
+-- Portugal (Selecao)
+(132, 'LE'),                               -- Gonçalo Inácio (ZAG)
+(133, 'PE'),                               -- Nuno Mendes (LE)
+(134, 'LE'),                               -- Diogo Dalot (LD)
+(135, 'LE'), (135, 'MC'),                  -- João Cancelo (LD)
+(136, 'MC'), (136, 'PD'),                  -- Bruno Fernandes (MAT)
+(137, 'MAT'), (137, 'PD'), (137, 'VOL'),   -- Bernardo Silva (MC)
+(138, 'VOL'), (138, 'MAT'),                -- Vitinha (MC)
+(139, 'MC'),                               -- João Neves (VOL)
+(140, 'MC'), (140, 'ZAG'),                 -- Rúben Neves (VOL)
+(141, 'PE'),                               -- Cristiano Ronaldo (ATA)
+(142, 'PD'), (142, 'ATA'),                 -- Rafael Leão (PE)
+(143, 'MAT'),                              -- Gonçalo Ramos (ATA)
+(144, 'PE'), (144, 'MAT');                 -- Francisco Conceição (PD)
 
 -- ---------------------------------------------------------------------
 -- REGRA DE RARIDADE (a mesma esta em php/includes/funcoes.php)

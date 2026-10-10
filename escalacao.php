@@ -150,7 +150,7 @@ $mostrarVoltar = 'mundo_adversario.php';
 require __DIR__ . '/php/includes/cabecalho.php';
 ?>
 
-<h1>Escalação do <?= h($meuTime['nome_time']) ?></h1>
+<h1>Escalação: <?= h($meuTime['nome_time']) ?></h1>
 <p class="subtitulo">
     Escolha o esquema tático e o estilo de jogo. O time já vem escalado com os
     melhores do elenco &mdash; clique em uma posição do campo para trocar o jogador.

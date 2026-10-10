@@ -275,7 +275,7 @@ const ESQUEMAS = [
             ['pos' => 'LE',  'x' => 14, 'y' => 73], ['pos' => 'ZAG', 'x' => 38, 'y' => 78],
             ['pos' => 'ZAG', 'x' => 62, 'y' => 78], ['pos' => 'LD',  'x' => 86, 'y' => 73],
             ['pos' => 'VOL', 'x' => 36, 'y' => 60], ['pos' => 'VOL', 'x' => 64, 'y' => 60],
-            ['pos' => 'PE',  'x' => 17, 'y' => 40], ['pos' => 'MC',  'x' => 50, 'y' => 42],
+            ['pos' => 'PE',  'x' => 17, 'y' => 40], ['pos' => 'MAT', 'x' => 50, 'y' => 42],
             ['pos' => 'PD',  'x' => 83, 'y' => 40],
             ['pos' => 'ATA', 'x' => 50, 'y' => 16],
         ],
@@ -334,10 +334,11 @@ const POSICOES_COMPATIVEIS = [
     'LE'  => ['LE',  'LD',  'ZAG', 'VOL'],
     'ZAG' => ['ZAG', 'VOL', 'LD',  'LE'],
     'VOL' => ['VOL', 'MC',  'ZAG'],
-    'MC'  => ['MC',  'VOL', 'PD',  'PE'],
-    'PD'  => ['PD',  'PE',  'ATA', 'MC'],
-    'PE'  => ['PE',  'PD',  'ATA', 'MC'],
-    'ATA' => ['ATA', 'PD',  'PE',  'MC'],
+    'MC'  => ['MC',  'VOL', 'MAT', 'PD',  'PE'],
+    'MAT' => ['MAT', 'MC',  'ATA', 'PD',  'PE'],
+    'PD'  => ['PD',  'PE',  'ATA', 'MAT', 'MC'],
+    'PE'  => ['PE',  'PD',  'ATA', 'MAT', 'MC'],
+    'ATA' => ['ATA', 'PD',  'MAT', 'PE',  'MC'],
 ];
 
 /* ---------------------------------------------------------------------
@@ -355,6 +356,7 @@ const PENALIDADE_POSICAO = [
     1 => 4,    // troca leve      (ex: um LE jogando de LD)
     2 => 8,    // troca moderada  (ex: um ZAG jogando de LD)
     3 => 12,   // troca forcada   (ex: um VOL jogando de LD)
+    4 => 16,   // troca muito forcada (ex: um PE jogando de MC)
 ];
 const PENALIDADE_INCOMPATIVEL = 20;   // posicao que nem consta na lista da vaga
 const PENALIDADE_GOLEIRO      = 25;   // goleiro na linha, ou jogador de linha no gol
@@ -456,7 +458,7 @@ function nomePosicao(string $sigla): string
 {
     $nomes = [
         'GOL' => 'Goleiro',   'LD'  => 'Lateral Direito', 'ZAG' => 'Zagueiro',
-        'LE'  => 'Lateral Esquerdo', 'VOL' => 'Volante',  'MC'  => 'Meia Central',
+        'LE'  => 'Lateral Esquerdo', 'VOL' => 'Volante',  'MC'  => 'Meia Central', 'MAT' => 'Meia Atacante',
         'PD'  => 'Ponta Direita',    'PE'  => 'Ponta Esquerda', 'ATA' => 'Atacante',
     ];
     return $nomes[$sigla] ?? $sigla;
