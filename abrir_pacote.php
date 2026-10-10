@@ -28,7 +28,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
         <?php foreach ($pacoteAberto['cartas'] as $i => $carta): ?>
             <div class="carta <?= h(classeRaridade($carta['raridade'])) ?> carta-virada"
                  data-indice="<?= (int) $i ?>">
-                <span class="selo"><?= h($carta['raridade']) ?></span>
+                <span class="selo"><?= h(rotuloRaridade($carta['raridade'])) ?></span>
                 <div class="forca"><?= (int) $carta['forca_geral'] ?></div>
                 <div class="nome"><?= h($carta['nome']) ?></div>
                 <div class="pos"><?= h($carta['posicao']) ?> — <?= h(nomePosicao($carta['posicao'])) ?></div>

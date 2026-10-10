@@ -21,8 +21,8 @@ $corpoClasse = $corpoClasse ?? '';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= h($tituloPagina) ?> | Global League Simulator</title>
-    <link rel="stylesheet" href="css/fontes.css">
-    <link rel="stylesheet" href="css/estilo.css?v=40">
+    <link rel="stylesheet" href="css/fontes.css?v=3">
+    <link rel="stylesheet" href="css/estilo.css?v=55">
     <script>
     /* Impede esta pagina de ficar no "bfcache" (o cache de navegacao usado
        nos botoes Voltar/Avancar, que guarda a pagina inteira em memoria).

@@ -14,17 +14,12 @@ if (($_SESSION['modo_jogo'] ?? '') !== 'Mundo') {
     $_SESSION['modo_jogo'] = 'Mundo';
 }
 
-/* ---- Carrega times e elencos do banco ------------------------------ */
+/* ---- Carrega os times do banco -------------------------------------- */
 try {
     $times = conectar()
-        ->query('SELECT id_time_real, nome_time, escudo, pais_origem, tipo, nivel_forca
+        ->query('SELECT id_time_real, nome_time, escudo, pais_origem, tipo, nivel_forca, esquema_padrao, cor_principal
                  FROM times_reais WHERE disponivel_mundo = 1
                  ORDER BY pais_origem, nome_time')
-        ->fetchAll();
-
-    $todosJogadores = conectar()
-        ->query('SELECT id_jogador, id_time_real, nome, posicao, raridade, forca_geral
-                 FROM jogadores ORDER BY forca_geral DESC')
         ->fetchAll();
 } catch (PDOException $e) {
     definirAviso('Msg10', 'erro');          // "Erro ao carregar as equipes"
@@ -60,19 +55,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $_SESSION['time_escolhido'] = $idEscolhido;
     unset($_SESSION['adversario_escolhido']);
 
+    /* Cada time ja comeca com o esquema que melhor encaixa no elenco dele
+       (o usuario ainda pode trocar na tela da escalacao). */
+    foreach ($times as $t) {
+        if ((int) $t['id_time_real'] === $idEscolhido) {
+            $_SESSION['esquema_tatico'] = $t['esquema_padrao'];
+            break;
+        }
+    }
+
     definirAviso('Msg10', 'ok');            // "Time definido com sucesso para a partida"
     irPara('mundo_adversario.php');
-}
-
-/* ---- Agrupa os jogadores por time para enviar ao JavaScript -------- */
-$elencos = [];
-foreach ($todosJogadores as $j) {
-    $elencos[(int) $j['id_time_real']][] = [
-        'nome'     => $j['nome'],
-        'posicao'  => $j['posicao'],
-        'raridade' => $j['raridade'],
-        'forca'    => (int) $j['forca_geral'],
-    ];
 }
 
 $tituloPagina  = 'Escolha do time';

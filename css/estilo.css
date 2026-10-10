@@ -170,7 +170,7 @@ h2 {
 h2::before {
     content: "";
     width: 3px; height: 15px;
-    background: var(--azul);
+    background: var(--texto-fraco);     /* risco neutro; na tela de escalacao ele usa a cor do time */
     flex-shrink: 0;
 }
 h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .8px; }
@@ -302,6 +302,9 @@ input[type=color] {
 }
 .botao-largo  { width: 100%; margin-top: 20px; }
 .botao-cinza  { background: none; border: 1px solid var(--borda); color: var(--texto); }
+/* botao principal em tom neutro (creme), para nao competir com as cores dos times */
+.botao-neutro { background: var(--texto); color: var(--sobre-ambar); }
+.botao-neutro:hover { background: #fff; color: var(--sobre-ambar); }
 .botao-cinza:hover { background: var(--fundo-caixa2); color: var(--texto); border-color: #3d423a; }
 .botao-verde  { background: var(--verde); }
 .botao-verde:hover { background: #63cf86; }
@@ -484,7 +487,8 @@ input[type=color] {
 .campo {
     position: relative;
     width: 100%;
-    max-width: 460px;
+    max-width: 640px;
+    container-type: inline-size;     /* os jogadores usam cqw: crescem e encolhem junto com o campo */
     aspect-ratio: 2 / 3;
     margin: 0 auto;
     background: repeating-linear-gradient(180deg, #1a3121 0 8%, #1c3524 8% 16%);
@@ -514,17 +518,21 @@ input[type=color] {
     transform: translate(-50%, -50%);
     text-align: center;
     width: 74px;
+    width: 20cqw;
     cursor: pointer;
     background: none; border: none; color: inherit; font: inherit; padding: 0;
 }
 .jogador-campo .camisa {
     width: 36px; height: 36px; margin: 0 auto;
+    width: 9.5cqw; height: 9.5cqw;
     border-radius: 50%;
     background: var(--azul);
     border: 1px solid rgba(255,255,255,.75);
+    box-shadow: 0 1px 4px rgba(0,0,0,.45);
     color: var(--sobre-ambar);
     font-family: var(--fonte-numero);
     font-size: 13px; font-weight: 700;
+    font-size: max(11px, 3.4cqw);
     display: flex; align-items: center; justify-content: center;
     transition: transform .12s;
 }
@@ -538,7 +546,12 @@ input[type=color] {
     text-shadow: 0 1px 3px #000; line-height: 1.2;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.jogador-campo .rotulo-pos { font-size: 9px; color: #a9d4b6; }
+.jogador-campo .rotulo-pos { font-size: 9px; font-size: max(8px, 2.1cqw); color: #fff; }
+.jogador-campo .rotulo:not(.rotulo-pos) {
+    font-family: var(--fonte-titulo); font-weight: 700; font-size: 7px;
+    font-size: max(6px, 1.9cqw);
+    text-transform: uppercase; letter-spacing: 0;
+}
 .jogador-campo:hover .camisa { transform: scale(1.12); }
 /* anel creme: destaca no gramado verde sem se misturar com a camisa ambar */
 .jogador-campo.selecionado .camisa { box-shadow: 0 0 0 3px var(--texto); }
@@ -550,7 +563,6 @@ input[type=color] {
     border-style: dashed;
     border-color: var(--vermelho);
 }
-.jogador-campo.fora-posicao .rotulo-pos { color: #f0a49b; }
 
 /* O over ja descontado, nas listas de titulares */
 .forca-caiu { color: var(--vermelho); cursor: help; }
@@ -598,6 +610,15 @@ input[type=color] {
 .opcao-jogador .op { font-size: 11px; color: var(--texto-fraco); }
 .opcao-jogador.escolhido { border-color: var(--azul); }
 
+/* Abas do painel de troca (Reservas / Trocar com titular), na cor do time */
+.abas-painel { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.abas-painel .filtro.ativo {
+    background: var(--cor-time, var(--azul));
+    border-color: var(--cor-time, var(--azul));
+    color: var(--cor-time-texto, var(--sobre-ambar));
+}
+.painel-lateral .opcao-jogador.escolhido { border-color: var(--cor-time, var(--azul)); }
+
 /* ---- Comparacao de formacoes --------------------------------------- */
 .confronto { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; }
 .confronto .versus {
@@ -616,9 +637,18 @@ input[type=color] {
     padding: 7px 2px; border-bottom: 1px solid var(--borda);
 }
 .lista-titulares li:last-child { border-bottom: none; }
-.lista-titulares li span:last-child {
+.lista-titulares li > span:last-child {
     color: var(--azul-claro); font-family: var(--fonte-numero); font-weight: 700;
 }
+/* Nome do jogador: mesma fonte dos titulos, em caixa alta */
+.nome-jogador {
+    font-family: var(--fonte-titulo); font-weight: 700;
+    text-transform: uppercase; letter-spacing: .3px;
+}
+.lista-titulares .nome-jogador { font-size: 12px; }
+/* tela de formacoes: o over de cada titular na cor do time dele (--destaque vem do PHP) */
+.lado-time .lista-titulares li > span:last-child { color: var(--destaque, var(--azul-claro)); }
+.opcao-jogador .nome-jogador { font-size: 12px; }
 .lista-titulares .lp {
     color: var(--texto-fraco); font-size: 11px;
     min-width: 46px; margin-right: 8px; display: inline-block;
@@ -719,6 +749,26 @@ input[type=color] {
     font-weight: 700; font-size: 22px;
 }
 .duas-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.colunas-escalacao { grid-template-columns: 3fr 2fr; }
+/* A lista de titulares tem a mesma altura do campo: as linhas se esticam
+   para ocupar o espaco e os botoes ficam no pe da caixa */
+.colunas-escalacao > .caixa:last-child { display: flex; flex-direction: column; }
+.colunas-escalacao .lista-titulares { flex: 1; display: flex; flex-direction: column; }
+.colunas-escalacao .lista-titulares li { flex: 1; align-items: center; }
+/* detalhes na cor do time (as variaveis sao definidas em js/gerenciar_time.js) */
+.colunas-escalacao h2::before { background: var(--destaque, var(--azul)); }
+/* over de cada titular: verde; so fica vermelho quem perde over fora de posicao (.forca-caiu) */
+.colunas-escalacao .lista-titulares li > span:last-child { color: var(--verde); }
+/* botao de confirmar na cor do time */
+.colunas-escalacao #botao-confirmar:not(.botao-desativado) {
+    background: var(--cor-time, var(--azul));
+    color: var(--cor-time-texto, var(--sobre-ambar));
+}
+.colunas-escalacao #botao-confirmar:not(.botao-desativado):hover {
+    background: var(--cor-time, var(--azul));
+    color: var(--cor-time-texto, var(--sobre-ambar));
+    filter: brightness(1.12);
+}
 
 /* ---- Escolha de time no Modo Mundo: quadrados com o escudo ----------- */
 .titulo-grupo-times { margin: 26px 0 12px; }
@@ -746,16 +796,112 @@ input[type=color] {
 .tile-time.selecionado { border-color: var(--azul); background: var(--fundo-caixa2); color: var(--texto); }
 .tile-time:focus-visible { outline: 2px solid var(--azul-claro); outline-offset: 2px; }
 
-#painel-time { margin-top: 24px; }
-.painel-time-topo { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
-.painel-time-topo img { width: 72px; height: 72px; object-fit: contain; }
-.painel-time-info { flex: 1; min-width: 140px; }
-.painel-time-nome {
-    font-family: var(--fonte-titulo); font-size: 22px; font-weight: 700;
+/* Cartao do time escolhido (estilo "ficha" de jogo de futebol) */
+.cartao-time {
+    margin-top: 24px;
+    max-width: 380px;
+    padding: 28px 24px 24px;
+    background: var(--fundo-caixa);
+    border: 1px solid var(--borda);
+    border-radius: var(--canto);
+    text-align: center;
+}
+.cartao-time-escudo { width: 96px; height: 96px; object-fit: contain; margin-bottom: 14px; }
+.cartao-time-nome {
+    font-family: var(--fonte-titulo); font-size: 24px; font-weight: 700;
     text-transform: uppercase; letter-spacing: .5px;
 }
-.painel-time-pais { color: var(--texto-fraco); font-size: 13px; }
-.painel-time-forca { color: var(--azul-claro); font-size: 13px; font-weight: 700; }
+.cartao-time-pais { color: var(--texto-fraco); font-size: 13px; margin: 2px 0 14px; }
+
+.estrelas { position: relative; display: inline-block; color: var(--amarelo); }
+.estrelas-vazias, .estrelas-cheias { display: flex; gap: 3px; }
+.estrelas-vazias { color: var(--borda); }
+.estrelas-cheias { position: absolute; left: 0; top: 0; overflow: hidden; }
+.estrelas svg { width: 24px; height: 24px; flex-shrink: 0; fill: currentColor; }
+
+.cartao-time-numeros {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    margin: 22px 0 20px;
+    border-top: 1px solid var(--borda); border-bottom: 1px solid var(--borda);
+}
+.cartao-time-numero { padding: 14px 4px; }
+.cartao-time-numero + .cartao-time-numero { border-left: 1px solid var(--borda); }
+.cartao-time-numero span {
+    display: block; margin-bottom: 4px;
+    font-size: 11px; letter-spacing: 1.5px; color: var(--texto-fraco);
+}
+.cartao-time-numero strong {
+    font-family: var(--fonte-numero); font-size: 30px; font-weight: 700; color: var(--texto);
+}
+
+/* Campinho deitado com a escalacao base (gol na esquerda, ataque na direita) */
+.mini-campo {
+    position: relative;
+    width: 100%; aspect-ratio: 8 / 5;
+    margin: 0 0 22px;
+    background: repeating-linear-gradient(90deg, #1a3121 0 12.5%, #1c3524 12.5% 25%);
+    border: 1px solid #33503b;
+    border-radius: var(--canto);
+}
+.mini-campo::before {            /* linha do meio */
+    content: ""; position: absolute; left: 50%; top: 0; bottom: 0;
+    border-left: 1px solid rgba(255,255,255,.14);
+}
+.mini-campo::after {             /* circulo central */
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: 22%; aspect-ratio: 1; transform: translate(-50%, -50%);
+    border: 1px solid rgba(255,255,255,.14); border-radius: 50%;
+}
+.mini-area {                     /* grandes areas */
+    position: absolute; top: 24%; bottom: 24%; width: 15%;
+    border: 1px solid rgba(255,255,255,.14);
+}
+.mini-area-esq { left: 0; border-left: none; }
+.mini-area-dir { right: 0; border-right: none; }
+.mini-campo-esquema {
+    position: absolute; left: 6px; top: 4px; z-index: 1;
+    font-family: var(--fonte-numero); font-size: 9px; font-weight: 700; letter-spacing: 1px;
+    color: rgba(255,255,255,.45);
+}
+.mini-jogador {
+    position: absolute; z-index: 2; transform: translate(-50%, -50%);
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    pointer-events: none;
+}
+.mini-camisa {
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--azul); border: 1px solid rgba(255,255,255,.75);
+    color: var(--sobre-ambar);
+    font-family: var(--fonte-numero); font-size: 9px; font-weight: 700;
+}
+.mini-nome {
+    font-family: var(--fonte-titulo); font-weight: 700; font-size: 7.5px;
+    text-transform: uppercase; white-space: nowrap;
+    color: #fff; text-shadow: 0 1px 2px #000;
+}
+
+/* Tela do adversario: seu time de um lado, o adversario do outro (como a
+   tela de pre-jogo de um jogo de futebol), e o botao embaixo dos dois */
+.confronto-cartoes {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 16px;
+    max-width: 820px; margin-top: 24px;
+}
+.confronto-cartoes .cartao-time { margin-top: 0; max-width: none; }
+.confronto-x {
+    align-self: center;
+    font-family: var(--fonte-titulo); font-size: 28px; font-weight: 700; color: var(--texto-fraco);
+}
+.botao-confronto { max-width: 820px; display: block; }
+.cartao-time-etiqueta {
+    margin-bottom: 14px;
+    font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--texto-fraco);
+}
+.cartao-time-vazio { border-style: dashed; display: flex; flex-direction: column; }
+.cartao-time-interrogacao {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    font-family: var(--fonte-titulo); font-size: 72px; font-weight: 700; color: var(--borda);
+}
 
 /* =====================================================================
    RESPONSIVO
@@ -853,14 +999,14 @@ body.tela-auth .conteudo { position: relative; z-index: 1; }
 /* ---- Tablet em pe / celular grande --------------------------------- */
 @media (max-width: 700px) {
     /* o que era em duas colunas passa a empilhar */
-    .duas-colunas, .confronto { grid-template-columns: 1fr; }
+    .duas-colunas, .colunas-escalacao, .confronto { grid-template-columns: 1fr; }
     .confronto .versus { text-align: center; }
 
     h1 { font-size: 27px; }
     .placar .numero { font-size: 48px; }
 
     /* o campo de futebol nao precisa ocupar a tela toda */
-    .campo { max-width: 380px; }
+    .campo { max-width: 520px; }
 
     /* botoes de acao ocupam a largura toda e ficam faceis de acertar */
     .linha-botoes { flex-direction: column; }
@@ -933,8 +1079,26 @@ body.tela-auth .conteudo { position: relative; z-index: 1; }
     .grade-times { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; }
     .tile-time { padding: 12px 8px; gap: 8px; }
     .tile-time img { width: 48px; height: 48px; }
-    .painel-time-topo img { width: 56px; height: 56px; }
-    .painel-time-topo .botao { width: 100%; }
+    .cartao-time { max-width: none; padding: 22px 16px 18px; }
+    .cartao-time-escudo { width: 80px; height: 80px; }
+
+    /* confronto: continua um cartao de cada lado, so que compacto */
+    .confronto-cartoes { gap: 8px; }
+    .confronto-cartoes .cartao-time { padding: 16px 8px 12px; }
+    .confronto-cartoes .cartao-time-escudo { width: 56px; height: 56px; margin-bottom: 10px; }
+    .confronto-cartoes .cartao-time-nome { font-size: 15px; letter-spacing: 0; overflow-wrap: anywhere; }
+    .confronto-cartoes .cartao-time-pais { margin-bottom: 10px; }
+    .confronto-cartoes .estrelas svg { width: 15px; height: 15px; }
+    .confronto-cartoes .estrelas-vazias, .confronto-cartoes .estrelas-cheias { gap: 2px; }
+    .confronto-cartoes .cartao-time-numeros { margin: 14px 0 6px; }
+    .confronto-cartoes .cartao-time-numero { padding: 10px 0; }
+    .confronto-cartoes .cartao-time-numero strong { font-size: 20px; }
+    .confronto-cartoes .mini-nome { display: none; }
+    .confronto-cartoes .mini-camisa { width: 15px; height: 15px; font-size: 7px; }
+    .confronto-cartoes .mini-campo-esquema { display: none; }
+    .confronto-cartoes .mini-campo { margin-bottom: 8px; }
+    .confronto-x { font-size: 18px; }
+    .cartao-time-interrogacao { font-size: 48px; }
 
     /* loja e listas de times tambem em duas colunas */
     .grade-pacotes { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
@@ -959,10 +1123,6 @@ body.tela-auth .conteudo { position: relative; z-index: 1; }
     .eventos .quem-time { font-size: 11px; }
 
     /* campo de futebol: jogadores menores para os nomes nao se sobreporem */
-    .jogador-campo { width: 54px; }
-    .jogador-campo .camisa { width: 30px; height: 30px; font-size: 11px; }
-    .jogador-campo .rotulo { font-size: 9px; }
-    .jogador-campo .rotulo-pos { font-size: 8px; }
 
     /* formularios e botoes com area de toque confortavel */
     .botao { padding: 13px 20px; }

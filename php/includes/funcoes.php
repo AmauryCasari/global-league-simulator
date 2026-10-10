@@ -239,6 +239,16 @@ function classeRaridade(string $raridade): string
     return 'r-' . strtolower($raridade);
 }
 
+/**
+ * Nome da raridade para MOSTRAR na tela, com acento. O valor guardado no banco
+ * ("Lendario", "Epico") continua sem acento porque e usado nas regras do jogo
+ * e nas classes de CSS (r-lendario, r-epico); so o texto exibido muda.
+ */
+function rotuloRaridade(string $raridade): string
+{
+    return ['Lendario' => 'Lendário', 'Epico' => 'Épico'][$raridade] ?? $raridade;
+}
+
 /* ---------------------------------------------------------------------
    ESQUEMAS TATICOS
    Cada esquema define as 11 vagas (posicao + coordenadas x/y em % para
@@ -284,8 +294,8 @@ const ESQUEMAS = [
         'ajuste' => ['ataque' => 4, 'defesa' => -5, 'posse' => 6],
         'vagas'  => [
             ['pos' => 'GOL', 'x' => 50, 'y' => 90],
-            ['pos' => 'ZAG', 'x' => 30, 'y' => 78], ['pos' => 'ZAG', 'x' => 50, 'y' => 80],
-            ['pos' => 'ZAG', 'x' => 70, 'y' => 78],
+            ['pos' => 'ZAG', 'x' => 30, 'y' => 73], ['pos' => 'ZAG', 'x' => 50, 'y' => 74],
+            ['pos' => 'ZAG', 'x' => 70, 'y' => 73],
             ['pos' => 'LE',  'x' => 11, 'y' => 55], ['pos' => 'MC',  'x' => 32, 'y' => 47],
             ['pos' => 'VOL', 'x' => 50, 'y' => 61], ['pos' => 'MC',  'x' => 68, 'y' => 47],
             ['pos' => 'LD',  'x' => 89, 'y' => 55],
@@ -296,8 +306,8 @@ const ESQUEMAS = [
         'ajuste' => ['ataque' => -5, 'defesa' => 8, 'posse' => -4],
         'vagas'  => [
             ['pos' => 'GOL', 'x' => 50, 'y' => 90],
-            ['pos' => 'LE',  'x' => 10, 'y' => 66], ['pos' => 'ZAG', 'x' => 30, 'y' => 80],
-            ['pos' => 'ZAG', 'x' => 50, 'y' => 82], ['pos' => 'ZAG', 'x' => 70, 'y' => 80],
+            ['pos' => 'LE',  'x' => 10, 'y' => 66], ['pos' => 'ZAG', 'x' => 30, 'y' => 74],
+            ['pos' => 'ZAG', 'x' => 50, 'y' => 75], ['pos' => 'ZAG', 'x' => 70, 'y' => 74],
             ['pos' => 'LD',  'x' => 90, 'y' => 66],
             ['pos' => 'MC',  'x' => 28, 'y' => 46], ['pos' => 'VOL', 'x' => 50, 'y' => 57],
             ['pos' => 'MC',  'x' => 72, 'y' => 46],
@@ -524,6 +534,74 @@ function montarEscalacaoAutomatica(array $jogadores, string $esquema): array
     }
 
     return $escalacao;
+}
+
+/* ---------------------------------------------------------------------
+   MELHOR ESQUEMA PARA UM ELENCO
+   Testa os cinco esquemas do jogo e devolve o que melhor encaixa no elenco.
+   Cada esquema ganha uma nota, a partir da escalacao automatica dele:
+       media do over dos 11 titulares (ja com o desconto de quem joga fora
+       de posicao)
+     + 0,25 por titular jogando na posicao natural
+     - 1,00 por titular que perde over por estar fora de posicao.
+   As notas ficam bem proximas (os elencos sao equilibrados), entao todo
+   esquema a menos de 0,2 da melhor nota entra no empate, e o desempate
+   segue a ordem dos esquemas mais comuns (4-3-3, 4-2-3-1, 4-4-2, 3-5-2,
+   5-3-2). Assim a defesa de 3 ou de 5 so vence quando encaixa de verdade.
+   O ajuste tatico de cada esquema (ex.: o 5-3-2 da +8% de defesa) nao entra
+   na conta: ele e uma escolha de estilo, nao de encaixe do elenco.
+
+   @param array $elenco jogadores com id_jogador, nome, posicao, forca_geral e
+                        (opcional) posicoes_secundarias
+   @return string       nome do esquema, ex.: "4-2-3-1"
+   --------------------------------------------------------------------- */
+function melhorEsquemaDoElenco(array $elenco): string
+{
+    $ordem = ['4-3-3', '4-2-3-1', '4-4-2', '3-5-2', '5-3-2'];
+    $notas = [];
+
+    /* Quem tem o mesmo over pode entrar em qualquer ordem na escalacao
+       automatica, e como as notas dos esquemas ficam bem proximas isso
+       poderia mudar o resultado. Ordenar por over e depois por nome deixa a
+       resposta sempre a mesma, venha o elenco na ordem que vier. */
+    usort($elenco, fn($a, $b) =>
+        ((int) $b['forca_geral'] <=> (int) $a['forca_geral']) ?: strcmp($a['nome'], $b['nome'])
+    );
+
+    foreach ($ordem as $esquema) {
+        $titulares = array_values(montarEscalacaoAutomatica($elenco, $esquema));
+        if (count($titulares) < 11) {
+            continue;                       // elenco curto demais para este esquema
+        }
+
+        $soma = 0;
+        $naturais = 0;
+        $perdem = 0;
+        foreach ($titulares as $jogador) {
+            $vaga  = $jogador['vaga']['pos'];
+            $forca = forcaNaPosicao(
+                (int) $jogador['forca_geral'], $jogador['posicao'], $vaga,
+                $jogador['posicoes_secundarias'] ?? []
+            );
+            $soma += $forca;
+            if ($jogador['posicao'] === $vaga)           { $naturais++; }
+            if ($forca < (int) $jogador['forca_geral'])  { $perdem++; }
+        }
+
+        $notas[$esquema] = $soma / 11 + 0.25 * $naturais - 1.0 * $perdem;
+    }
+
+    if (!$notas) {
+        return '4-3-3';
+    }
+
+    $melhor = max($notas);
+    foreach ($ordem as $esquema) {
+        if (isset($notas[$esquema]) && $notas[$esquema] >= $melhor - 0.2) {
+            return $esquema;
+        }
+    }
+    return '4-3-3';
 }
 
 /* ---------------------------------------------------------------------

@@ -16,6 +16,7 @@
 require_once __DIR__ . '/php/includes/protege.php';
 require_once __DIR__ . '/php/simulacao/motor.php';
 require_once __DIR__ . '/php/simulacao/preparar_partida.php';
+require_once __DIR__ . '/php/includes/campo.php';      // corLegivelNoFundoEscuro() e corDoNumeroNaCamisa()
 
 /* =================== 1) SIMULAR (recebe o POST) ====================== */
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -92,6 +93,40 @@ if     ($golsMandante >  $golsVisitante) { $texto = 'VITÓRIA!'; $classe = 'resu
 elseif ($golsMandante === $golsVisitante) { $texto = 'EMPATE';  $classe = 'resultado-empate'; }
 else                                      { $texto = 'DERROTA'; $classe = 'resultado-derrota'; }
 
+/* Cor de cada time. A partida salva so guarda nome e escudo, entao a cor vem
+   do cadastro do time: o clube do proprio usuario (Meu Time) ou o time real
+   do Modo Mundo, procurado pelo nome. */
+function corDoTimePeloNome(string $nome, string $padrao): string
+{
+    $busca = conectar()->prepare('SELECT cor_principal FROM times_reais WHERE nome_time = ? LIMIT 1');
+    $busca->execute([$nome]);
+    $cor = $busca->fetchColumn();
+    return $cor ?: $padrao;
+}
+
+$clubeDoUsuario = timeDoUsuario(idUsuario());
+$corMandante = ($clubeDoUsuario && $clubeDoUsuario['nome_time'] === $partidaSalva['time_mandante'])
+    ? $clubeDoUsuario['cor_principal']
+    : corDoTimePeloNome($partidaSalva['time_mandante'], '#C9962F');
+$corVisitante = corDoTimePeloNome($partidaSalva['time_visitante'], '#8D9287');
+
+/* Dois times de cores quase iguais (ex.: Corinthians x Santos, os dois
+   brancos) nao dariam para distinguir nas barras: o visitante vira cinza. */
+function coresParecidas(string $a, string $b): bool
+{
+    $rgb = fn($hex) => array_map('hexdec', str_split(ltrim($hex, '#'), 2));
+    [$r1, $g1, $b1] = $rgb($a);
+    [$r2, $g2, $b2] = $rgb($b);
+    return sqrt(($r1 - $r2) ** 2 + ($g1 - $g2) ** 2 + ($b1 - $b2) ** 2) < 70;
+}
+if (coresParecidas($corMandante, $corVisitante)) {
+    $corVisitante = '#8D9287';
+}
+
+// Cores usadas nas barras: a do time, clareada se for escura demais para o fundo escuro
+$barraMandante  = corLegivelNoFundoEscuro($corMandante);
+$barraVisitante = corLegivelNoFundoEscuro($corVisitante);
+
 $posseM = (int) ($estatisticas['posse_mandante'] ?? 50);
 $posseV = (int) ($estatisticas['posse_visitante'] ?? 50);
 
@@ -136,7 +171,7 @@ function textoEvento(array $evento): string
 }
 
 /** Uma linha de estatistica com os dois valores lado a lado. */
-function linhaEstatistica(string $rotulo, $valorM, $valorV): void
+function linhaEstatistica(string $rotulo, $valorM, $valorV, string $corM, string $corV): void
 {
     ?>
     <div class="linha-stat">
@@ -147,8 +182,8 @@ function linhaEstatistica(string $rotulo, $valorM, $valorV): void
             $total = max(1, (int) $valorM + (int) $valorV);
             $pct   = (int) round((int) $valorM / $total * 100);
             ?>
-            <span style="width:<?= $pct ?>%;background:var(--azul)"></span>
-            <span style="width:<?= 100 - $pct ?>%;background:#3a3f36"></span>
+            <span style="width:<?= $pct ?>%;background:<?= h($corM) ?>"></span>
+            <span style="width:<?= 100 - $pct ?>%;background:<?= h($corV) ?>"></span>
         </div>
         <strong style="text-align:center"><?= h((string) $valorV) ?></strong>
     </div>
@@ -195,23 +230,27 @@ function linhaEstatistica(string $rotulo, $valorM, $valorV): void
 
     <div style="text-align:center;color:var(--texto-fraco);font-size:12px">Posse de bola</div>
     <div class="barra-posse">
-        <span class="p1" style="width:<?= $posseM ?>%"><?= $posseM ?>%</span>
-        <span class="p2" style="width:<?= $posseV ?>%"><?= $posseV ?>%</span>
+        <span class="p1" style="width:<?= $posseM ?>%;background:<?= h($barraMandante) ?>;color:<?= corDoNumeroNaCamisa($barraMandante) ?>"><?= $posseM ?>%</span>
+        <span class="p2" style="width:<?= $posseV ?>%;background:<?= h($barraVisitante) ?>;color:<?= corDoNumeroNaCamisa($barraVisitante) ?>"><?= $posseV ?>%</span>
     </div>
 
     <?php
     linhaEstatistica('Finalizações',
-        $estatisticas['finalizacoes_mandante']  ?? 0, $estatisticas['finalizacoes_visitante']  ?? 0);
+        $estatisticas['finalizacoes_mandante']  ?? 0, $estatisticas['finalizacoes_visitante']  ?? 0,
+        $barraMandante, $barraVisitante);
     linhaEstatistica('Chutes a gol',
-        $estatisticas['chutes_gol_mandante']    ?? 0, $estatisticas['chutes_gol_visitante']    ?? 0);
+        $estatisticas['chutes_gol_mandante']    ?? 0, $estatisticas['chutes_gol_visitante']    ?? 0,
+        $barraMandante, $barraVisitante);
     linhaEstatistica('Escanteios',
-        $estatisticas['escanteios_mandante']    ?? 0, $estatisticas['escanteios_visitante']    ?? 0);
+        $estatisticas['escanteios_mandante']    ?? 0, $estatisticas['escanteios_visitante']    ?? 0,
+        $barraMandante, $barraVisitante);
     linhaEstatistica('Faltas',
-        $estatisticas['faltas_mandante']        ?? 0, $estatisticas['faltas_visitante']        ?? 0);
+        $estatisticas['faltas_mandante']        ?? 0, $estatisticas['faltas_visitante']        ?? 0,
+        $barraMandante, $barraVisitante);
     ?>
 
     <p class="subtitulo" style="margin:16px 0 0;font-size:12px">
-        Gols esperados pelo modelo (Poisson):
+        Gols esperados:
         <?= h((string) ($estatisticas['gols_esperados_mandante'] ?? '-')) ?>
         ×
         <?= h((string) ($estatisticas['gols_esperados_visitante'] ?? '-')) ?>
@@ -239,7 +278,7 @@ function linhaEstatistica(string $rotulo, $valorM, $valorV): void
 </div>
 
 <div class="linha-botoes">
-    <a class="botao" href="<?= h($jogarDeNovo) ?>">Jogar outra partida</a>
+    <a class="botao botao-neutro" href="<?= h($jogarDeNovo) ?>">Jogar outra partida</a>
     <a class="botao botao-cinza" href="historico.php">Ver histórico</a>
     <a class="botao botao-cinza" href="modo.php">Trocar de modo</a>
     <a class="botao botao-cinza" href="menu.php">Encerrar Jogo</a>

@@ -34,13 +34,17 @@ function prepararTimesDaPartida(): ?array
         return null;
     }
 
-    /* A tatica do adversario e sorteada uma vez e guardada na sessao,
+    /* A tatica do adversario e definida uma vez e guardada na sessao,
        para a tela de comparacao e a tela da partida mostrarem a mesma. */
     if (empty($_SESSION['tatica_adversario'])) {
         $esquemasPossiveis = array_keys(ESQUEMAS);
         $estilosPossiveis  = array_keys(ESTILOS);
+        // O esquema e o que melhor encaixa no elenco do adversario; o estilo ainda e sorteado
+        $esquemaDoAdversario = $timeAdversario['esquema_padrao'] ?? '';
         $_SESSION['tatica_adversario'] = [
-            'esquema' => $esquemasPossiveis[array_rand($esquemasPossiveis)],
+            'esquema' => isset(ESQUEMAS[$esquemaDoAdversario])
+                ? $esquemaDoAdversario
+                : $esquemasPossiveis[array_rand($esquemasPossiveis)],
             'estilo'  => $estilosPossiveis[array_rand($estilosPossiveis)],
         ];
     }
@@ -50,7 +54,7 @@ function prepararTimesDaPartida(): ?array
         'nome'      => $timeAdversario['nome_time'],
         'escudo'    => $timeAdversario['escudo'],
         'pais'      => $timeAdversario['pais_origem'],
-        'cor'       => '#8d9287',
+        'cor'       => $timeAdversario['cor_principal'] ?? '#8d9287',
         'esquema'   => $taticaAdversario['esquema'],
         'estilo'    => $taticaAdversario['estilo'],
         'titulares' => [],
@@ -94,7 +98,7 @@ function prepararTimesDaPartida(): ?array
             'nome'      => $timeUsuario['nome_time'],
             'escudo'    => $timeUsuario['escudo'],
             'pais'      => $timeUsuario['pais_origem'],
-            'cor'       => '#c9962f',
+            'cor'       => $timeUsuario['cor_principal'] ?? '#c9962f',
             'esquema'   => $esquema,
             'estilo'    => $estilo,
             'titulares' => $titulares,

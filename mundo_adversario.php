@@ -20,17 +20,13 @@ $idMeuTime = (int) $_SESSION['time_escolhido'];
 /* ---- Carrega as equipes adversarias (todas menos a minha) ---------- */
 try {
     $consulta = conectar()->prepare(
-        'SELECT id_time_real, nome_time, escudo, pais_origem, tipo, nivel_forca
+        'SELECT id_time_real, nome_time, escudo, pais_origem, tipo, nivel_forca, esquema_padrao, cor_principal
          FROM times_reais WHERE id_time_real <> ? AND disponivel_mundo = 1
          ORDER BY pais_origem, nome_time'
     );
     $consulta->execute([$idMeuTime]);
     $times = $consulta->fetchAll();
 
-    $todosJogadores = conectar()
-        ->query('SELECT id_jogador, id_time_real, nome, posicao, raridade, forca_geral
-                 FROM jogadores ORDER BY forca_geral DESC')
-        ->fetchAll();
 
     $meuTime = conectar()->prepare('SELECT * FROM times_reais WHERE id_time_real = ?');
     $meuTime->execute([$idMeuTime]);
@@ -66,20 +62,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $_SESSION['adversario_escolhido'] = $idAdversario;
+    unset($_SESSION['tatica_adversario']);                // a tatica dele e a do time escolhido agora
     $_SESSION['tipo_partida']         = 'Amistoso';   // nao paga moedas
 
     definirAviso('Msg12', 'ok');            // "Adversário de amistoso definido com sucesso"
     irPara('escalacao.php');
-}
-
-$elencos = [];
-foreach ($todosJogadores as $j) {
-    $elencos[(int) $j['id_time_real']][] = [
-        'nome'     => $j['nome'],
-        'posicao'  => $j['posicao'],
-        'raridade' => $j['raridade'],
-        'forca'    => (int) $j['forca_geral'],
-    ];
 }
 
 $tituloPagina  = 'Escolha do adversário';
@@ -88,13 +75,10 @@ require __DIR__ . '/php/includes/cabecalho.php';
 ?>
 
 <h1>Escolha o adversário</h1>
-<p class="subtitulo">
-    Amistoso: <strong><?= h($meuTime['nome_time']) ?></strong>.
-    Atenção: partidas amistosas <strong>não dão moedas</strong>.
-</p>
 
 <?php
 $acaoForm = 'mundo_adversario.php';
+$meuTimeCartao = $meuTime;   // mostra o cartao do seu time ao lado do adversario
 require __DIR__ . '/php/includes/seletor_times.php';
 ?>
 

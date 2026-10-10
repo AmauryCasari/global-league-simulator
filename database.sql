@@ -47,6 +47,12 @@ CREATE TABLE times_reais (
     -- selecoes existem apenas no Modo Mundo (ver os pacotes mais abaixo).
     tipo          ENUM('Clube','Selecao') NOT NULL DEFAULT 'Clube',
     nivel_forca   INT           NOT NULL DEFAULT 0,
+    -- Esquema tatico que melhor encaixa no elenco (ver melhorEsquemaDoElenco()
+    -- em php/includes/funcoes.php). E o esquema que o time ja vem usando.
+    esquema_padrao VARCHAR(10)  NOT NULL DEFAULT '4-3-3',
+    -- Cor da camisa do time (hexadecimal), igual a cor_principal de time_usuario.
+    -- Pinta as bolinhas dos jogadores nos campos e cartoes do Modo Mundo.
+    cor_principal VARCHAR(7)    NOT NULL DEFAULT '#C9962F',
     -- O "Base Global" (elenco que todo usuario ganha ao se cadastrar) fica
     -- com 0 aqui, para nao aparecer na lista de times do Modo Mundo.
     disponivel_mundo TINYINT(1) NOT NULL DEFAULT 1,
@@ -215,8 +221,8 @@ CREATE TABLE titulares_escalacao (
 
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem) VALUES
 (1, 'Corinthians', 'https://upload.wikimedia.org/wikipedia/pt/b/b4/Corinthians_simbolo.png', 'Brasil'),
-(2, 'Milan',       'https://www.ogol.com.br/img/logos/equipas_a_data/5356_logo__20260720120416.png', 'Italia'),
-(3, 'Sao Paulo',   'https://upload.wikimedia.org/wikipedia/commons/4/4b/S%C3%A3o_Paulo_Futebol_Clube.png?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original', 'Brasil'),
+(2, 'Milan',       'https://www.ogol.com.br/img/logos/equipas_a_data/5356_logo__20260720120416.png', 'Itália'),
+(3, 'São Paulo',   'https://upload.wikimedia.org/wikipedia/commons/4/4b/S%C3%A3o_Paulo_Futebol_Clube.png?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original', 'Brasil'),
 (4, 'Barcelona',   'https://assets.football-logos.cc/logos/spain/1500x1500/barcelona.8e8b43a3.png', 'Espanha');
 
 -- ---- Corinthians (Brasil) -------------------------------------------
@@ -238,7 +244,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (1, 'Pedro Raul',        'ATA', 73),
 (1, 'Matheus Donelli',   'GOL', 69);
 
--- ---- Milan (Italia) --------------------------------------------------
+-- ---- Milan (Itália) --------------------------------------------------
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (2, 'Mike Maignan',      'GOL', 87),
 (2, 'A. Saelemaekers',   'LD',  78),
@@ -257,7 +263,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (2, 'Santiago Giménez',  'ATA', 77),
 (2, 'P. Terracciano',    'GOL', 76);
 
--- ---- Sao Paulo (Brasil) ---------------------------------------------
+-- ---- São Paulo (Brasil) ---------------------------------------------
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (3, 'Rafael',            'GOL', 74),
 (3, 'Wendell',           'LD',  75),
@@ -301,7 +307,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- comprar pacotes antes.
 --   * disponivel_mundo = 0  -> nao aparece na escolha de times do Modo Mundo
 --   * pais_origem = 'Inicial' -> nao entra em nenhum pacote da loja
---     (os pacotes filtram por Brasil/Italia/Espanha, ou por forca alta)
+--     (os pacotes filtram por Brasil/Itália/Espanha, ou por forca alta)
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, disponivel_mundo) VALUES
 (5, 'Base Global', 'escudo_padrao.svg', 'Inicial', 0);
 
@@ -371,7 +377,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (7, 'Raphinha', 'PD', 85),
 (7, 'Endrick', 'ATA', 83);
 
--- ---- Franca (Selecao, Copa do Mundo 2026) ----------------------------
+-- ---- França (Selecao, Copa do Mundo 2026) ----------------------------
 -- Entra DEPOIS da Selecao Brasileira de proposito: assim os ids dos
 -- jogadores acima nao mudam. Selecao so existe no Modo Mundo (nao entra
 -- nos pacotes da loja).
@@ -397,10 +403,10 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (8, 'Kylian Mbappé', 'ATA', 94);
 
 -- ---- Portugal (Selecao, Copa do Mundo 2026) --------------------------
--- Entra DEPOIS da Franca de proposito: assim os ids dos jogadores acima
+-- Entra DEPOIS da França de proposito: assim os ids dos jogadores acima
 -- nao mudam. Selecao so existe no Modo Mundo (nao entra nos pacotes).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(9, 'Portugal', 'https://upload.wikimedia.org/wikipedia/commons/5/52/Federa%C3%A7%C3%A3o_Portuguesa_de_Futebol_logo_%282026%29.svg', 'Portugal', 'Selecao');
+(9, 'Portugal', 'https://upload.wikimedia.org/wikipedia/en/e/e4/Portugal_national_football_team_logo.svg', 'Portugal', 'Selecao');
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (9, 'Diogo Costa', 'GOL', 85),
@@ -425,8 +431,8 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Cada jogador pode ter de 0 a 3 posicoes secundarias, onde rende o over
 -- TOTAL (sem desconto de fora de posicao). Quem nao aparece aqui nao tem
 -- nenhuma. Os ids seguem a ordem de insercao acima: 1-16 Corinthians,
--- 17-32 Milan, 33-48 Sao Paulo, 49-64 Barcelona, 65-80 Base Global,
--- 81-96 Santos, 97-112 Brasil (Selecao), 113-128 Franca (Selecao), 129-144 Portugal (Selecao).
+-- 17-32 Milan, 33-48 São Paulo, 49-64 Barcelona, 65-80 Base Global,
+-- 81-96 Santos, 97-112 Brasil (Selecao), 113-128 França (Selecao), 129-144 Portugal (Selecao).
 -- ---------------------------------------------------------------------
 INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) VALUES
 -- Corinthians
@@ -446,11 +452,11 @@ INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) VALUES
 (15, 'MAT'),                               -- Pedro Raul (ATA)
 -- Milan
 (18, 'PD'), (18, 'MC'),                   -- Saelemaekers (LD) versatil, joga de ponta e de meia
-(21, 'LD'),                               -- Estupinan (LE) tambem joga de lateral direito
+(21, 'LD'),                               -- Estupiñán (LE) tambem joga de lateral direito
 (23, 'MC'),                               -- Bennacer (VOL) tambem joga de meia
 (26, 'PE'), (26, 'ATA'), (26, 'MC'),      -- Pulisic (PD) o mais versatil do elenco
 (28, 'PD'), (28, 'ATA'),                  -- Rafael Leão (PE) tambem joga do outro lado e centralizado
--- Sao Paulo
+-- São Paulo
 (34, 'LE'), (34, 'PD'),                    -- Wendell (LD)
 (35, 'VOL'),                               -- Alan Franco (ZAG)
 (36, 'VOL'),                               -- Rafael Toloi (ZAG)
@@ -503,7 +509,7 @@ INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) VALUES
 (110, 'PD'), (110, 'ATA'),                 -- Gabriel Martinelli (PE)
 (111, 'PE'), (111, 'MAT'), (111, 'ATA'),   -- Raphinha (PD)
 (112, 'PD'), (112, 'PE'),  -- Endrick (ATA)
--- Franca (Selecao)
+-- França (Selecao)
 (115, 'ZAG'),                              -- Jules Koundé (LD)
 (116, 'PE'),                               -- Theo Hernández (LE)
 (119, 'LD'),                               -- Dayot Upamecano (ZAG)
@@ -556,20 +562,45 @@ SET t.nivel_forca = (
     WHERE j.id_time_real = t.id_time_real
 );
 
+-- ---------------------------------------------------------------------
+-- ESQUEMA PADRAO DE CADA TIME
+-- O esquema que melhor encaixa no elenco: cada um dos 5 esquemas recebe uma
+-- nota (media do over dos 11 titulares, mais pontos por jogador na posicao
+-- natural, menos pontos por quem joga fora de posicao). Detalhes em
+-- melhorEsquemaDoElenco(), em php/includes/funcoes.php. Quem nao aparece
+-- aqui (Base Global) fica com o padrao 4-3-3.
+-- ---------------------------------------------------------------------
+UPDATE times_reais SET esquema_padrao = '4-2-3-1' WHERE nome_time IN ('Brasil', 'França');
+UPDATE times_reais SET esquema_padrao = '4-3-3'   WHERE nome_time IN ('Milan', 'Barcelona', 'Portugal');
+UPDATE times_reais SET esquema_padrao = '4-4-2'   WHERE nome_time = 'Santos';
+UPDATE times_reais SET esquema_padrao = '3-5-2'   WHERE nome_time IN ('São Paulo', 'Corinthians');
+
+-- ---------------------------------------------------------------------
+-- COR DE CADA TIME (cor da camisa titular). Quem nao aparece aqui
+-- (Base Global) fica com o dourado do sistema.
+-- ---------------------------------------------------------------------
+UPDATE times_reais SET cor_principal = '#FFDC02' WHERE nome_time = 'Brasil';
+UPDATE times_reais SET cor_principal = '#0055A4' WHERE nome_time = 'França';
+UPDATE times_reais SET cor_principal = '#C8102E' WHERE nome_time = 'Portugal';
+UPDATE times_reais SET cor_principal = '#F2F2F2' WHERE nome_time IN ('Corinthians', 'Santos');
+UPDATE times_reais SET cor_principal = '#E4002B' WHERE nome_time = 'São Paulo';
+UPDATE times_reais SET cor_principal = '#A50044' WHERE nome_time = 'Barcelona';
+UPDATE times_reais SET cor_principal = '#E1001A' WHERE nome_time = 'Milan';
+
 -- =====================================================================
 -- LOJA: pacotes (Figura 23 do TCC)
 -- =====================================================================
 INSERT INTO pacotes_loja (id_pacote, nome_pacote, custo_moedas, raridade_contida, quantidade_jogadores) VALUES
-(1, 'Brasileirao',      20, 'Comum e Raro',   3),
+(1, 'Brasileirão',      20, 'Comum e Raro',   3),
 (2, 'Libertadores',     30, 'Raro',           3),
-(3, 'Premier League',   40, 'Raro e Epico',   4),
-(4, 'Champions League', 50, 'Epico',          4),
-(5, 'Copa do Mundo',    70, 'Lendario',       5);
+(3, 'Premier League',   40, 'Raro e Épico',   4),
+(4, 'Champions League', 50, 'Épico',          4),
+(5, 'Copa do Mundo',    70, 'Lendário',       5);
 
 -- Vincula quais cartas podem sair de cada pacote.
 -- Usamos INSERT ... SELECT para nao precisar digitar centenas de linhas.
 
--- Pacote 1 (Brasileirao): jogadores brasileiros Comuns e Raros
+-- Pacote 1 (Brasileirão): jogadores brasileiros Comuns e Raros
 INSERT INTO pacotes_jogadores (id_pacote, id_jogador)
 SELECT 1, j.id_jogador
 FROM jogadores j
@@ -588,7 +619,7 @@ INSERT INTO pacotes_jogadores (id_pacote, id_jogador)
 SELECT 3, j.id_jogador
 FROM jogadores j
 JOIN times_reais t ON t.id_time_real = j.id_time_real
-WHERE t.tipo = 'Clube' AND t.pais_origem IN ('Italia', 'Espanha') AND j.raridade IN ('Raro', 'Epico');
+WHERE t.tipo = 'Clube' AND t.pais_origem IN ('Itália', 'Espanha') AND j.raridade IN ('Raro', 'Epico');
 
 -- Pacote 4 (Champions League): qualquer jogador Epico de clube
 INSERT INTO pacotes_jogadores (id_pacote, id_jogador)

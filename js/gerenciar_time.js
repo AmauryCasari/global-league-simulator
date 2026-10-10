@@ -78,6 +78,61 @@ function perdaNaVaga(jogador, vaga) {
 /* ------------------------------------------------------------------
    1) DESENHA O CAMPO
    ------------------------------------------------------------------ */
+/* Luminancia relativa (0 = preto, 1 = branco) de uma cor [r, g, b] de 0 a 255.
+   E a mesma conta usada no calculo de contraste de acessibilidade. */
+function luminanciaDe(rgb) {
+    const canais = rgb.map(function (valor) {
+        const c = valor / 255;
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * canais[0] + 0.7152 * canais[1] + 0.0722 * canais[2];
+}
+
+/* "#RRGGBB" -> [r, g, b] (ou null se a cor nao estiver nesse formato) */
+function rgbDe(hex) {
+    const limpo = String(hex).replace('#', '');
+    if (!/^[0-9a-f]{6}$/i.test(limpo)) { return null; }
+    return [0, 2, 4].map(function (i) { return parseInt(limpo.substr(i, 2), 16); });
+}
+
+/* Cor do numero dentro da camisa: escura quando a cor do time e clara
+   (ex.: branco, amarelo) e branca quando e escura (ex.: azul, vinho). */
+function corDoNumero(corFundo) {
+    const rgb = rgbDe(corFundo);
+    if (!rgb) { return '#17120a'; }
+    return luminanciaDe(rgb) > 0.18 ? '#17120a' : '#ffffff';
+}
+
+/* Cor do time para usar em TEXTO e detalhes sobre o fundo escuro da tela:
+   se for escura demais para ler (ex.: azul-marinho), vai clareando aos
+   poucos, misturando com branco, ate o contraste ficar bom. */
+function corLegivel(corTime) {
+    let rgb = rgbDe(corTime);
+    if (!rgb) { return '#e0b354'; }
+
+    const LUMINANCIA_DO_FUNDO = 0.009;       // o cinza quase preto das caixas (#161815)
+    for (let passo = 0; passo < 15; passo++) {
+        if ((luminanciaDe(rgb) + 0.05) / (LUMINANCIA_DO_FUNDO + 0.05) >= 4.5) { break; }
+        rgb = rgb.map(function (c) { return Math.round(c + (255 - c) * 0.12); });
+    }
+    return '#' + rgb.map(function (c) { return c.toString(16).padStart(2, '0'); }).join('');
+}
+
+// Os detalhes da tela (barrinhas dos titulos, numeros dos titulares) usam a cor do time
+const raizEscalacao = document.querySelector('.colunas-escalacao');
+if (raizEscalacao) {
+    raizEscalacao.style.setProperty('--destaque', corLegivel(COR_TIME));
+    // o botao de confirmar usa a cor exata do time, com o texto na cor que contrasta
+    raizEscalacao.style.setProperty('--cor-time', COR_TIME);
+    raizEscalacao.style.setProperty('--cor-time-texto', corDoNumero(COR_TIME));
+    // o painel lateral fica fora dessa area, entao recebe as mesmas cores
+    const painelLateral = document.getElementById('painel-jogadores');
+    if (painelLateral) {
+        painelLateral.style.setProperty('--cor-time', COR_TIME);
+        painelLateral.style.setProperty('--cor-time-texto', corDoNumero(COR_TIME));
+    }
+}
+
 function desenharCampo() {
     let html = '<div class="campo">'
              + '<div class="area-gol baixo"></div>'
@@ -97,11 +152,11 @@ function desenharCampo() {
               + (perda > 0 ? ' title="' + jogador.posicao + ' jogando de ' + vaga.pos
                              + ': -' + perda + ' de over"' : '')
               + ' data-vaga="' + indice + '">'
-              + '<span class="camisa"' + (vazia ? '' : ' style="background:' + COR_TIME + '"') + '>'
+              + '<span class="camisa"' + (vazia ? '' : ' style="background:' + COR_TIME + ';color:' + corDoNumero(COR_TIME) + '"') + '>'
               + (vazia ? '+' : forcaNaVaga)
               + '</span>'
               + '<span class="rotulo">' + (vazia ? 'Escolher' : nomeCurto(jogador.nome)) + '</span>'
-              + '<span class="rotulo rotulo-pos">' + (indice + 1) + ' &middot; ' + vaga.pos + '</span>'
+              + '<span class="rotulo rotulo-pos">' + vaga.pos + '</span>'
               + '</button>';
     });
 
@@ -145,8 +200,8 @@ function atualizarLista() {
         }
 
         html += '<li>'
-              + '<span><span class="lp">' + (indice + 1) + ' &middot; ' + vaga.pos + '</span>'
-              + (jogador ? jogador.nome : '<em style="color:var(--texto-fraco)">vaga livre</em>')
+              + '<span><span class="lp">' + vaga.pos + '</span>'
+              + (jogador ? '<span class="nome-jogador">' + jogador.nome + '</span>' : '<em style="color:var(--texto-fraco)">vaga livre</em>')
               + '</span>'
               + '<span>' + celulaForca + '</span>'
               + '</li>';
@@ -155,9 +210,10 @@ function atualizarLista() {
     listaTitulares.innerHTML = html;
 
     const media = preenchidas > 0 ? Math.round(soma / preenchidas) : 0;
-    resumo.innerHTML = preenchidas + ' de 11 titulares escalados'
-                     + (preenchidas > 0 ? ' &middot; força média: <strong style="color:var(--azul-claro)">'
-                        + media + '</strong>' : '');
+    // O botao de confirmar ja avisa quando faltam titulares; aqui so a forca media
+    resumo.innerHTML = preenchidas > 0
+        ? 'Força média: <strong style="color:var(--destaque, var(--azul-claro))">' + media + '</strong>'
+        : '';
 
     // O PHP recebe os ids separados por virgula, na ordem das vagas
     campoTitulares.value = escalacao.map(function (id) { return id === null ? 0 : id; }).join(',');
@@ -174,86 +230,185 @@ function atualizarLista() {
 /* ------------------------------------------------------------------
    3) PAINEL LATERAL COM OS JOGADORES DISPONIVEIS
    ------------------------------------------------------------------ */
+/* O painel tem duas abas: "Reservas" (quem ainda nao esta jogando) e
+   "Trocar com titular" (quem ja esta em outra posicao do campo: ao escolher,
+   os dois trocam de lugar). */
+let abaPainel = 'reservas';
+
 function abrirPainel(indiceVaga) {
     vagaAberta = indiceVaga;
+    abaPainel = 'reservas';
+    desenharPainel();
+    painel.classList.add('aberto');
+}
+
+function desenharPainel() {
+    const indiceVaga = vagaAberta;
     const vaga = VAGAS[indiceVaga];
 
-    painelTitulo.textContent = 'Vaga ' + (indiceVaga + 1) + ' — ' + vaga.pos;
+    painelTitulo.textContent = 'Posição: ' + vaga.pos;
 
-    // ids ja usados em OUTRAS vagas (um jogador nao pode jogar em dois lugares)
+    // ids ja usados em OUTRAS vagas: nao podem entrar como reserva, mas podem trocar de lugar
     const usados = escalacao.filter(function (id, i) {
         return id !== null && i !== indiceVaga;
     });
 
-    /* Ordena: primeiro quem perde menos over jogando nessa vaga (posicao
-       natural ou secundaria empatam em 1o lugar, com perda 0), e dentro de
-       cada grupo o mais forte primeiro. */
-    const disponiveis = COLECAO
+    const comPerda = function (j) { return { jogador: j, perda: perdaNaVaga(j, vaga) }; };
+
+    /* Reservas, ordenados: primeiro quem perde menos over jogando nessa vaga
+       (posicao natural ou secundaria empatam em 1o lugar, com perda 0), e
+       dentro de cada grupo o mais forte primeiro. */
+    const reservas = COLECAO
         .filter(function (j) { return usados.indexOf(j.id) === -1; })
-        .map(function (j) { return { jogador: j, perda: perdaNaVaga(j, vaga) }; })
+        .map(comPerda)
         .sort(function (a, b) {
             if (a.perda !== b.perda) { return a.perda - b.perda; }
             return b.jogador.forca - a.jogador.forca;
         });
 
-    painelSub.textContent = disponiveis.length + ' jogador(es) disponível(is). '
-                          + 'O número mostrado já é o over que ele teria NESTA vaga — '
-                          + 'quem joga fora da posição rende menos.';
+    /* Titulares das outras vagas. Para cada um, calcula quanto over se perde na
+       troca: o dele aqui + o de quem esta nesta vaga indo para a vaga dele.
+       As trocas que menos custam aparecem primeiro. */
+    const atual = acharJogador(escalacao[indiceVaga]);
+    const titulares = usados
+        .map(function (id) { return acharJogador(id); })
+        .filter(Boolean)
+        .map(function (j) {
+            const vagaDele   = VAGAS[escalacao.indexOf(j.id)];
+            const perda      = perdaNaVaga(j, vaga);
+            const perdaDoAtual = atual ? perdaNaVaga(atual, vagaDele) : 0;
+            return { jogador: j, perda: perda, vagaDele: vagaDele, perdaDoAtual: perdaDoAtual };
+        })
+        .sort(function (a, b) {
+            const custoA = a.perda + a.perdaDoAtual;
+            const custoB = b.perda + b.perdaDoAtual;
+            if (custoA !== custoB) { return custoA - custoB; }
+            return b.jogador.forca - a.jogador.forca;
+        });
+
+    if (titulares.length === 0) { abaPainel = 'reservas'; }
+
+    painelSub.textContent = (abaPainel === 'reservas')
+        ? reservas.length + ' jogador(es) disponível(is). '
+          + 'O número mostrado já é o over que ele teria NESTA vaga — '
+          + 'quem joga fora da posição rende menos.'
+        : 'Escolha um titular para trocar de lugar com quem está aqui. '
+          + 'O número é o over que ele teria NESTA vaga; as trocas que menos custam vêm primeiro.';
 
     let html = '';
 
-    // Botao para esvaziar a vaga
-    if (escalacao[indiceVaga] !== null) {
-        html += '<button type="button" class="opcao-jogador" data-id="0">'
-              + '<span class="of">&times;</span>'
-              + '<span><strong>Tirar do time</strong><br>'
-              + '<span class="op">deixa a vaga livre</span></span>'
-              + '</button>';
+    // Abas (so aparecem se ja houver outros titulares)
+    if (titulares.length > 0) {
+        html += '<div class="abas-painel">'
+              + '<button type="button" class="filtro' + (abaPainel === 'reservas' ? ' ativo' : '')
+              + '" data-aba="reservas">Reservas (' + reservas.length + ')</button>'
+              + '<button type="button" class="filtro' + (abaPainel === 'titulares' ? ' ativo' : '')
+              + '" data-aba="titulares">Trocar com titular (' + titulares.length + ')</button>'
+              + '</div>';
     }
 
-    disponiveis.forEach(function (item) {
-        const j = item.jogador;
-        const escolhido = (escalacao[indiceVaga] === j.id);
+    if (abaPainel === 'reservas') {
 
-        // Quanto ele valeria NESTA vaga
-        const perda = perdaNaVaga(j, vaga);
-        const forcaNaVaga = j.forca - perda;
+        // Botao para esvaziar a vaga
+        if (escalacao[indiceVaga] !== null) {
+            html += '<button type="button" class="opcao-jogador" data-id="0">'
+                  + '<span class="of">&times;</span>'
+                  + '<span><strong>Tirar do time</strong><br>'
+                  + '<span class="op">deixa a vaga livre</span></span>'
+                  + '</button>';
+        }
 
-        html += '<button type="button" class="opcao-jogador ' + classeRaridade(j.raridade)
-              + (escolhido ? ' escolhido' : '') + (perda > 0 ? ' fora-posicao' : '')
-              + '" data-id="' + j.id + '">'
-              + '<span class="of">' + forcaNaVaga + '</span>'
-              + '<span><strong>' + j.nome + '</strong><br>'
-              + '<span class="op">' + j.posicao + ' &middot; ' + j.raridade + ' &middot; ' + j.clube
-              + ((j.posicoesSecundarias && j.posicoesSecundarias.length)
-                    ? ' &middot; tb. joga: ' + j.posicoesSecundarias.join('/')
-                    : '')
-              + (perda > 0
-                    ? '<br><span class="op-queda">fora de posição: '
-                      + j.forca + ' &rarr; ' + forcaNaVaga + ' (&minus;' + perda + ')</span>'
-                    : '')
-              + '</span></span>'
-              + '</button>';
-    });
+        reservas.forEach(function (item) {
+            const j = item.jogador;
+            const escolhido = (escalacao[indiceVaga] === j.id);
 
-    if (disponiveis.length === 0) {
-        html += '<p class="subtitulo">Nenhum jogador disponível. Compre pacotes na loja.</p>';
+            // Quanto ele valeria NESTA vaga
+            const perda = item.perda;
+            const forcaNaVaga = j.forca - perda;
+
+            html += '<button type="button" class="opcao-jogador ' + classeRaridade(j.raridade)
+                  + (escolhido ? ' escolhido' : '') + (perda > 0 ? ' fora-posicao' : '')
+                  + '" data-id="' + j.id + '">'
+                  + '<span class="of">' + forcaNaVaga + '</span>'
+                  + '<span><strong class="nome-jogador">' + j.nome + '</strong><br>'
+                  + '<span class="op">' + j.posicao + ' &middot; ' + rotuloRaridade(j.raridade) + ' &middot; ' + j.clube
+                  + ((j.posicoesSecundarias && j.posicoesSecundarias.length)
+                        ? ' &middot; tb. joga: ' + j.posicoesSecundarias.join('/')
+                        : '')
+                  + (perda > 0
+                        ? '<br><span class="op-queda">fora de posição: '
+                          + j.forca + ' &rarr; ' + forcaNaVaga + ' (&minus;' + perda + ')</span>'
+                        : '')
+                  + '</span></span>'
+                  + '</button>';
+        });
+
+        if (reservas.length === 0) {
+            html += '<p class="subtitulo">Nenhum reserva disponível.</p>';
+        }
+
+    } else {
+
+        // "atual" = quem esta nesta vaga agora (vai para a vaga do titular escolhido)
+        titulares.forEach(function (item) {
+            const j = item.jogador;
+            const perda = item.perda;
+            const forcaNaVaga = j.forca - perda;
+            const vagaDele = item.vagaDele;
+            const perdaDoAtual = item.perdaDoAtual;
+
+            html += '<button type="button" class="opcao-jogador ' + classeRaridade(j.raridade)
+                  + ((perda > 0 || perdaDoAtual > 0) ? ' fora-posicao' : '')
+                  + '" data-id="' + j.id + '" data-troca="1">'
+                  + '<span class="of">' + forcaNaVaga + '</span>'
+                  + '<span><strong class="nome-jogador">' + j.nome + '</strong><br>'
+                  + '<span class="op">' + j.posicao + ' &middot; hoje joga de ' + vagaDele.pos + '</span>'
+                  + (perda > 0
+                        ? '<br><span class="op-queda">aqui fica fora de posição: '
+                          + j.forca + ' &rarr; ' + forcaNaVaga + ' (&minus;' + perda + ')</span>'
+                        : '')
+                  + (atual
+                        ? '<br><span class="op">' + nomeCurto(atual.nome) + ' iria jogar de ' + vagaDele.pos
+                          + (perdaDoAtual > 0
+                                ? ' <span class="op-queda">(&minus;' + perdaDoAtual + ' de over)</span>'
+                                : '')
+                          + '</span>'
+                        : '<br><span class="op">a vaga dele ficaria livre</span>')
+                  + '</span></span>'
+                  + '</button>';
+        });
     }
 
     painelLista.innerHTML = html;
 
-    // liga o clique de cada opcao
+    // troca de aba
+    painelLista.querySelectorAll('.abas-painel .filtro').forEach(function (botao) {
+        botao.addEventListener('click', function () {
+            abaPainel = botao.dataset.aba;
+            desenharPainel();
+        });
+    });
+
+    // escolha de um jogador
     painelLista.querySelectorAll('.opcao-jogador').forEach(function (botao) {
         botao.addEventListener('click', function () {
             const id = Number(botao.dataset.id);
-            escalacao[vagaAberta] = (id === 0) ? null : id;
+
+            if (botao.dataset.troca === '1') {
+                // troca de lugar: o titular escolhido vem para ca e quem estava aqui vai para a vaga dele
+                const origem = escalacao.indexOf(id);
+                const quemEstavaAqui = escalacao[vagaAberta];
+                escalacao[vagaAberta] = id;
+                escalacao[origem] = quemEstavaAqui;
+            } else {
+                escalacao[vagaAberta] = (id === 0) ? null : id;
+            }
+
             fecharPainel();
             desenharCampo();
             atualizarLista();
         });
     });
-
-    painel.classList.add('aberto');
 }
 
 function fecharPainel() {
@@ -263,6 +418,11 @@ function fecharPainel() {
 
 function classeRaridade(raridade) {
     return 'r-' + String(raridade).toLowerCase();
+}
+
+/* Nome da raridade para MOSTRAR, com acento (o valor interno nao tem acento) */
+function rotuloRaridade(raridade) {
+    return { Lendario: 'Lendário', Epico: 'Épico' }[raridade] || raridade;
 }
 
 // Fecha o painel pelo "x" ou pela tecla Esc

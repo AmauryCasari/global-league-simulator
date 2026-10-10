@@ -26,7 +26,6 @@ function desenharCampo(string $esquema, array $escalacao, bool $clicavel = false
 
         <?php foreach ($vagas as $indice => $vaga):
             $jogador = $escalacao[$indice] ?? null;
-            $numero  = $indice + 1;          // numero da camisa = ordem da vaga
             $vazia   = ($jogador === null);
             $etiqueta = $clicavel ? 'button' : 'div';
 
@@ -56,19 +55,79 @@ function desenharCampo(string $esquema, array $escalacao, bool $clicavel = false
                     data-posicao="<?= h($vaga['pos']) ?>"
                 <?php endif; ?>
             >
-                <span class="camisa" <?= $vazia ? '' : 'style="background:' . h($cor) . '"' ?>>
+                <span class="camisa" <?= $vazia ? '' : 'style="background:' . h($cor) . ';color:' . corDoNumeroNaCamisa($cor) . '"' ?>>
                     <?= $vazia ? '+' : (int) $forcaNaVaga ?>
                 </span>
                 <span class="rotulo">
                     <?= $vazia ? 'Escolher' : h(primeiroNomeCurto($jogador['nome'])) ?>
                 </span>
                 <span class="rotulo rotulo-pos">
-                    <?= (int) $numero ?> &middot; <?= h($vaga['pos']) ?>
+                    <?= h($vaga['pos']) ?>
                 </span>
             </<?= $etiqueta ?>>
         <?php endforeach; ?>
     </div>
     <?php
+}
+
+/**
+ * Cor do numero dentro da camisa: escura quando a cor do time e clara
+ * (ex.: branco, amarelo) e branca quando e escura (ex.: azul, vinho).
+ * Usa a luminancia relativa da cor (a mesma conta do contraste de acessibilidade).
+ */
+function corDoNumeroNaCamisa(string $cor): string
+{
+    $hex = ltrim($cor, '#');
+    if (!preg_match('/^[0-9a-f]{6}$/i', $hex)) {
+        return '#17120a';
+    }
+
+    $canais = array_map(function ($parte) {
+        $c = hexdec($parte) / 255;
+        return $c <= 0.03928 ? $c / 12.92 : pow(($c + 0.055) / 1.055, 2.4);
+    }, str_split($hex, 2));
+
+    $luminancia = 0.2126 * $canais[0] + 0.7152 * $canais[1] + 0.0722 * $canais[2];
+
+    return $luminancia > 0.18 ? '#17120a' : '#ffffff';
+}
+
+/**
+ * Luminancia relativa (0 = preto, 1 = branco) de uma cor [r, g, b] de 0 a 255.
+ */
+function luminanciaDeRgb(array $rgb): float
+{
+    $canais = array_map(function ($valor) {
+        $c = $valor / 255;
+        return $c <= 0.03928 ? $c / 12.92 : pow(($c + 0.055) / 1.055, 2.4);
+    }, $rgb);
+
+    return 0.2126 * $canais[0] + 0.7152 * $canais[1] + 0.0722 * $canais[2];
+}
+
+/**
+ * Cor do time para usar em TEXTO e detalhes sobre o fundo escuro do site:
+ * se for escura demais para ler (ex.: azul-marinho), vai clareando aos
+ * poucos, misturando com branco, ate o contraste ficar bom (minimo 4,5).
+ */
+function corLegivelNoFundoEscuro(string $cor): string
+{
+    $hex = ltrim($cor, '#');
+    if (!preg_match('/^[0-9a-f]{6}$/i', $hex)) {
+        return '#e0b354';
+    }
+
+    $rgb = array_map('hexdec', str_split($hex, 2));
+    $luminanciaDoFundo = 0.009;                      // o cinza quase preto das caixas (#161815)
+
+    for ($passo = 0; $passo < 15; $passo++) {
+        if ((luminanciaDeRgb($rgb) + 0.05) / ($luminanciaDoFundo + 0.05) >= 4.5) {
+            break;
+        }
+        $rgb = array_map(fn($c) => (int) round($c + (255 - $c) * 0.12), $rgb);
+    }
+
+    return sprintf('#%02x%02x%02x', $rgb[0], $rgb[1], $rgb[2]);
 }
 
 /**

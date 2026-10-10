@@ -151,10 +151,6 @@ require __DIR__ . '/php/includes/cabecalho.php';
 ?>
 
 <h1>Escalação: <?= h($meuTime['nome_time']) ?></h1>
-<p class="subtitulo">
-    Escolha o esquema tático e o estilo de jogo. O time já vem escalado com os
-    melhores do elenco &mdash; clique em uma posição do campo para trocar o jogador.
-</p>
 
 <!-- Trocar esquema/estilo: o formulario se envia sozinho ao mudar o select -->
 <form method="get" action="escalacao.php" class="caixa" id="form-tatica">
@@ -185,7 +181,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
     </p>
 </form>
 
-<div class="duas-colunas">
+<div class="duas-colunas colunas-escalacao">
 
     <div class="caixa">
         <h2><?= h($esquema) ?></h2>
@@ -245,7 +241,7 @@ const COLECAO    = <?= json_encode(array_map(fn($j) => [
                     ], $elenco), JSON_UNESCAPED_UNICODE) ?>;
 const COMPATIVEIS = <?= json_encode(POSICOES_COMPATIVEIS, JSON_UNESCAPED_UNICODE) ?>;
 const ESCALACAO_INICIAL = <?= json_encode($titularesAtuais, JSON_UNESCAPED_UNICODE) ?>;
-const COR_TIME = '#c9962f';
+const COR_TIME = <?= json_encode($meuTime['cor_principal'] ?? '#C9962F') ?>;
 
 /* Descontos de over de quem joga fora de posicao. Vem do PHP para a regra
    existir num lugar so: se ela mudar em funcoes.php, muda aqui junto e o
@@ -257,6 +253,6 @@ const PENALIDADES = <?= json_encode([
     'minima'       => FORCA_MINIMA_POSICAO,
 ]) ?>;
 </script>
-<script src="js/gerenciar_time.js?v=4"></script>
+<script src="js/gerenciar_time.js?v=12"></script>
 
 <?php require __DIR__ . '/php/includes/rodape.php'; ?>

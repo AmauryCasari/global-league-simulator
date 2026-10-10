@@ -101,11 +101,6 @@ require __DIR__ . '/php/includes/cabecalho.php';
         </table>
     </div>
 
-    <p class="subtitulo">
-        Total de <?= count($partidas) ?> partida(s) simulada(s).
-        V = vitória, E = empate, D = derrota (do seu ponto de vista).
-    </p>
-
 <?php endif; ?>
 
 <?php require __DIR__ . '/php/includes/rodape.php'; ?>

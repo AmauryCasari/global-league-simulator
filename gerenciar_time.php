@@ -158,7 +158,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
     </p>
 </form>
 
-<div class="duas-colunas">
+<div class="duas-colunas colunas-escalacao">
 
     <div class="caixa">
         <h2><?= h($esquema) ?></h2>
@@ -232,6 +232,6 @@ const PENALIDADES = <?= json_encode([
     'minima'       => FORCA_MINIMA_POSICAO,
 ]) ?>;
 </script>
-<script src="js/gerenciar_time.js?v=4"></script>
+<script src="js/gerenciar_time.js?v=12"></script>
 
 <?php require __DIR__ . '/php/includes/rodape.php'; ?>

@@ -3,25 +3,24 @@
    O que este arquivo faz:
    1) quando o usuario clica no quadrado de um time, marca ele como
       escolhido e guarda o id no campo escondido do formulario;
-   2) mostra, abaixo da grade, o escudo, o nome, o pais e o elenco do time,
-      com o botao de confirmar.
-   As variaveis TIMES e ELENCOS vem do PHP (json_encode) na propria pagina.
+   2) mostra, abaixo da grade, o cartao do time: escudo, nome, estrelas e
+      forca de ataque / meio / defesa e um campinho com a escalacao base;
+   3) na tela do adversario, mostra tambem o cartao do time do usuario ao
+      lado, e o botao de confirmar fica embaixo dos dois.
+   As variaveis TIMES e MEU_TIME vem do PHP (json_encode) na propria pagina.
    ===================================================================== */
 
 const tiles      = document.querySelectorAll('.tile-time');
 const campoId    = document.getElementById('id_time_real');
 const painelTime = document.getElementById('painel-time');
+const cartaoMeu  = document.getElementById('cartao-meu');       // so existe na tela do adversario
+const btnConfirmar = document.getElementById('btn-confirmar');   // idem: botao fora do cartao
 
 /* Evita que um nome com "<" ou "&" quebre o HTML montado abaixo */
 function esc(texto) {
     const div = document.createElement('div');
     div.textContent = String(texto);
     return div.innerHTML;
-}
-
-/* Cor da borda da carta conforme a raridade */
-function classeRaridade(raridade) {
-    return 'r-' + String(raridade).toLowerCase();
 }
 
 /* Caminho do escudo: arquivo local ("milan.svg") ou URL completa da
@@ -33,44 +32,89 @@ function caminhoEscudo(valor) {
     return 'img/' + valor;
 }
 
-/* Desenha o painel com escudo, nome, pais e elenco do time escolhido */
+/* Cinco estrelas: as cheias ficam por cima das vazias, cortadas na largura
+   certa (4.5 estrelas = 90%), assim a meia estrela sai de graca. */
+const ESTRELA = '<svg viewBox="0 0 24 24" aria-hidden="true">'
+              + '<path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
+
+function estrelasHtml(quantas) {
+    return '<span class="estrelas" role="img" aria-label="' + quantas + ' de 5 estrelas">'
+         + '<span class="estrelas-vazias">' + ESTRELA.repeat(5) + '</span>'
+         + '<span class="estrelas-cheias" style="width:' + (quantas / 5 * 100) + '%">' + ESTRELA.repeat(5) + '</span>'
+         + '</span>';
+}
+
+/* Um dos tres numeros do cartao (ATA, MEI, DEF) */
+function numeroHtml(rotulo, valor) {
+    return '<div class="cartao-time-numero"><span>' + rotulo + '</span><strong>' + esc(valor) + '</strong></div>';
+}
+
+/* Cor do numero dentro da bolinha: escura quando a cor do time e clara
+   (ex.: branco, amarelo) e branca quando e escura (ex.: azul, vinho). */
+function corDoNumero(corFundo) {
+    const hex = String(corFundo || '').replace('#', '');
+    if (!/^[0-9a-f]{6}$/i.test(hex)) { return '#17120a'; }
+
+    const canais = [0, 2, 4].map(function (i) {
+        const c = parseInt(hex.substr(i, 2), 16) / 255;
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    const luminancia = 0.2126 * canais[0] + 0.7152 * canais[1] + 0.0722 * canais[2];
+
+    return luminancia > 0.18 ? '#17120a' : '#ffffff';
+}
+
+/* Campinho deitado com a escalacao base do time: o gol fica na esquerda e o
+   ataque na direita. Cada jogador e uma bolinha com o over e o nome curto. */
+function campinhoHtml(time) {
+    const cor = time.cor_principal || '#C9962F';
+    let html = '<div class="mini-campo">'
+             + '<span class="mini-area mini-area-esq"></span><span class="mini-area mini-area-dir"></span>'
+             + '<span class="mini-campo-esquema">' + esc(time.esquema) + '</span>';
+
+    time.titulares.forEach(function (j) {
+        html += '<div class="mini-jogador" style="left:' + j.x + '%;top:' + j.y + '%">'
+              + '<span class="mini-camisa" style="background:' + esc(cor) + ';color:' + corDoNumero(cor) + '">' + esc(j.f) + '</span>'
+              + '<span class="mini-nome">' + esc(j.n) + '</span>'
+              + '</div>';
+    });
+
+    return html + '</div>';
+}
+
+/* Monta o cartao de um time. "etiqueta" (ex.: "Seu time") e opcional, e o
+   botao de confirmar so entra no cartao quando nao ha botao fora dele. */
+function cartaoHtml(time, etiqueta) {
+    const subtitulo = time.tipo === 'Selecao' ? 'Seleção' : time.pais_origem;
+
+    return (etiqueta ? '<div class="cartao-time-etiqueta">' + esc(etiqueta) + '</div>' : '')
+        + '<img class="cartao-time-escudo" src="' + esc(caminhoEscudo(time.escudo)) + '" alt="Escudo"'
+        + ' referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'">'
+        + '<div class="cartao-time-nome">' + esc(time.nome_time) + '</div>'
+        + '<div class="cartao-time-pais">' + esc(subtitulo) + '</div>'
+        + estrelasHtml(time.estrelas)
+        + '<div class="cartao-time-numeros">'
+        +   numeroHtml('ATA', time.ata)
+        +   numeroHtml('MEI', time.mei)
+        +   numeroHtml('DEF', time.def)
+        + '</div>'
+        + campinhoHtml(time)
+        + (btnConfirmar ? '' : '<button type="submit" class="botao botao-largo">Confirmar</button>');
+}
+
+/* Desenha o cartao do time escolhido */
 function mostrarTime(id) {
     const time = TIMES.find(function (t) { return String(t.id_time_real) === String(id); });
     if (!time) { return; }
 
-    const elenco = ELENCOS[id] || [];
-    const pais   = time.tipo === 'Selecao' ? 'Seleção' : time.pais_origem;
-
-    // Cabecalho: escudo + nome + pais + forca, e o botao de confirmar do lado
-    let html = '<div class="painel-time-topo">'
-             + '<img src="' + esc(caminhoEscudo(time.escudo)) + '" alt="Escudo" referrerpolicy="no-referrer"'
-             + ' onerror="this.style.visibility=\'hidden\'">'
-             + '<div class="painel-time-info">'
-             + '<div class="painel-time-nome">' + esc(time.nome_time) + '</div>'
-             + '<div class="painel-time-pais">' + esc(pais) + '</div>'
-             + '<div class="painel-time-forca">Força do elenco: ' + esc(time.nivel_forca) + '</div>'
-             + '</div>'
-             + '<button type="submit" class="botao">Confirmar</button>'
-             + '</div>';
-
-    // Elenco em formato de cartas
-    html += '<h3>Elenco (' + elenco.length + ' jogadores)</h3><div class="grade-cartas">';
-
-    elenco.forEach(function (j) {
-        html += '<div class="carta ' + classeRaridade(j.raridade) + '">'
-              + '<span class="selo">' + esc(j.raridade) + '</span>'
-              + '<div class="forca">' + esc(j.forca) + '</div>'
-              + '<div class="nome">' + esc(j.nome) + '</div>'
-              + '<div class="pos">' + esc(j.posicao) + '</div>'
-              + '</div>';
-    });
-
-    html += '</div>';
-    painelTime.innerHTML = html;
+    painelTime.innerHTML = cartaoHtml(time, btnConfirmar ? 'Adversário' : '');
+    painelTime.classList.remove('cartao-time-vazio');
     painelTime.hidden = false;
+
+    if (btnConfirmar) { btnConfirmar.disabled = false; }
 }
 
-/* Marca o quadrado clicado e mostra o time dele */
+/* Marca o quadrado clicado e mostra o cartao dele */
 function escolherTime(tile) {
     tiles.forEach(function (outro) {
         const ativo = outro === tile;
@@ -86,3 +130,8 @@ function escolherTime(tile) {
 tiles.forEach(function (tile) {
     tile.addEventListener('click', function () { escolherTime(tile); });
 });
+
+// Tela do adversario: o cartao do time do usuario ja aparece desde o comeco
+if (cartaoMeu && MEU_TIME) {
+    cartaoMeu.innerHTML = cartaoHtml(MEU_TIME, 'Seu time');
+}

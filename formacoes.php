@@ -43,8 +43,9 @@ require __DIR__ . '/php/includes/cabecalho.php';
 /** Mostra a coluna de um time (escudo, nome, tatica, campo e titulares). */
 function colunaDoTime(array $time): void
 {
+    $destaque = corLegivelNoFundoEscuro($time['cor']);   // cor do time, legivel no fundo escuro
     ?>
-    <div class="lado-time">
+    <div class="lado-time" style="--destaque: <?= h($destaque) ?>">
         <img src="<?= h(caminhoEscudo($time['escudo'])) ?>" alt="Escudo"
              style="width:56px;height:56px;object-fit:contain"
              referrerpolicy="no-referrer" onerror="this.style.display='none'">
@@ -53,7 +54,7 @@ function colunaDoTime(array $time): void
         <div class="subtitulo" style="margin:0">
             <?= h($time['esquema']) ?> &middot; <?= h($time['estilo']) ?>
         </div>
-        <div style="color:var(--azul-claro);font-weight:700;font-size:14px;margin:6px 0 12px">
+        <div style="color:var(--destaque);font-weight:700;font-size:14px;margin:6px 0 12px">
             Força média: <?= mediaForca($time['titulares']) ?>
         </div>
 
@@ -67,7 +68,7 @@ function colunaDoTime(array $time): void
                 <li>
                     <span>
                         <span class="lp">
-                            <?= (int) ($i + 1) ?> · <?= h($jogador['vaga']['pos'] ?? $jogador['posicao']) ?>
+                            <?= h($jogador['vaga']['pos'] ?? $jogador['posicao']) ?>
                         </span>
                         <?= h($jogador['nome']) ?>
                     </span>
@@ -97,7 +98,7 @@ function colunaDoTime(array $time): void
 
 <form method="post" action="partida.php">
     <?php campoCsrf(); ?>
-    <button type="submit" class="botao botao-largo" style="font-size:18px;padding:16px">
+    <button type="submit" class="botao botao-neutro botao-largo" style="font-size:18px;padding:16px">
         SIMULAR PARTIDA
     </button>
 </form>
