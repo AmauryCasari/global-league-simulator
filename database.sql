@@ -426,13 +426,37 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (9, 'Gonçalo Ramos', 'ATA', 82),
 (9, 'Francisco Conceição', 'PD', 80);
 
+-- ---- Brasil 2002 (Selecao, pentacampea do mundo) ---------------------
+-- Entra DEPOIS da Portugal de proposito: assim os ids dos jogadores acima
+-- nao mudam. Selecao so existe no Modo Mundo (nao entra nos pacotes).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(10, 'Brasil 2002', 'https://upload.wikimedia.org/wikipedia/commons/9/99/Brazilian_Football_Confederation_logo.svg', 'Brasil', 'Selecao');
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(10, 'Marcos', 'GOL', 86),
+(10, 'Dida', 'GOL', 80),
+(10, 'Cafu', 'LD', 90),
+(10, 'Roberto Carlos', 'LE', 90),
+(10, 'Lúcio', 'ZAG', 86),
+(10, 'Roque Júnior', 'ZAG', 82),
+(10, 'Edmílson', 'ZAG', 83),
+(10, 'Belletti', 'LD', 80),
+(10, 'Gilberto Silva', 'VOL', 85),
+(10, 'Kléberson', 'MC', 80),
+(10, 'Ronaldinho Gaúcho', 'PE', 91),
+(10, 'Kaká', 'MC', 80),
+(10, 'Vampeta', 'VOL', 76),
+(10, 'Ronaldo', 'ATA', 96),
+(10, 'Rivaldo', 'MAT', 92),
+(10, 'Denílson', 'PE', 79);
+
 -- ---------------------------------------------------------------------
 -- POSICOES SECUNDARIAS
 -- Cada jogador pode ter de 0 a 3 posicoes secundarias, onde rende o over
 -- TOTAL (sem desconto de fora de posicao). Quem nao aparece aqui nao tem
 -- nenhuma. Os ids seguem a ordem de insercao acima: 1-16 Corinthians,
 -- 17-32 Milan, 33-48 São Paulo, 49-64 Barcelona, 65-80 Base Global,
--- 81-96 Santos, 97-112 Brasil (Selecao), 113-128 França (Selecao), 129-144 Portugal (Selecao).
+-- 81-96 Santos, 97-112 Brasil (Selecao), 113-128 França (Selecao), 129-144 Portugal (Selecao), 145-160 Brasil 2002 (Selecao).
 -- ---------------------------------------------------------------------
 INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) VALUES
 -- Corinthians
@@ -535,7 +559,22 @@ INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) VALUES
 (141, 'PE'),                               -- Cristiano Ronaldo (ATA)
 (142, 'PD'), (142, 'ATA'),                 -- Rafael Leão (PE)
 (143, 'MAT'),                              -- Gonçalo Ramos (ATA)
-(144, 'PE'), (144, 'MAT');                 -- Francisco Conceição (PD)
+(144, 'PE'), (144, 'MAT'),                  -- Francisco Conceição (PD)
+-- Brasil 2002 (Selecao)
+(147, 'PD'),                               -- Cafu (LD)
+(148, 'PE'),                               -- Roberto Carlos (LE)
+(149, 'VOL'),                              -- Lúcio (ZAG)
+(150, 'VOL'),                              -- Roque Júnior (ZAG)
+(151, 'VOL'),                              -- Edmílson (ZAG)
+(152, 'LE'), (152, 'PD'),                  -- Belletti (LD)
+(153, 'ZAG'), (153, 'MC'),                 -- Gilberto Silva (VOL)
+(154, 'VOL'), (154, 'MAT'),                -- Kléberson (MC)
+(155, 'MAT'), (155, 'PD'), (155, 'ATA'),   -- Ronaldinho Gaúcho (PE)
+(156, 'MAT'),                              -- Kaká (MC)
+(157, 'MC'),                               -- Vampeta (VOL)
+(158, 'MAT'),                              -- Ronaldo (ATA)
+(159, 'ATA'), (159, 'PE'),                 -- Rivaldo (MAT)
+(160, 'PD'), (160, 'MAT');                 -- Denílson (PE)
 
 -- ---------------------------------------------------------------------
 -- REGRA DE RARIDADE (a mesma esta em php/includes/funcoes.php)
