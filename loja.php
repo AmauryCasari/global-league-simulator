@@ -160,6 +160,22 @@ foreach ($pacotes as $p) {
     if ((int) $p['id_pacote'] === $idConfirmar) { $pacoteConfirm = $p; break; }
 }
 
+/**
+ * Imagem do pacote: a foto em img/pacote_N.webp, se existir; senao o icone
+ * antigo em img/pacote_N.svg; senao nada (a tela mostra um icone padrao).
+ * O N e o id do pacote (1 a 5, na ordem do database.sql).
+ */
+function imagemDoPacote(int $idPacote): ?string
+{
+    foreach (['webp', 'svg'] as $extensao) {
+        $caminho = 'img/pacote_' . $idPacote . '.' . $extensao;
+        if (is_file(__DIR__ . '/' . $caminho)) {
+            return $caminho;
+        }
+    }
+    return null;
+}
+
 $tituloPagina  = 'Loja';
 $mostrarVoltar = 'menu.php';
 require __DIR__ . '/php/includes/cabecalho.php';
@@ -185,16 +201,24 @@ require __DIR__ . '/php/includes/cabecalho.php';
         <!-- ---------- Passo 2 do RF7: confirmacao da compra ---------- -->
         <div class="caixa" style="border-color:var(--azul)">
             <h2>Confirmar compra</h2>
-            <p>
-                Você está comprando o pacote <strong><?= h($pacoteConfirm['nome_pacote']) ?></strong>
-                por <strong style="color:var(--amarelo)"><?= (int) $pacoteConfirm['custo_moedas'] ?> moedas</strong>.
-            </p>
-            <p class="subtitulo">
-                Ele contém <?= (int) $pacoteConfirm['quantidade_jogadores'] ?> jogador(es)
-                da raridade: <?= h($pacoteConfirm['raridade_contida']) ?>.<br>
-                Saldo atual: <?= $saldo ?> moedas &rarr;
-                saldo depois: <?= $saldo - (int) $pacoteConfirm['custo_moedas'] ?> moedas.
-            </p>
+            <?php $iconeConfirmar = imagemDoPacote((int) $pacoteConfirm['id_pacote']); ?>
+            <div class="confirmar-pacote">
+                <?php if ($iconeConfirmar): ?>
+                    <img class="pacote-imagem-confirmar" src="<?= h($iconeConfirmar) ?>" alt="">
+                <?php endif; ?>
+                <div>
+                    <p>
+                        Você está comprando o pacote <strong><?= h($pacoteConfirm['nome_pacote']) ?></strong>
+                        por <strong style="color:var(--amarelo)"><?= (int) $pacoteConfirm['custo_moedas'] ?> moedas</strong>.
+                    </p>
+                    <p class="subtitulo">
+                        Ele contém <?= (int) $pacoteConfirm['quantidade_jogadores'] ?> jogador(es)
+                        da raridade: <?= h($pacoteConfirm['raridade_contida']) ?>.<br>
+                        Saldo atual: <?= $saldo ?> moedas &rarr;
+                        saldo depois: <?= $saldo - (int) $pacoteConfirm['custo_moedas'] ?> moedas.
+                    </p>
+                </div>
+            </div>
 
             <?php if ($saldo < (int) $pacoteConfirm['custo_moedas']): ?>
                 <div class="aviso aviso-erro"><?= h(msg('Msg7', 'erro')) ?></div>
@@ -214,11 +238,11 @@ require __DIR__ . '/php/includes/cabecalho.php';
     <div class="grade-pacotes">
         <?php foreach ($pacotes as $p):
             $podeComprar = $saldo >= (int) $p['custo_moedas'];
-            $icone = 'img/pacote_' . (int) $p['id_pacote'] . '.svg';
+            $icone = imagemDoPacote((int) $p['id_pacote']);
         ?>
             <div class="pacote">
-                <?php if (is_file(__DIR__ . '/' . $icone)): ?>
-                    <img src="<?= h($icone) ?>" alt="" style="width:70px;height:70px">
+                <?php if ($icone): ?>
+                    <img class="pacote-imagem" src="<?= h($icone) ?>" alt="">
                 <?php else: ?>
                     <div class="icone">&#127183;</div>
                 <?php endif; ?>

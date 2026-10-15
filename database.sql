@@ -34,7 +34,29 @@ CREATE TABLE usuario (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ---------------------------------------------------------------------
--- TABELA: times_reais  (sem FK)
+-- TABELA: ligas  (sem FK)
+-- Filtro de liga da escolha de times do Modo Mundo (Brasileirao, LaLiga...).
+-- "imagem" e o nome de um arquivo da pasta img/ (NULL = icone de mundo, usado
+-- pelas Selecoes). A ordem manda na posicao do botao no filtro.
+-- ---------------------------------------------------------------------
+CREATE TABLE ligas (
+    id_liga     INT           NOT NULL AUTO_INCREMENT,
+    nome_liga   VARCHAR(50)   NOT NULL,
+    imagem      VARCHAR(255)  NULL,
+    ordem       INT           NOT NULL DEFAULT 0,
+    PRIMARY KEY (id_liga),
+    UNIQUE KEY uk_ligas_nome (nome_liga)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO ligas (id_liga, nome_liga, imagem, ordem) VALUES
+(1, 'Brasileirão',    'liga_brasileirao.webp', 1),
+(2, 'Premier League', 'liga_premier.webp',     2),
+(3, 'LaLiga',         'liga_laliga.webp',      3),
+(4, 'Serie A',        'liga_serie_a.webp',     4),
+(5, 'Seleções',       NULL,                    5);
+
+-- ---------------------------------------------------------------------
+-- TABELA: times_reais  (FK -> ligas)
 -- Times do "Modo Mundo". nivel_forca e a media da forca dos jogadores e
 -- e calculado automaticamente no final deste arquivo.
 -- ---------------------------------------------------------------------
@@ -56,7 +78,12 @@ CREATE TABLE times_reais (
     -- O "Base Global" (elenco que todo usuario ganha ao se cadastrar) fica
     -- com 0 aqui, para nao aparecer na lista de times do Modo Mundo.
     disponivel_mundo TINYINT(1) NOT NULL DEFAULT 1,
-    PRIMARY KEY (id_time_real)
+    -- Liga do time no filtro da escolha de times (NULL = aparece em "Outros clubes").
+    id_liga       INT           NULL,
+    PRIMARY KEY (id_time_real),
+    KEY idx_times_liga (id_liga),
+    CONSTRAINT fk_times_liga FOREIGN KEY (id_liga)
+        REFERENCES ligas (id_liga) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ---------------------------------------------------------------------
@@ -239,7 +266,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (1, 'Matheus Pereira',   'MAT', 73),
 (1, 'André Carrillo',    'MC',  75),
 (1, 'Vitinho',           'PE',  69),
-(1, 'Memphis Depay',     'ATA', 83),
+(1, 'Memphis Depay',     'ATA', 80),
 (1, 'Yuri Alberto',      'ATA', 80),
 (1, 'Pedro Raul',        'ATA', 73),
 (1, 'Matheus Donelli',   'GOL', 69);
@@ -389,7 +416,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (8, 'Brice Samba', 'GOL', 79),
 (8, 'Jules Koundé', 'LD', 86),
 (8, 'Theo Hernández', 'LE', 85),
-(8, 'William Saliba', 'ZAG', 88),
+(8, 'William Saliba', 'ZAG', 87),
 (8, 'Ibrahima Konaté', 'ZAG', 85),
 (8, 'Dayot Upamecano', 'ZAG', 84),
 (8, 'Aurélien Tchouaméni', 'VOL', 86),
@@ -449,6 +476,110 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (10, 'Ronaldo', 'ATA', 96),
 (10, 'Rivaldo', 'MAT', 92),
 (10, 'Denílson', 'PE', 79);
+
+-- ---- Holanda (Selecao, Holanda) -------------------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(11, 'Holanda', 'https://upload.wikimedia.org/wikipedia/pt/a/a1/Netherlands_national_football_team_logo_2017.png', 'Holanda', 'Selecao');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-4-2', cor_principal = '#F36C21' WHERE id_time_real = 11;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 11;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(11, 'Bart Verbruggen', 'GOL', 82),
+(11, 'Mark Flekken', 'GOL', 77),
+(11, 'Virgil van Dijk', 'ZAG', 88),
+(11, 'Denzel Dumfries', 'LD', 83),
+(11, 'Micky van de Ven', 'ZAG', 82),
+(11, 'Jurriën Timber', 'ZAG', 84),
+(11, 'Nathan Aké', 'ZAG', 81),
+(11, 'Frenkie de Jong', 'MC', 86),
+(11, 'Ryan Gravenberch', 'MC', 85),
+(11, 'Tijjani Reijnders', 'MC', 84),
+(11, 'Teun Koopmeiners', 'MC', 79),
+(11, 'Cody Gakpo', 'PE', 82),
+(11, 'Memphis Depay', 'ATA', 80),
+(11, 'Donyell Malen', 'PD', 83),
+(11, 'Crysencio Summerville', 'PE', 80),
+(11, 'Brian Brobbey', 'ATA', 78);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 11 AND nome = 'Denzel Dumfries';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'LE' FROM jogadores WHERE id_time_real = 11 AND nome = 'Micky van de Ven';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'LD' FROM jogadores WHERE id_time_real = 11 AND nome = 'Jurriën Timber';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'LE' FROM jogadores WHERE id_time_real = 11 AND nome = 'Jurriën Timber';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'LE' FROM jogadores WHERE id_time_real = 11 AND nome = 'Nathan Aké';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 11 AND nome = 'Frenkie de Jong';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 11 AND nome = 'Ryan Gravenberch';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 11 AND nome = 'Teun Koopmeiners';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ATA' FROM jogadores WHERE id_time_real = 11 AND nome = 'Cody Gakpo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 11 AND nome = 'Memphis Depay';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ATA' FROM jogadores WHERE id_time_real = 11 AND nome = 'Donyell Malen';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 11 AND nome = 'Crysencio Summerville';
+
+-- ---- Arsenal (Clube, Inglaterra) ------------------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(12, 'Arsenal', 'https://thumb.wikimedia.org/wikipedia/pt/thumb/5/53/Arsenal_FC.svg/1280px-Arsenal_FC.svg.png', 'Inglaterra', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#EF0107' WHERE id_time_real = 12;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Premier League') WHERE id_time_real = 12;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(12, 'David Raya', 'GOL', 87),
+(12, 'Kepa Arrizabalaga', 'GOL', 78),
+(12, 'William Saliba', 'ZAG', 87),
+(12, 'Ben White', 'LD', 83),
+(12, 'Gabriel Magalhães', 'ZAG', 86),
+(12, 'Jurriën Timber', 'LD', 84),
+(12, 'Riccardo Calafiori', 'LE', 82),
+(12, 'Martin Ødegaard', 'MC', 86),
+(12, 'Eberechi Eze', 'MC', 84),
+(12, 'Mikel Merino', 'MC', 83),
+(12, 'Martín Zubimendi', 'VOL', 84),
+(12, 'Bruno Guimarães', 'MC', 85),
+(12, 'Declan Rice', 'VOL', 88),
+(12, 'Bukayo Saka', 'PD', 87),
+(12, 'Viktor Gyökeres', 'ATA', 85),
+(12, 'Kai Havertz', 'ATA', 82);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ZAG' FROM jogadores WHERE id_time_real = 12 AND nome = 'Ben White';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ZAG' FROM jogadores WHERE id_time_real = 12 AND nome = 'Jurriën Timber';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'LE' FROM jogadores WHERE id_time_real = 12 AND nome = 'Jurriën Timber';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ZAG' FROM jogadores WHERE id_time_real = 12 AND nome = 'Riccardo Calafiori';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 12 AND nome = 'Martin Ødegaard';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 12 AND nome = 'Eberechi Eze';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 12 AND nome = 'Mikel Merino';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 12 AND nome = 'Martín Zubimendi';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 12 AND nome = 'Bruno Guimarães';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 12 AND nome = 'Declan Rice';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 12 AND nome = 'Kai Havertz';
 
 -- ---------------------------------------------------------------------
 -- POSICOES SECUNDARIAS
@@ -591,6 +722,137 @@ UPDATE jogadores SET raridade = CASE
 END;
 
 -- ---------------------------------------------------------------------
+-- AJUSTE DE POSICOES: meia atacante (MAT) nos meias criativos e mesmo perfil de
+-- posicao para o jogador que aparece em mais de um time (ex.: clube e selecao).
+-- Cada jogador e achado pelo nome + time; as secundarias dele sao refeitas.
+-- ---------------------------------------------------------------------
+-- Frenkie de Jong (Holanda): MC | VOL
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'MC' WHERE t.nome_time = 'Holanda' AND j.nome = 'Frenkie de Jong';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Holanda' AND j.nome = 'Frenkie de Jong';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'VOL' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Holanda' AND j.nome = 'Frenkie de Jong';
+-- Frenkie de Jong (Barcelona): MC | VOL
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'MC' WHERE t.nome_time = 'Barcelona' AND j.nome = 'Frenkie de Jong';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Barcelona' AND j.nome = 'Frenkie de Jong';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'VOL' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Barcelona' AND j.nome = 'Frenkie de Jong';
+-- Tijjani Reijnders (Holanda): MC | MAT, VOL
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'MC' WHERE t.nome_time = 'Holanda' AND j.nome = 'Tijjani Reijnders';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Holanda' AND j.nome = 'Tijjani Reijnders';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'MAT' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Holanda' AND j.nome = 'Tijjani Reijnders';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'VOL' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Holanda' AND j.nome = 'Tijjani Reijnders';
+-- Teun Koopmeiners (Holanda): MC | VOL, MAT
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'MC' WHERE t.nome_time = 'Holanda' AND j.nome = 'Teun Koopmeiners';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Holanda' AND j.nome = 'Teun Koopmeiners';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'VOL' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Holanda' AND j.nome = 'Teun Koopmeiners';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'MAT' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Holanda' AND j.nome = 'Teun Koopmeiners';
+-- Cody Gakpo (Holanda): PE | ATA, MAT
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'PE' WHERE t.nome_time = 'Holanda' AND j.nome = 'Cody Gakpo';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Holanda' AND j.nome = 'Cody Gakpo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'ATA' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Holanda' AND j.nome = 'Cody Gakpo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'MAT' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Holanda' AND j.nome = 'Cody Gakpo';
+-- Memphis Depay (Holanda): ATA | MAT, PD, PE
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'ATA' WHERE t.nome_time = 'Holanda' AND j.nome = 'Memphis Depay';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Holanda' AND j.nome = 'Memphis Depay';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'MAT' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Holanda' AND j.nome = 'Memphis Depay';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'PD' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Holanda' AND j.nome = 'Memphis Depay';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'PE' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Holanda' AND j.nome = 'Memphis Depay';
+-- Jurriën Timber (Holanda): ZAG | LD, LE
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'ZAG' WHERE t.nome_time = 'Holanda' AND j.nome = 'Jurriën Timber';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Holanda' AND j.nome = 'Jurriën Timber';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'LD' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Holanda' AND j.nome = 'Jurriën Timber';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'LE' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Holanda' AND j.nome = 'Jurriën Timber';
+-- Jurriën Timber (Arsenal): ZAG | LD, LE
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'ZAG' WHERE t.nome_time = 'Arsenal' AND j.nome = 'Jurriën Timber';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Arsenal' AND j.nome = 'Jurriën Timber';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'LD' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Arsenal' AND j.nome = 'Jurriën Timber';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'LE' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Arsenal' AND j.nome = 'Jurriën Timber';
+-- Martin Ødegaard (Arsenal): MAT | MC, PD
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'MAT' WHERE t.nome_time = 'Arsenal' AND j.nome = 'Martin Ødegaard';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Arsenal' AND j.nome = 'Martin Ødegaard';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'MC' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Arsenal' AND j.nome = 'Martin Ødegaard';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'PD' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Arsenal' AND j.nome = 'Martin Ødegaard';
+-- Eberechi Eze (Arsenal): MAT | MC, PE
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'MAT' WHERE t.nome_time = 'Arsenal' AND j.nome = 'Eberechi Eze';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Arsenal' AND j.nome = 'Eberechi Eze';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'MC' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Arsenal' AND j.nome = 'Eberechi Eze';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'PE' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Arsenal' AND j.nome = 'Eberechi Eze';
+-- Mikel Merino (Arsenal): MC | VOL, MAT
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'MC' WHERE t.nome_time = 'Arsenal' AND j.nome = 'Mikel Merino';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Arsenal' AND j.nome = 'Mikel Merino';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'VOL' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Arsenal' AND j.nome = 'Mikel Merino';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'MAT' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Arsenal' AND j.nome = 'Mikel Merino';
+-- Bruno Guimarães (Arsenal): MC | MAT, VOL
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'MC' WHERE t.nome_time = 'Arsenal' AND j.nome = 'Bruno Guimarães';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Arsenal' AND j.nome = 'Bruno Guimarães';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'MAT' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Arsenal' AND j.nome = 'Bruno Guimarães';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'VOL' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Arsenal' AND j.nome = 'Bruno Guimarães';
+-- Bukayo Saka (Arsenal): PD | PE, MAT
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'PD' WHERE t.nome_time = 'Arsenal' AND j.nome = 'Bukayo Saka';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Arsenal' AND j.nome = 'Bukayo Saka';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'PE' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Arsenal' AND j.nome = 'Bukayo Saka';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'MAT' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Arsenal' AND j.nome = 'Bukayo Saka';
+-- Kai Havertz (Arsenal): ATA | MAT, MC
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'ATA' WHERE t.nome_time = 'Arsenal' AND j.nome = 'Kai Havertz';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Arsenal' AND j.nome = 'Kai Havertz';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'MAT' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Arsenal' AND j.nome = 'Kai Havertz';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'MC' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Arsenal' AND j.nome = 'Kai Havertz';
+-- Gabriel Magalhães (Arsenal): ZAG | LE
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'ZAG' WHERE t.nome_time = 'Arsenal' AND j.nome = 'Gabriel Magalhães';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Arsenal' AND j.nome = 'Gabriel Magalhães';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'LE' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Arsenal' AND j.nome = 'Gabriel Magalhães';
+-- Christian Pulisic (Milan): PD | ATA, MAT, PE
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'PD' WHERE t.nome_time = 'Milan' AND j.nome = 'Christian Pulisic';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Milan' AND j.nome = 'Christian Pulisic';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'ATA' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Milan' AND j.nome = 'Christian Pulisic';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'MAT' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Milan' AND j.nome = 'Christian Pulisic';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'PE' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Milan' AND j.nome = 'Christian Pulisic';
+-- Adrien Rabiot (Milan): MC | MAT, VOL
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'MC' WHERE t.nome_time = 'Milan' AND j.nome = 'Adrien Rabiot';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Milan' AND j.nome = 'Adrien Rabiot';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'MAT' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Milan' AND j.nome = 'Adrien Rabiot';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'VOL' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Milan' AND j.nome = 'Adrien Rabiot';
+-- R. Loftus-Cheek (Milan): MC | MAT, VOL
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'MC' WHERE t.nome_time = 'Milan' AND j.nome = 'R. Loftus-Cheek';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Milan' AND j.nome = 'R. Loftus-Cheek';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'MAT' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Milan' AND j.nome = 'R. Loftus-Cheek';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'VOL' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Milan' AND j.nome = 'R. Loftus-Cheek';
+-- C. Nkunku (Milan): ATA | MAT, PE
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'ATA' WHERE t.nome_time = 'Milan' AND j.nome = 'C. Nkunku';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Milan' AND j.nome = 'C. Nkunku';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'MAT' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Milan' AND j.nome = 'C. Nkunku';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'PE' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Milan' AND j.nome = 'C. Nkunku';
+-- Gonçalo Ramos (Milan): ATA | MAT
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'ATA' WHERE t.nome_time = 'Milan' AND j.nome = 'Gonçalo Ramos';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Milan' AND j.nome = 'Gonçalo Ramos';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'MAT' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Milan' AND j.nome = 'Gonçalo Ramos';
+-- Pedri (Barcelona): MC | MAT
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'MC' WHERE t.nome_time = 'Barcelona' AND j.nome = 'Pedri';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Barcelona' AND j.nome = 'Pedri';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'MAT' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Barcelona' AND j.nome = 'Pedri';
+-- Dani Olmo (Barcelona): MAT | MC, PE
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'MAT' WHERE t.nome_time = 'Barcelona' AND j.nome = 'Dani Olmo';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Barcelona' AND j.nome = 'Dani Olmo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'MC' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Barcelona' AND j.nome = 'Dani Olmo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'PE' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Barcelona' AND j.nome = 'Dani Olmo';
+-- Fermín López (Barcelona): MC | ATA, PD, MAT
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'MC' WHERE t.nome_time = 'Barcelona' AND j.nome = 'Fermín López';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Barcelona' AND j.nome = 'Fermín López';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'ATA' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Barcelona' AND j.nome = 'Fermín López';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'PD' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Barcelona' AND j.nome = 'Fermín López';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'MAT' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Barcelona' AND j.nome = 'Fermín López';
+-- Lamine Yamal (Barcelona): PD | ATA, PE, MAT
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'PD' WHERE t.nome_time = 'Barcelona' AND j.nome = 'Lamine Yamal';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Barcelona' AND j.nome = 'Lamine Yamal';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'ATA' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Barcelona' AND j.nome = 'Lamine Yamal';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'PE' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Barcelona' AND j.nome = 'Lamine Yamal';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'MAT' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Barcelona' AND j.nome = 'Lamine Yamal';
+-- Raphinha (Barcelona): PD | PE, ATA, MAT
+UPDATE jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real SET j.posicao = 'PD' WHERE t.nome_time = 'Barcelona' AND j.nome = 'Raphinha';
+DELETE s FROM jogador_posicoes_secundarias s JOIN jogadores j ON j.id_jogador = s.id_jogador JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Barcelona' AND j.nome = 'Raphinha';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'PE' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Barcelona' AND j.nome = 'Raphinha';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'ATA' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Barcelona' AND j.nome = 'Raphinha';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) SELECT j.id_jogador, 'MAT' FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real WHERE t.nome_time = 'Barcelona' AND j.nome = 'Raphinha';
+
+-- ---------------------------------------------------------------------
 -- NIVEL DE FORCA DOS TIMES = media da forca dos seus jogadores
 -- (calculado automaticamente, conforme pedido)
 -- ---------------------------------------------------------------------
@@ -609,9 +871,9 @@ SET t.nivel_forca = (
 -- melhorEsquemaDoElenco(), em php/includes/funcoes.php. Quem nao aparece
 -- aqui (Base Global) fica com o padrao 4-3-3.
 -- ---------------------------------------------------------------------
-UPDATE times_reais SET esquema_padrao = '4-2-3-1' WHERE nome_time IN ('Brasil', 'França');
-UPDATE times_reais SET esquema_padrao = '4-3-3'   WHERE nome_time IN ('Milan', 'Barcelona', 'Portugal');
-UPDATE times_reais SET esquema_padrao = '4-4-2'   WHERE nome_time = 'Santos';
+UPDATE times_reais SET esquema_padrao = '4-2-3-1' WHERE nome_time IN ('Brasil', 'França', 'Milan');
+UPDATE times_reais SET esquema_padrao = '4-3-3'   WHERE nome_time = 'Portugal';
+UPDATE times_reais SET esquema_padrao = '4-4-2'   WHERE nome_time IN ('Santos', 'Barcelona');
 UPDATE times_reais SET esquema_padrao = '3-5-2'   WHERE nome_time IN ('São Paulo', 'Corinthians');
 
 -- ---------------------------------------------------------------------
@@ -625,6 +887,16 @@ UPDATE times_reais SET cor_principal = '#F2F2F2' WHERE nome_time IN ('Corinthian
 UPDATE times_reais SET cor_principal = '#E4002B' WHERE nome_time = 'São Paulo';
 UPDATE times_reais SET cor_principal = '#A50044' WHERE nome_time = 'Barcelona';
 UPDATE times_reais SET cor_principal = '#E1001A' WHERE nome_time = 'Milan';
+
+-- ---------------------------------------------------------------------
+-- LIGA DE CADA TIME (filtro da escolha de times). Selecoes ficam na liga 5;
+-- os clubes vao para a liga do pais deles. Time sem liga aparece em "Outros clubes".
+-- ---------------------------------------------------------------------
+UPDATE times_reais SET id_liga = 5 WHERE tipo = 'Selecao';
+UPDATE times_reais SET id_liga = 1 WHERE tipo = 'Clube' AND pais_origem = 'Brasil';
+UPDATE times_reais SET id_liga = 2 WHERE tipo = 'Clube' AND pais_origem = 'Inglaterra';
+UPDATE times_reais SET id_liga = 3 WHERE tipo = 'Clube' AND pais_origem = 'Espanha';
+UPDATE times_reais SET id_liga = 4 WHERE tipo = 'Clube' AND pais_origem = 'Itália';
 
 -- =====================================================================
 -- LOJA: pacotes (Figura 23 do TCC)
@@ -671,6 +943,18 @@ INSERT INTO pacotes_jogadores (id_pacote, id_jogador)
 SELECT 5, j.id_jogador FROM jogadores j
 JOIN times_reais t ON t.id_time_real = j.id_time_real
 WHERE t.tipo = 'Clube' AND j.forca_geral >= 83;
+
+-- =====================================================================
+-- USUARIO ADMIN (conta de teste local; a senha esta so como hash)
+-- Recebe o elenco inicial igual ao cadastro: os jogadores do Base Global.
+-- =====================================================================
+INSERT INTO usuario (nome_usuario, email, senha) VALUES
+('admin', 'admin@admin.com', '$2y$10$9NhR.1s90yRlYa4e2oapYuZZMtvoq12o4ZVDLZotq1zi1YGHYbGb6');
+
+INSERT INTO colecao_usuario (id_usuario, id_jogador, quantidade_copias)
+SELECT (SELECT id_usuario FROM usuario WHERE email = 'admin@admin.com'), j.id_jogador, 1
+FROM jogadores j JOIN times_reais t ON t.id_time_real = j.id_time_real
+WHERE t.disponivel_mundo = 0;
 
 -- =====================================================================
 -- FIM

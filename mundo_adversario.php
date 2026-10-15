@@ -20,7 +20,7 @@ $idMeuTime = (int) $_SESSION['time_escolhido'];
 /* ---- Carrega as equipes adversarias (todas menos a minha) ---------- */
 try {
     $consulta = conectar()->prepare(
-        'SELECT id_time_real, nome_time, escudo, pais_origem, tipo, nivel_forca, esquema_padrao, cor_principal
+        'SELECT id_time_real, nome_time, escudo, pais_origem, tipo, nivel_forca, esquema_padrao, cor_principal, id_liga
          FROM times_reais WHERE id_time_real <> ? AND disponivel_mundo = 1
          ORDER BY pais_origem, nome_time'
     );

@@ -17,7 +17,7 @@ if (($_SESSION['modo_jogo'] ?? '') !== 'Mundo') {
 /* ---- Carrega os times do banco -------------------------------------- */
 try {
     $times = conectar()
-        ->query('SELECT id_time_real, nome_time, escudo, pais_origem, tipo, nivel_forca, esquema_padrao, cor_principal
+        ->query('SELECT id_time_real, nome_time, escudo, pais_origem, tipo, nivel_forca, esquema_padrao, cor_principal, id_liga
                  FROM times_reais WHERE disponivel_mundo = 1
                  ORDER BY pais_origem, nome_time')
         ->fetchAll();

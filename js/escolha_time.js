@@ -1,6 +1,7 @@
 /* =====================================================================
    ESCOLHA DE TIME / ADVERSARIO (Figuras 17 e 18)
    O que este arquivo faz:
+   0) o filtro de liga mostra so os times da liga escolhida;
    1) quando o usuario clica no quadrado de um time, marca ele como
       escolhido e guarda o id no campo escondido do formulario;
    2) mostra, abaixo da grade, o cartao do time: escudo, nome, estrelas e
@@ -15,6 +16,9 @@ const campoId    = document.getElementById('id_time_real');
 const painelTime = document.getElementById('painel-time');
 const cartaoMeu  = document.getElementById('cartao-meu');       // so existe na tela do adversario
 const btnConfirmar = document.getElementById('btn-confirmar');   // idem: botao fora do cartao
+const botoesLiga = document.querySelectorAll('.liga');            // filtro de liga
+const gradesLiga = document.querySelectorAll('.grade-times');
+const painelInicial = painelTime.innerHTML;                      // conteudo de antes de escolher alguem
 
 /* Evita que um nome com "<" ou "&" quebre o HTML montado abaixo */
 function esc(texto) {
@@ -129,6 +133,44 @@ function escolherTime(tile) {
 
 tiles.forEach(function (tile) {
     tile.addEventListener('click', function () { escolherTime(tile); });
+});
+
+/* Filtro de liga: mostra so os times da liga escolhida e limpa a escolha anterior
+   (o cartao de um time de outra liga nao fica sobrando na tela). */
+function limparEscolha() {
+    tiles.forEach(function (tile) {
+        tile.classList.remove('selecionado');
+        tile.setAttribute('aria-pressed', 'false');
+    });
+    campoId.value = '';
+
+    if (btnConfirmar) {
+        // tela do adversario: o cartao volta a ser o espaco vazio com o "?"
+        painelTime.innerHTML = painelInicial;
+        painelTime.classList.add('cartao-time-vazio');
+        btnConfirmar.disabled = true;
+    } else {
+        painelTime.hidden = true;
+        painelTime.innerHTML = '';
+    }
+}
+
+function mostrarLiga(chave) {
+    botoesLiga.forEach(function (botao) {
+        const ativa = botao.dataset.liga === chave;
+        botao.classList.toggle('ativa', ativa);
+        botao.setAttribute('aria-pressed', ativa ? 'true' : 'false');
+    });
+    gradesLiga.forEach(function (grade) {
+        grade.hidden = (grade.dataset.liga !== chave);
+    });
+    limparEscolha();
+}
+
+botoesLiga.forEach(function (botao) {
+    botao.addEventListener('click', function () {
+        if (!botao.classList.contains('ativa')) { mostrarLiga(botao.dataset.liga); }
+    });
 });
 
 // Tela do adversario: o cartao do time do usuario ja aparece desde o comeco

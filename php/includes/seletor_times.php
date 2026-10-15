@@ -1,11 +1,12 @@
 <?php
 /* =====================================================================
    SELETOR DE TIMES (Modo Mundo) - usado na escolha do time e do adversario
-   Mostra os times como quadrados com o escudo. Clicar em um quadrado abre,
+   Um filtro de liga (tabela ligas) escolhe quais times aparecem. Os times saem como quadrados com o escudo.
+   Clicar em um quadrado abre,
    logo abaixo, um cartao com escudo, nome, estrelas, a forca de ataque,
    meio-campo e defesa do time e um campinho com a escalacao base.
    Antes de dar require neste arquivo, defina:
-       $times          -> lista de times (id_time_real, nome_time, escudo, pais_origem, tipo, nivel_forca)
+       $times          -> lista de times (id_time_real, nome_time, escudo, pais_origem, tipo, nivel_forca, id_liga)
        $acaoForm       -> pagina que recebe o formulario (ex.: 'mundo_time.php')
        $meuTimeCartao  -> (opcional) o time do usuario. Quando existe (tela do
                           adversario), o cartao dele aparece ao lado do cartao
@@ -91,21 +92,53 @@ if ($modoConfronto) {
     $meuTimeCartao = acrescentarResumoDoTime($meuTimeCartao);
 }
 
-/* Selecoes primeiro, depois os clubes; cada grupo so aparece se tiver time */
-$grupos = [
-    'Seleções' => array_filter($times, fn($t) => $t['tipo'] === 'Selecao'),
-    'Clubes'   => array_filter($times, fn($t) => $t['tipo'] !== 'Selecao'),
-];
+/* Filtro de liga: as ligas vem da tabela ligas (na ordem dela) e cada time aponta
+   para a sua pela coluna id_liga. Liga sem nenhum time nao aparece no filtro, e
+   time sem liga cai em "Outros clubes". Imagem NULL = icone de mundo (Selecoes). */
+$ligas = [];
+foreach (conectar()->query('SELECT id_liga, nome_liga, imagem FROM ligas ORDER BY ordem, id_liga') as $l) {
+    $ligas[(int) $l['id_liga']] = [
+        'nome'   => $l['nome_liga'],
+        'imagem' => $l['imagem'] !== null ? 'img/' . $l['imagem'] : null,
+    ];
+}
+$ligas[0] = ['nome' => 'Outros clubes', 'imagem' => 'img/escudo_padrao.svg'];   // times sem liga
+
+$timesDaLiga = array_fill_keys(array_keys($ligas), []);
+foreach ($times as $t) {
+    $chave = (int) ($t['id_liga'] ?? 0);
+    $timesDaLiga[isset($ligas[$chave]) ? $chave : 0][] = $t;
+}
+$ligasComTime = array_keys(array_filter($timesDaLiga));    // so as que tem time, na ordem acima
+$ligaInicial  = $ligasComTime[0] ?? null;
 ?>
 <form method="post" action="<?= h($acaoForm) ?>" id="form-time">
     <?php campoCsrf(); ?>
     <input type="hidden" name="id_time_real" id="id_time_real" value="">
 
-    <?php foreach ($grupos as $titulo => $lista): ?>
-        <?php if (!$lista) continue; ?>
-        <h3 class="titulo-grupo-times"><?= h($titulo) ?></h3>
-        <div class="grade-times">
-            <?php foreach ($lista as $t): ?>
+    <!-- Filtro: escolha a liga (ou as selecoes) para ver so os times dela -->
+    <div class="filtro-ligas">
+        <?php foreach ($ligasComTime as $chave): $liga = $ligas[$chave]; ?>
+            <button type="button" class="liga<?= $chave === $ligaInicial ? ' ativa' : '' ?>"
+                    data-liga="<?= h($chave) ?>" aria-pressed="<?= $chave === $ligaInicial ? 'true' : 'false' ?>">
+                <?php if ($liga['imagem'] === null): ?>
+                    <svg class="liga-icone" fill="none" stroke="currentColor" stroke-width="1.6"
+                         stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M3.2 9.5h17.6M3.2 14.5h17.6"/>
+                        <path d="M12 3c2.4 2.4 3.6 5.4 3.6 9s-1.2 6.6-3.6 9c-2.4-2.4-3.6-5.4-3.6-9S9.6 5.4 12 3z"/>
+                    </svg>
+                <?php else: ?>
+                    <img class="liga-icone" src="<?= h($liga['imagem']) ?>" alt="">
+                <?php endif; ?>
+                <span><?= h($liga['nome']) ?></span>
+            </button>
+        <?php endforeach; ?>
+    </div>
+
+    <?php foreach ($ligasComTime as $chave): ?>
+        <div class="grade-times" data-liga="<?= h($chave) ?>"<?= $chave === $ligaInicial ? '' : ' hidden' ?>>
+            <?php foreach ($timesDaLiga[$chave] as $t): ?>
                 <button type="button" class="tile-time" data-id="<?= (int) $t['id_time_real'] ?>"
                         title="<?= h($t['nome_time']) ?>" aria-pressed="false">
                     <img src="<?= h(caminhoEscudo($t['escudo'])) ?>" alt="" referrerpolicy="no-referrer"
@@ -139,4 +172,4 @@ $grupos = [
 const TIMES    = <?= json_encode(array_values($times), JSON_UNESCAPED_UNICODE) ?>;
 const MEU_TIME = <?= $modoConfronto ? json_encode($meuTimeCartao, JSON_UNESCAPED_UNICODE) : 'null' ?>;
 </script>
-<script src="js/escolha_time.js?v=11"></script>
+<script src="js/escolha_time.js?v=12"></script>
