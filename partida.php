@@ -278,7 +278,7 @@ function linhaEstatistica(string $rotulo, $valorM, $valorV, string $corM, string
 </div>
 
 <div class="linha-botoes">
-    <a class="botao botao-neutro" href="<?= h($jogarDeNovo) ?>">Jogar outra partida</a>
+    <a class="botao" href="<?= h($jogarDeNovo) ?>">Jogar outra partida</a>
     <a class="botao botao-cinza" href="historico.php">Ver histórico</a>
     <a class="botao botao-cinza" href="modo.php">Trocar de modo</a>
     <a class="botao botao-cinza" href="menu.php">Encerrar Jogo</a>

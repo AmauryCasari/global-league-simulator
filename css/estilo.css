@@ -305,9 +305,6 @@ input[type=color] {
 }
 .botao-largo  { width: 100%; margin-top: 20px; }
 .botao-cinza  { background: none; border: 1px solid var(--borda); color: var(--texto); }
-/* botao principal em tom neutro (creme), para nao competir com as cores dos times */
-.botao-neutro { background: var(--texto); color: var(--sobre-ambar); }
-.botao-neutro:hover { background: #fff; color: var(--sobre-ambar); }
 .botao-cinza:hover { background: var(--fundo-caixa2); color: var(--texto); border-color: #3d423a; }
 .botao-verde  { background: var(--verde); }
 .botao-verde:hover { background: #63cf86; }
@@ -796,16 +793,6 @@ input[type=color] {
 .colunas-escalacao h2::before { background: var(--destaque, var(--azul)); }
 /* over de cada titular: verde; so fica vermelho quem perde over fora de posicao (.forca-caiu) */
 .colunas-escalacao .lista-titulares li > span:last-child { color: var(--verde); }
-/* botao de confirmar na cor do time */
-.colunas-escalacao #botao-confirmar:not(.botao-desativado) {
-    background: var(--cor-time, var(--azul));
-    color: var(--cor-time-texto, var(--sobre-ambar));
-}
-.colunas-escalacao #botao-confirmar:not(.botao-desativado):hover {
-    background: var(--cor-time, var(--azul));
-    color: var(--cor-time-texto, var(--sobre-ambar));
-    filter: brightness(1.12);
-}
 
 /* ---- Escolha de time no Modo Mundo: quadrados com o escudo ----------- */
 /* Filtro de liga: cada botao tem o icone da liga e o nome ao lado */

@@ -98,7 +98,7 @@ function colunaDoTime(array $time): void
 
 <form method="post" action="partida.php">
     <?php campoCsrf(); ?>
-    <button type="submit" class="botao botao-neutro botao-largo" style="font-size:18px;padding:16px">
+    <button type="submit" class="botao botao-largo" style="font-size:18px;padding:16px">
         SIMULAR PARTIDA
     </button>
 </form>
