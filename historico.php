@@ -74,7 +74,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
                             <a href="partida.php?id=<?= (int) $p['id_partida'] ?>">
                                 <?= h($p['time_mandante']) ?> × <?= h($p['time_visitante']) ?>
                             </a>
-                            <div style="font-size:11px;color:var(--texto-fraco)">
+                            <div class="tabela-sub">
                                 <?= h($p['modo_jogo']) ?> · <?= h($p['tipo_partida']) ?>
                             </div>
                         </span>

@@ -86,7 +86,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
     <div style="text-align:center;margin-bottom:10px">
         <img src="<?= h(caminhoFotoPerfil($usuario)) ?>" alt="Foto de perfil" width="90" height="90"
              referrerpolicy="no-referrer"
-             style="width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid var(--azul)">
+             style="width:90px;height:90px;border-radius:var(--canto);object-fit:cover">
     </div>
 
     <form method="post" action="perfil.php">

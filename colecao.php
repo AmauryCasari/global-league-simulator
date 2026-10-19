@@ -32,7 +32,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
 
     <div class="aviso aviso-ok"><?= h(msg('Msg8', 'ok')) ?></div>
 
-    <p class="subtitulo">
+    <p class="subtitulo subtitulo-grande">
         <?= count($colecao) ?> jogador(es) diferente(s) &middot;
         <?= array_sum(array_column($colecao, 'quantidade_copias')) ?> carta(s) no total.
     </p>

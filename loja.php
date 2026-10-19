@@ -190,12 +190,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
 
 <?php else: ?>
 
-    <div class="aviso aviso-ok"><?= h(msg('Msg6', 'ok')) ?></div>
-
-    <p class="subtitulo">
-        Seu saldo: <strong style="color:var(--amarelo)"><?= $saldo ?> moedas</strong>.
-        Ganhe mais moedas jogando partidas no modo <a href="meu_time.php">Meu Time</a>.
-    </p>
+    <p class="subtitulo subtitulo-grande">Ganhe moedas no modo <a href="meu_time.php">Meu Time</a>.</p>
 
     <?php if ($pacoteConfirm): ?>
         <!-- ---------- Passo 2 do RF7: confirmacao da compra ---------- -->

@@ -29,12 +29,12 @@
     --texto-fraco:  #8e9287;
 
     /* estados e raridades.
-       --amarelo e um dourado CLARO de proposito: ele marca moedas e
-       cartas lendarias, e precisa se distinguir do ambar fechado da
-       marca (--azul), que aparece em botoes, barras e cartas raras. */
+       --amarelo e o dourado vivo das imagens do site (moedas, icones): ele
+       marca moedas e cartas lendarias, e fica um tom acima do ambar
+       fechado da marca (--azul), que aparece em botoes, barras e cartas raras. */
     --verde:        #4cb96f;
     --vermelho:     #cf5b4e;
-    --amarelo:      #f2d98a;
+    --amarelo:      #d9a632;
     --roxo:         #9a6cd4;
 
     /* Azul das cartas RARAS. E uma cor propria, separada da cor da marca:
@@ -113,7 +113,7 @@ a:hover { text-decoration: underline; }
 .topo-perfil { display: flex; align-items: center; gap: 9px; }
 .topo-avatar {
     width: 40px; height: 40px;
-    border-radius: 50%;
+    border-radius: var(--canto);
     object-fit: cover;
     border: 1px solid var(--borda);
 }
@@ -129,7 +129,7 @@ a:hover { text-decoration: underline; }
     font-size: 14px;
     font-weight: 700;
 }
-.moeda-icone { width: 15px; height: 15px; flex-shrink: 0; object-fit: contain; }
+.moeda-icone { width: 24px; height: 24px; flex-shrink: 0; object-fit: contain; }
 
 /* ---- Area central -------------------------------------------------- */
 .conteudo {
@@ -176,10 +176,13 @@ h2::before {
 h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .8px; }
 
 .subtitulo {
+    font-family: var(--fonte-corpo);
     color: var(--texto-fraco);
     margin: -6px 0 24px;
     font-size: 14px;
 }
+/* mesmo tamanho e peso do botao Voltar (usado na loja e na colecao) */
+.subtitulo.subtitulo-grande { font-size: 17px; font-weight: 600; }
 
 /* ---- Avisos (Msg1 a Msg14) ----------------------------------------- */
 .aviso {
@@ -310,8 +313,10 @@ input[type=color] {
 .botao-verde:hover { background: #63cf86; }
 .botao-voltar {
     display: inline-block; color: var(--texto-fraco);
-    margin-bottom: 18px; font-size: 13px;
+    margin-bottom: 18px; padding: 6px 0;
+    font-size: 17px; font-weight: 600;
 }
+.botao-voltar:hover { color: var(--texto); text-decoration: none; }
 
 .link-rodape { text-align: center; margin-top: 20px; font-size: 14px; color: var(--texto-fraco); }
 
@@ -356,9 +361,9 @@ input[type=color] {
 .menu-linha-desativada { opacity: .45; cursor: not-allowed; }
 .menu-linha-desativada:hover { background: var(--fundo-caixa); border-left-color: transparent; padding-left: 32px; }
 .menu-linha-icone {
-    width: 32px; height: 32px;
+    width: 64px; height: 64px;
     color: var(--azul);
-    opacity: .6;
+    opacity: .92;
     flex-shrink: 0;
     transition: opacity .15s;
 }
@@ -446,6 +451,9 @@ input[type=color] {
     border-radius: var(--canto);
     padding: 18px 12px;
     text-align: center;
+    /* coluna: o preco e o botao ficam sempre embaixo, alinhados entre os cards,
+       mesmo quando o texto de raridade quebra em mais linhas que o do vizinho */
+    display: flex; flex-direction: column; align-items: center;
 }
 .pacote:hover { border-color: #3d423a; }
 .pacote .icone { font-size: 38px; margin-bottom: 8px; }
@@ -475,9 +483,13 @@ input[type=color] {
     min-height: 3em;
     display: flex; align-items: center; justify-content: center;
 }
-.pacote .info { font-size: 12px; color: var(--texto-fraco); margin: 3px 0; }
+.pacote .info {
+    font-family: "IBM Plex Sans Condensed", var(--fonte-corpo);
+    font-size: 14px; font-weight: 600; line-height: 1.4;
+    color: var(--texto-fraco); margin: 4px 0; width: 100%;
+}
 .pacote .custo {
-    display: inline-block; margin: 14px 0;
+    display: inline-block; margin: auto 0 14px; padding-top: 14px;
     color: var(--amarelo); font-family: var(--fonte-numero);
     font-weight: 700; font-size: 19px;
 }
@@ -732,18 +744,23 @@ input[type=color] {
     font-family: var(--fonte-numero); font-weight: 700;
     color: var(--texto-fraco); font-size: 13px; text-align: right;
 }
-.eventos .icone-ev { font-size: 15px; min-width: 18px; text-align: center; }
+.eventos .icone-ev { font-size: 15px; min-width: 30px; text-align: center; }
+/* bola de gol e cartoes (img/evento_*.webp) */
+.eventos .icone-ev img { display: block; margin: 0 auto; }
+.eventos .ev-gol { width: 30px; height: 30px; }
+.eventos .ev-cartao { width: 14px; height: 21px; object-fit: contain; }
 .eventos .quem-time { color: var(--texto-fraco); font-size: 12px; margin-left: auto; }
 .cartao-vermelho { color: var(--vermelho); }
 .cartao-amarelo  { color: var(--amarelo); }
 
 /* ---- Tabela do historico ------------------------------------------- */
-.tabela { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabela { width: 100%; border-collapse: collapse; font-size: 17px; font-weight: 600; }   /* mesmo tamanho do botao Voltar */
 .tabela th, .tabela td { padding: 12px 12px; text-align: left; border-bottom: 1px solid var(--borda); }
 .tabela th {
-    color: var(--texto-fraco); font-size: 11px;
-    text-transform: uppercase; letter-spacing: 1px; font-weight: 600;
+    color: var(--texto-fraco); font-size: 17px;
+    text-transform: uppercase; letter-spacing: .4px; font-weight: 600;
 }
+.tabela-sub { font-size: 17px; font-weight: 400; color: var(--texto-fraco); }
 .tabela tr:last-child td { border-bottom: none; }
 .tabela tr:hover td { background: var(--fundo-caixa2); }
 .tag-v { color: var(--verde);    font-family: var(--fonte-numero); font-weight: 700; }
@@ -1106,7 +1123,7 @@ body.tela-auth .conteudo { position: relative; z-index: 1; }
     .menu-lista { margin-top: 16px; }
     .menu-linha { padding: 20px 20px; gap: 16px; }
     .menu-linha:hover { padding-left: 24px; }
-    .menu-linha-icone { width: 28px; height: 28px; }
+    .menu-linha-icone { width: 48px; height: 48px; }
     .menu-linha-titulo { font-size: 20px; }
 
     /* cartas de jogador: cabem duas por linha com folga */

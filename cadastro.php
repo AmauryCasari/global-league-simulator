@@ -54,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
 
     // ---- Foto de perfil (opcional): quem nao informar fica com o avatar padrao
-    $foto = validarUrlFoto($_POST['foto_perfil'] ?? '', 'cadastro.php') ?? 'avatar.png';
+    $foto = validarUrlFoto($_POST['foto_perfil'] ?? '', 'cadastro.php') ?? 'avatar.webp';
 
     try {
         $insere = $banco->prepare(

@@ -102,7 +102,7 @@ foreach (conectar()->query('SELECT id_liga, nome_liga, imagem FROM ligas ORDER B
         'imagem' => $l['imagem'] !== null ? 'img/' . $l['imagem'] : null,
     ];
 }
-$ligas[0] = ['nome' => 'Outros clubes', 'imagem' => 'img/escudo_padrao.svg'];   // times sem liga
+$ligas[0] = ['nome' => 'Outros clubes', 'imagem' => 'img/escudo_padrao.webp'];   // times sem liga
 
 $timesDaLiga = array_fill_keys(array_keys($ligas), []);
 foreach ($times as $t) {
@@ -172,4 +172,4 @@ $ligaInicial  = $ligasComTime[0] ?? null;
 const TIMES    = <?= json_encode(array_values($times), JSON_UNESCAPED_UNICODE) ?>;
 const MEU_TIME = <?= $modoConfronto ? json_encode($meuTimeCartao, JSON_UNESCAPED_UNICODE) : 'null' ?>;
 </script>
-<script src="js/escolha_time.js?v=12"></script>
+<script src="js/escolha_time.js?v=13"></script>

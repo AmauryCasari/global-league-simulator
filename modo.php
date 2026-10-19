@@ -75,12 +75,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
 
         <button type="submit" name="modo" value="Mundo" class="menu-linha">
             <span class="menu-linha-icone">
-                <svg fill="none" stroke="currentColor" stroke-width="1.6"
-                     stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="9"/>
-                    <path d="M3.2 9.5h17.6M3.2 14.5h17.6"/>
-                    <path d="M12 3c2.4 2.4 3.6 5.4 3.6 9s-1.2 6.6-3.6 9c-2.4-2.4-3.6-5.4-3.6-9S9.6 5.4 12 3z"/>
-                </svg>
+                <img src="img/mundo.webp" alt="" width="64" height="64">
             </span>
             <span class="menu-linha-titulo">Mundo</span>
         </button>

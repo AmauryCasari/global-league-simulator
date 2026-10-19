@@ -22,7 +22,7 @@ $corpoClasse = $corpoClasse ?? '';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= h($tituloPagina) ?> | Global League Simulator</title>
     <link rel="stylesheet" href="css/fontes.css?v=3">
-    <link rel="stylesheet" href="css/estilo.css?v=68">
+    <link rel="stylesheet" href="css/estilo.css?v=86">
     <script>
     /* Impede esta pagina de ficar no "bfcache" (o cache de navegacao usado
        nos botoes Voltar/Avancar, que guarda a pagina inteira em memoria).
@@ -62,7 +62,7 @@ $corpoClasse = $corpoClasse ?? '';
     <?php if ($usuarioLogado): ?>
         <div class="topo-usuario">
             <span class="moedas" title="Suas moedas virtuais">
-                <img src="https://cdn-icons-png.flaticon.com/512/1175/1175277.png" alt="" class="moeda-icone">
+                <img src="img/moeda.webp" alt="" class="moeda-icone">
                 <?= (int) $usuarioLogado['saldo_moedas'] ?>
             </span>
             <a href="perfil.php" class="topo-link topo-perfil">

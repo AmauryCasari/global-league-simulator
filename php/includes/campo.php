@@ -108,7 +108,9 @@ function luminanciaDeRgb(array $rgb): float
 /**
  * Cor do time para usar em TEXTO e detalhes sobre o fundo escuro do site:
  * se for escura demais para ler (ex.: azul-marinho), vai clareando aos
- * poucos, misturando com branco, ate o contraste ficar bom (minimo 4,5).
+ * poucos, misturando com branco, ate o contraste ficar bom (minimo 3, o que
+ * a WCAG pede para detalhes e titulos grandes; com 4,5 o azul-marinho virava
+ * um azul acinzentado e claro).
  */
 function corLegivelNoFundoEscuro(string $cor): string
 {
@@ -121,7 +123,7 @@ function corLegivelNoFundoEscuro(string $cor): string
     $luminanciaDoFundo = 0.009;                      // o cinza quase preto das caixas (#161815)
 
     for ($passo = 0; $passo < 15; $passo++) {
-        if ((luminanciaDeRgb($rgb) + 0.05) / ($luminanciaDoFundo + 0.05) >= 4.5) {
+        if ((luminanciaDeRgb($rgb) + 0.05) / ($luminanciaDoFundo + 0.05) >= 3.0) {
             break;
         }
         $rgb = array_map(fn($c) => (int) round($c + (255 - $c) * 0.12), $rgb);

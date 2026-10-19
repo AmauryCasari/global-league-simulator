@@ -31,7 +31,7 @@ function esc(texto) {
    internet ("https://..."), igual a funcao caminhoEscudo() do PHP. */
 function caminhoEscudo(valor) {
     valor = String(valor || '').trim();
-    if (valor === '') { return 'img/escudo_padrao.svg'; }
+    if (valor === '' || valor === 'escudo_padrao.svg') { return 'img/escudo_padrao.webp'; }
     if (valor.indexOf('http://') === 0 || valor.indexOf('https://') === 0) { return valor; }
     return 'img/' + valor;
 }

@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         irPara('criar_time.php');
     }
     if ($escudo === '') {
-        $escudo = 'escudo_padrao.svg';   // usa o escudo padrao do sistema
+        $escudo = 'escudo_padrao.webp';   // usa o escudo padrao do sistema
     }
 
     // ---- Cor e opcional; precisa estar no formato #RRGGBB

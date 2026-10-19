@@ -253,6 +253,6 @@ const PENALIDADES = <?= json_encode([
     'minima'       => FORCA_MINIMA_POSICAO,
 ]) ?>;
 </script>
-<script src="js/gerenciar_time.js?v=12"></script>
+<script src="js/gerenciar_time.js?v=13"></script>
 
 <?php require __DIR__ . '/php/includes/rodape.php'; ?>

@@ -181,21 +181,22 @@ function validarUrlFoto(string $valor, string $paginaVolta): ?string
 
 /**
  * Caminho da foto de um usuario, pronto para usar num <img src="...">.
- * Times reais/clubes guardam um nome de arquivo local ("avatar.png") ou
+ * Times reais/clubes guardam um nome de arquivo local ("avatar.webp") ou
  * um endereco completo da internet ("https://..."), digitado pelo
  * usuario -- mesma ideia usada em caminhoEscudo().
  */
 function caminhoFotoPerfil(?array $usuario): string
 {
     $foto = trim((string) ($usuario['foto_perfil'] ?? ''));
-    if ($foto === '') {
-        return 'img/avatar.png';
+    // avatar.png era o nome antigo da foto padrao (usuarios cadastrados antes da troca)
+    if ($foto === '' || $foto === 'avatar.png') {
+        return 'img/avatar.webp';
     }
     if (str_starts_with($foto, 'http://') || str_starts_with($foto, 'https://')) {
         return $foto;
     }
     $caminho = 'img/' . $foto;
-    return is_file(__DIR__ . '/../../' . $caminho) ? $caminho : 'img/avatar.png';
+    return is_file(__DIR__ . '/../../' . $caminho) ? $caminho : 'img/avatar.webp';
 }
 
 /** Busca no banco os dados atualizados do usuario logado. */
@@ -711,8 +712,9 @@ function mediaForca(array $jogadores): int
 function caminhoEscudo(?string $valor): string
 {
     $valor = trim((string) $valor);
-    if ($valor === '') {
-        return 'img/escudo_padrao.svg';
+    // escudo_padrao.svg era o nome antigo do escudo padrao (clubes criados antes da troca)
+    if ($valor === '' || $valor === 'escudo_padrao.svg') {
+        return 'img/escudo_padrao.webp';
     }
     if (str_starts_with($valor, 'http://') || str_starts_with($valor, 'https://')) {
         return $valor;

@@ -152,9 +152,9 @@ require __DIR__ . '/php/includes/cabecalho.php';
 function iconeEvento(string $tipo): string
 {
     return match ($tipo) {
-        'gol'      => '<span class="icone-ev">&#9917;</span>',
-        'amarelo'  => '<span class="icone-ev cartao-amarelo">&#9646;</span>',
-        'vermelho' => '<span class="icone-ev cartao-vermelho">&#9646;</span>',
+        'gol'      => '<span class="icone-ev"><img class="ev-gol" src="img/evento_gol.webp" alt="Gol"></span>',
+        'amarelo'  => '<span class="icone-ev"><img class="ev-cartao" src="img/evento_amarelo.webp" alt="Cartão amarelo"></span>',
+        'vermelho' => '<span class="icone-ev"><img class="ev-cartao" src="img/evento_vermelho.webp" alt="Cartão vermelho"></span>',
         default    => '<span class="icone-ev">&bull;</span>',
     };
 }

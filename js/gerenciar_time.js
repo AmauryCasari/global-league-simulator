@@ -112,7 +112,7 @@ function corLegivel(corTime) {
 
     const LUMINANCIA_DO_FUNDO = 0.009;       // o cinza quase preto das caixas (#161815)
     for (let passo = 0; passo < 15; passo++) {
-        if ((luminanciaDe(rgb) + 0.05) / (LUMINANCIA_DO_FUNDO + 0.05) >= 4.5) { break; }
+        if ((luminanciaDe(rgb) + 0.05) / (LUMINANCIA_DO_FUNDO + 0.05) >= 3.0) { break; }
         rgb = rgb.map(function (c) { return Math.round(c + (255 - c) * 0.12); });
     }
     return '#' + rgb.map(function (c) { return c.toString(16).padStart(2, '0'); }).join('');
