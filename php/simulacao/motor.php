@@ -39,6 +39,7 @@
    ===================================================================== */
 
 require_once __DIR__ . '/../includes/funcoes.php';
+require_once __DIR__ . '/../includes/campeonato.php';   // registrarRodadaDoCampeonato()
 
 /* Constantes da formula (mexa aqui para deixar o jogo mais ou menos
    goleador). */
@@ -348,9 +349,12 @@ function sortearMinuto(array &$usados): int
  *
  * Regra do TCC:
  *   - Modo "Meu Time" + tipo "Competitiva" (RF14) -> credita moedas
+ *   - Modo "Meu Time" + tipo "Campeonato" (RF15)  -> credita moedas e registra
+ *     a rodada do campeonato (ver campeonato.php)
  *   - Modo "Mundo" (amistoso, RF12)               -> NAO credita nada
  *
- * @return array ['id_partida' => int, 'moedas_ganhas' => int]
+ * @param array|null $jogoCampeonato jogo do campeonato que esta partida decide
+ * @return array ['id_partida' => int, 'moedas_ganhas' => int, 'campeonato' => ?array]
  */
 function salvarSimulacao(
     int $idUsuario,
@@ -360,7 +364,8 @@ function salvarSimulacao(
     string $escudoMandante,
     string $nomeVisitante,
     string $escudoVisitante,
-    array $resultado
+    array $resultado,
+    ?array $jogoCampeonato = null
 ): array {
     $banco = conectar();
 
@@ -369,7 +374,7 @@ function salvarSimulacao(
 
     /* ---- Quantas moedas o usuario ganha? --------------------------- */
     $moedas = 0;
-    $ganhaMoedas = ($modoJogo === 'Meu Time' && $tipoPartida === 'Competitiva');
+    $ganhaMoedas = ($modoJogo === 'Meu Time' && in_array($tipoPartida, ['Competitiva', 'Campeonato'], true));
 
     if ($ganhaMoedas) {
         // No modo Meu Time, o usuario e sempre o mandante
@@ -411,8 +416,18 @@ function salvarSimulacao(
             $creditar->execute([$moedas, $idUsuario]);
         }
 
+        /* Partida de campeonato: grava o placar na rodada, simula os
+           outros jogos dela e avanca (ou encerra) o campeonato, tudo
+           nesta mesma transacao. */
+        $campeonato = null;
+        if ($jogoCampeonato !== null) {
+            $campeonato = registrarRodadaDoCampeonato(
+                $banco, $idUsuario, $jogoCampeonato, $idPartida, $golsMandante, $golsVisitante
+            );
+        }
+
         $banco->commit();
-    } catch (PDOException $e) {
+    } catch (Throwable $e) {
         if ($banco->inTransaction()) {
             $banco->rollBack();
         }
@@ -420,5 +435,5 @@ function salvarSimulacao(
         throw $e;   // quem chamou mostra a Msg5 de erro
     }
 
-    return ['id_partida' => $idPartida, 'moedas_ganhas' => $moedas];
+    return ['id_partida' => $idPartida, 'moedas_ganhas' => $moedas, 'campeonato' => $campeonato];
 }

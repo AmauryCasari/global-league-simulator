@@ -26,6 +26,17 @@ define('MOEDAS_DERROTA',  5);
 /* Saldo inicial de moedas de um usuario novo */
 define('MOEDAS_INICIAIS', 100);
 
+/* Campeonato do modo Meu Time (RF15): o clube do usuario e mais
+   CAMPEONATO_RIVAIS clubes, todos contra todos (7 rivais = 7 rodadas).
+   Os rivais sao sorteados entre os CAMPEONATO_CANDIDATOS clubes com a
+   forca mais parecida com a do time do usuario. Cada jogo do usuario paga
+   as moedas de sempre; no fim, os tres primeiros ganham um premio. */
+define('CAMPEONATO_RIVAIS',     7);
+define('CAMPEONATO_CANDIDATOS', 10);
+define('PREMIO_CAMPEAO',  100);
+define('PREMIO_VICE',      50);
+define('PREMIO_TERCEIRO',  25);
+
 /* Tempo (em segundos) sem carregar nenhuma pagina ate a sessao expirar
    sozinha. 1800 = 30 minutos. */
 define('TEMPO_LIMITE_INATIVIDADE', 1800);

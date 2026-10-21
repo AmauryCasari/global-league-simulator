@@ -8,7 +8,7 @@
 require_once __DIR__ . '/conexao.php';
 
 /* ---------------------------------------------------------------------
-   MENSAGENS DO SISTEMA (Msg1 a Msg14)
+   MENSAGENS DO SISTEMA (Msg1 a Msg15)
    Sao EXATAMENTE as mensagens definidas no TCC.
    Cada uma tem versao de sucesso ('ok') e de erro ('erro').
    --------------------------------------------------------------------- */
@@ -41,6 +41,8 @@ const MENSAGENS = [
                 'erro' => "Ação restrita ao modo 'Meu Time'"],
     'Msg14' => ['ok' => 'Partida encontrada com sucesso',
                 'erro' => 'Erro ao escolher adversário para o seu time'],
+    'Msg15' => ['ok' => 'Campeonato iniciado com sucesso',
+                'erro' => 'Não foi possível iniciar o campeonato'],
 ];
 
 /**
@@ -291,6 +293,21 @@ const ESQUEMAS = [
             ['pos' => 'ATA', 'x' => 50, 'y' => 16],
         ],
     ],
+    /* 3 zagueiros, alas nas laterais do meio (LE e LD), um volante e um
+       meia por dentro e o trio de ataque do 4-3-3. Mais gente na frente que
+       o 3-5-2, entao ataca mais e fica mais exposto atras. */
+    '3-4-3' => [
+        'ajuste' => ['ataque' => 8, 'defesa' => -6, 'posse' => 0],
+        'vagas'  => [
+            ['pos' => 'GOL', 'x' => 50, 'y' => 90],
+            ['pos' => 'ZAG', 'x' => 30, 'y' => 73], ['pos' => 'ZAG', 'x' => 50, 'y' => 74],
+            ['pos' => 'ZAG', 'x' => 70, 'y' => 73],
+            ['pos' => 'LE',  'x' => 11, 'y' => 52], ['pos' => 'VOL', 'x' => 37, 'y' => 56],
+            ['pos' => 'MC',  'x' => 63, 'y' => 56], ['pos' => 'LD',  'x' => 89, 'y' => 52],
+            ['pos' => 'PE',  'x' => 17, 'y' => 24], ['pos' => 'ATA', 'x' => 50, 'y' => 17],
+            ['pos' => 'PD',  'x' => 83, 'y' => 24],
+        ],
+    ],
     '3-5-2' => [
         'ajuste' => ['ataque' => 4, 'defesa' => -5, 'posse' => 6],
         'vagas'  => [
@@ -478,68 +495,138 @@ function nomePosicao(string $sigla): string
 /* ---------------------------------------------------------------------
    MONTAGEM AUTOMATICA DE ESCALACAO
    Recebe uma lista de jogadores e um esquema tatico, e escolhe os 11
-   melhores respeitando as posicoes de cada vaga.
+   titulares e a vaga de cada um olhando o time INTEIRO de uma vez.
+
+   Antes as vagas eram preenchidas uma por uma, na ordem do campo, e cada
+   vaga pegava o melhor jogador livre. Isso errava quando um craque servia
+   em duas vagas: no 4-2-3-1 do Bayern, o Kane (ATA que tambem joga de MAT)
+   ficava com a vaga de MAT, que vem antes, e o ATA sobrava para o Gnabry
+   (83), deixando o Musiala (86) no banco.
+
+   Agora cada combinacao jogador x vaga ganha uma nota, com a mesma regra
+   de melhorEsquemaDoElenco():
+       over que ele rende na vaga (ja com o desconto de fora de posicao)
+     + 0,25 se a vaga e a posicao natural dele
+     - 1,00 se ele perde over por estar fora de posicao
+   e o sistema escolhe a distribuicao com a MAIOR soma de notas (o
+   "problema da designacao", resolvido pelo metodo hungaro). Goleiro so vai
+   para a linha (e jogador de linha so vai para o gol) se nao houver outro.
    --------------------------------------------------------------------- */
+const NOTA_ESCALACAO_ESCALA       = 100;    // notas em centesimos, para fazer a conta so com inteiros
+const NOTA_ESCALACAO_NATURAL      = 25;     // +0,25 na posicao natural
+const NOTA_ESCALACAO_FORA         = 100;    // -1,00 para quem perde over
+const NOTA_ESCALACAO_GOLEIRO_TROCADO = 1000000;   // ultimo recurso: goleiro na linha ou linha no gol
+
+function notaNaVaga(array $jogador, string $posicaoVaga): int
+{
+    $forca  = (int) $jogador['forca_geral'];
+    $rende  = forcaNaPosicao($forca, $jogador['posicao'], $posicaoVaga, $jogador['posicoes_secundarias'] ?? []);
+    $nota   = $rende * NOTA_ESCALACAO_ESCALA;
+    if ($jogador['posicao'] === $posicaoVaga) $nota += NOTA_ESCALACAO_NATURAL;
+    if ($rende < $forca)                      $nota -= NOTA_ESCALACAO_FORA;
+    if (($jogador['posicao'] === 'GOL') !== ($posicaoVaga === 'GOL')) $nota -= NOTA_ESCALACAO_GOLEIRO_TROCADO;
+    return $nota;
+}
+
 function montarEscalacaoAutomatica(array $jogadores, string $esquema): array
 {
     $vagas = ESQUEMAS[$esquema]['vagas'];
+    if (!$jogadores) {
+        return [];
+    }
 
-    // Ordena do mais forte para o mais fraco
-    usort($jogadores, fn($a, $b) => $b['forca_geral'] <=> $a['forca_geral']);
+    // Do mais forte para o mais fraco (e pelo id nos empates): a resposta sai
+    // sempre a mesma, venha a lista na ordem que vier
+    usort($jogadores, fn($a, $b) =>
+        ((int) $b['forca_geral'] <=> (int) $a['forca_geral']) ?: ((int) $a['id_jogador'] <=> (int) $b['id_jogador'])
+    );
 
-    $usados     = [];   // ids ja escalados
-    $escalacao  = [];
-
-    // Passa por cada vaga e pega o melhor jogador ainda livre que sirva nela
-    foreach ($vagas as $indice => $vaga) {
-        $escolhido = null;
-
-        /* 1a tentativa: sem nenhum desconto de over -- posicao natural OU
-           uma das posicoes secundarias do jogador (ver forcaNaPosicao). */
-        foreach ($jogadores as $jogador) {
-            if (in_array($jogador['id_jogador'], $usados, true)) continue;
-            $natural    = ($jogador['posicao'] === $vaga['pos']);
-            $secundaria = in_array($vaga['pos'], $jogador['posicoes_secundarias'] ?? [], true);
-            if (!$natural && !$secundaria) continue;
-            $escolhido = $jogador;
-            break;
-        }
-
-        // 2a tentativa: proxima posicao compativel da lista, em ordem
-        if ($escolhido === null) {
-            foreach (POSICOES_COMPATIVEIS[$vaga['pos']] as $posicaoAceita) {
-                if ($posicaoAceita === $vaga['pos']) continue;   // ja tentado acima
-                foreach ($jogadores as $jogador) {
-                    if (in_array($jogador['id_jogador'], $usados, true)) continue;
-                    if ($jogador['posicao'] !== $posicaoAceita) continue;
-                    $escolhido = $jogador;
-                    break 2;
-                }
-            }
-        }
-
-        // 3a tentativa: elenco curto -> pega qualquer jogador de linha livre
-        if ($escolhido === null) {
-            foreach ($jogadores as $jogador) {
-                if (in_array($jogador['id_jogador'], $usados, true)) continue;
-                if ($vaga['pos'] !== 'GOL' && $jogador['posicao'] === 'GOL') continue;
-                $escolhido = $jogador;
-                break;
-            }
-        }
-
-        if ($escolhido !== null) {
-            $usados[] = $escolhido['id_jogador'];
-            $escalacao[$indice] = $escolhido + ['vaga' => $vaga];
+    // custo = -nota (o metodo hungaro procura o MENOR custo total)
+    $custo = [];
+    foreach ($vagas as $v => $vaga) {
+        foreach ($jogadores as $j => $jogador) {
+            $custo[$v][$j] = -notaNaVaga($jogador, $vaga['pos']);
         }
     }
 
+    // O metodo precisa de linhas <= colunas: com elenco curto (menos de 11
+    // jogadores), as linhas passam a ser os jogadores e as colunas as vagas
+    $elencoCurto = count($jogadores) < count($vagas);
+    if ($elencoCurto) {
+        $transposta = [];
+        foreach ($custo as $v => $linha) foreach ($linha as $j => $c) $transposta[$j][$v] = $c;
+        $custo = $transposta;
+    }
+
+    $escalacao = [];
+    foreach (designacaoDeMenorCusto($custo) as $linha => $coluna) {
+        [$v, $j] = $elencoCurto ? [$coluna, $linha] : [$linha, $coluna];
+        // goleiro nunca vai para a linha: sem jogador de linha sobrando, a vaga fica livre
+        if ($jogadores[$j]['posicao'] === 'GOL' && $vagas[$v]['pos'] !== 'GOL') continue;
+        $escalacao[$v] = $jogadores[$j] + ['vaga' => $vagas[$v]];
+    }
+    ksort($escalacao);
     return $escalacao;
+}
+
+/**
+ * Metodo hungaro (problema da designacao): recebe uma matriz de custos com
+ * N linhas e M colunas (N <= M) e devolve [linha => coluna] ligando cada
+ * linha a uma coluna diferente, com a menor soma de custos possivel.
+ * Roda em O(N^2 * M): com 11 vagas, e instantaneo mesmo para centenas de cartas.
+ */
+function designacaoDeMenorCusto(array $custo): array
+{
+    $linhas  = array_keys($custo);
+    $colunas = array_keys(reset($custo));
+    $n = count($linhas);
+    $m = count($colunas);
+    $a = [];                                            // matriz 1-indexada, como no metodo
+    foreach ($linhas as $i => $l) foreach ($colunas as $j => $c) $a[$i + 1][$j + 1] = $custo[$l][$c];
+
+    $u = array_fill(0, $n + 1, 0);
+    $v = array_fill(0, $m + 1, 0);
+    $p = array_fill(0, $m + 1, 0);                      // p[coluna] = linha ligada a ela
+    $caminho = array_fill(0, $m + 1, 0);
+    for ($i = 1; $i <= $n; $i++) {
+        $p[0] = $i;
+        $j0 = 0;
+        $minimo = array_fill(0, $m + 1, PHP_INT_MAX);
+        $usada  = array_fill(0, $m + 1, false);
+        do {
+            $usada[$j0] = true;
+            $i0 = $p[$j0];
+            $delta = PHP_INT_MAX;
+            $j1 = 0;
+            for ($j = 1; $j <= $m; $j++) {
+                if ($usada[$j]) continue;
+                $atual = $a[$i0][$j] - $u[$i0] - $v[$j];
+                if ($atual < $minimo[$j]) { $minimo[$j] = $atual; $caminho[$j] = $j0; }
+                if ($minimo[$j] < $delta) { $delta = $minimo[$j]; $j1 = $j; }
+            }
+            for ($j = 0; $j <= $m; $j++) {
+                if ($usada[$j]) { $u[$p[$j]] += $delta; $v[$j] -= $delta; }
+                else            { $minimo[$j] -= $delta; }
+            }
+            $j0 = $j1;
+        } while ($p[$j0] !== 0);
+        do {
+            $j1 = $caminho[$j0];
+            $p[$j0] = $p[$j1];
+            $j0 = $j1;
+        } while ($j0 !== 0);
+    }
+
+    $resultado = [];
+    for ($j = 1; $j <= $m; $j++) {
+        if ($p[$j] !== 0) $resultado[$linhas[$p[$j] - 1]] = $colunas[$j - 1];
+    }
+    return $resultado;
 }
 
 /* ---------------------------------------------------------------------
    MELHOR ESQUEMA PARA UM ELENCO
-   Testa os cinco esquemas do jogo e devolve o que melhor encaixa no elenco.
+   Testa os seis esquemas do jogo e devolve o que melhor encaixa no elenco.
    Cada esquema ganha uma nota, a partir da escalacao automatica dele:
        media do over dos 11 titulares (ja com o desconto de quem joga fora
        de posicao)
@@ -547,7 +634,7 @@ function montarEscalacaoAutomatica(array $jogadores, string $esquema): array
      - 1,00 por titular que perde over por estar fora de posicao.
    As notas ficam bem proximas (os elencos sao equilibrados), entao todo
    esquema a menos de 0,2 da melhor nota entra no empate, e o desempate
-   segue a ordem dos esquemas mais comuns (4-3-3, 4-2-3-1, 4-4-2, 3-5-2,
+   segue a ordem dos esquemas mais comuns (4-3-3, 4-2-3-1, 4-4-2, 3-5-2, 3-4-3,
    5-3-2). Assim a defesa de 3 ou de 5 so vence quando encaixa de verdade.
    O ajuste tatico de cada esquema (ex.: o 5-3-2 da +8% de defesa) nao entra
    na conta: ele e uma escolha de estilo, nao de encaixe do elenco.
@@ -558,7 +645,7 @@ function montarEscalacaoAutomatica(array $jogadores, string $esquema): array
    --------------------------------------------------------------------- */
 function melhorEsquemaDoElenco(array $elenco): string
 {
-    $ordem = ['4-3-3', '4-2-3-1', '4-4-2', '3-5-2', '5-3-2'];
+    $ordem = ['4-3-3', '4-2-3-1', '4-4-2', '3-5-2', '3-4-3', '5-3-2'];
     $notas = [];
 
     /* Quem tem o mesmo over pode entrar em qualquer ordem na escalacao

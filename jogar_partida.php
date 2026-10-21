@@ -68,7 +68,8 @@ $adversario  = $candidatos[array_rand($candidatos)];
 /* ---- Guarda a escolha e segue para a tela de formacoes -------------- */
 $_SESSION['adversario_escolhido'] = (int) $adversario['id_time_real'];
 $_SESSION['tipo_partida']         = 'Competitiva';   // esta partida PAGA moedas
-unset($_SESSION['tatica_adversario']);               // sorteia tatica nova
+unset($_SESSION['tatica_adversario'],                // sorteia tatica nova
+      $_SESSION['jogo_campeonato']);                 // partida avulsa: nao vale pelo campeonato
 
 definirAviso('Msg14', 'ok');            // "Partida encontrada com sucesso"
 irPara('formacoes.php');

@@ -774,6 +774,83 @@ input[type=color] {
     padding: 46px 20px; border: 1px dashed var(--borda); border-radius: var(--canto);
 }
 .linha-botoes { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+
+/* ---- Campeonato do Meu Time (RF15) ----------------------------------
+   Faixa de resultado (fim do campeonato): parece um aviso, mas NAO usa a
+   classe .aviso, porque o js/geral.js esconde os avisos sozinho e este
+   resultado precisa continuar na tela. */
+.faixa-campeonato {
+    background: var(--fundo-caixa);
+    border: 1px solid var(--borda);
+    border-left: 3px solid var(--amarelo);
+    border-radius: var(--canto);
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    font-size: 15px;
+}
+.faixa-campeonato strong { color: var(--amarelo); }
+
+.proximo-jogo { text-align: center; }
+.proximo-jogo-rodada {
+    font-family: var(--fonte-titulo); font-size: 13px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--texto-fraco); margin-bottom: 18px;
+}
+.proximo-jogo-confronto {
+    display: flex; align-items: center; justify-content: center;
+    gap: 24px; flex-wrap: wrap; margin-bottom: 22px;
+}
+.proximo-jogo-time {
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    min-width: 170px;
+    font-family: var(--fonte-titulo); font-size: 18px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .8px;
+}
+.proximo-jogo-time img { width: 64px; height: 64px; object-fit: contain; }
+.proximo-jogo-x { font-size: 26px; color: #4a4f46; }
+
+/* Tabela de classificacao: numeros na fonte monoespacada (alinhados) e a
+   linha do clube do usuario marcada com o risco ambar da marca. Ela NAO
+   usa a classe .tabela, que no celular vira cartoes empilhados. */
+.classificacao-rolagem { overflow-x: auto; }
+.classificacao { width: 100%; border-collapse: collapse; font-size: 16px; }
+.classificacao th, .classificacao td {
+    padding: 10px 8px; text-align: center; white-space: nowrap;
+    border-bottom: 1px solid var(--borda);
+}
+.classificacao th {
+    font-family: var(--fonte-titulo); font-size: 12px; font-weight: 700;
+    letter-spacing: 1px; color: var(--texto-fraco);
+}
+.classificacao td { font-family: var(--fonte-numero); }
+.classificacao .col-time {
+    width: 100%; text-align: left;
+    font-family: var(--fonte-corpo); font-weight: 600;
+}
+.classificacao td.col-time img {
+    width: 24px; height: 24px; object-fit: contain;
+    vertical-align: middle; margin-right: 10px;
+}
+.classificacao .col-pontos { font-weight: 700; color: var(--texto); }
+.classificacao tr:last-child td { border-bottom: none; }
+.classificacao .zona-premio .col-pos { color: var(--amarelo); font-weight: 700; }
+.classificacao .linha-usuario td { background: var(--fundo-caixa2); }
+.classificacao .linha-usuario td:first-child { box-shadow: inset 3px 0 0 var(--azul); }
+.legenda-classificacao { margin: 14px 0 0; font-size: 12px; color: var(--texto-fraco); }
+
+.resultados-rodada { list-style: none; margin: 0; padding: 0; }
+.resultados-rodada li {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px;
+    padding: 10px 0; border-bottom: 1px solid var(--borda);
+}
+.resultados-rodada li:last-child { border-bottom: none; }
+.resultados-rodada .time-casa { text-align: right; }
+.resultados-rodada .placar-curto {
+    min-width: 64px; text-align: center;
+    font-family: var(--fonte-numero); font-weight: 700; color: var(--texto);
+}
+.resultados-rodada .jogo-usuario { color: var(--azul-claro); font-weight: 600; }
+
 .escudo-txt {
     display: inline-flex; align-items: center; justify-content: center;
     border-radius: 50%; background: var(--fundo-caixa2);
@@ -1179,4 +1256,16 @@ body.tela-auth .conteudo { position: relative; z-index: 1; }
     .filtro { padding: 6px 11px; font-size: 11px; }
 
     .selo-auth { margin-bottom: 14px; }
+
+    /* campeonato: a tabela continua tabela (sem gols pro/contra, que o
+       saldo ja resume) e o confronto fica mais compacto */
+    .classificacao { font-size: 14px; }
+    .classificacao th, .classificacao td { padding: 9px 5px; }
+    .classificacao .col-gols,
+    .classificacao .col-ed { display: none; }
+    .classificacao .col-time { white-space: normal; }
+    .classificacao td.col-time img { width: 20px; height: 20px; margin-right: 6px; }
+    .proximo-jogo-time { min-width: 0; font-size: 15px; }
+    .proximo-jogo-time img { width: 52px; height: 52px; }
+    .resultados-rodada li { font-size: 13px; gap: 8px; }
 }

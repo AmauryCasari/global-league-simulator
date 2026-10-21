@@ -37,7 +37,9 @@ $mandante  = $partida['mandante'];
 $visitante = $partida['visitante'];
 
 $tituloPagina  = 'Formações';
-$mostrarVoltar = $partida['modo'] === 'Meu Time' ? 'meu_time.php' : 'escalacao.php';
+$jogoCampeonato = $partida['tipo'] === 'Campeonato' ? ($_SESSION['jogo_campeonato'] ?? null) : null;
+$mostrarVoltar = $jogoCampeonato ? 'campeonato.php'
+               : ($partida['modo'] === 'Meu Time' ? 'meu_time.php' : 'escalacao.php');
 require __DIR__ . '/php/includes/cabecalho.php';
 
 /** Mostra a coluna de um time (escudo, nome, tatica, campo e titulares). */
@@ -83,9 +85,14 @@ function colunaDoTime(array $time): void
 
 <h1>Formações</h1>
 <p class="subtitulo">
-    <?= $partida['tipo'] === 'Amistoso'
-        ? 'Partida amistosa — este jogo não dá moedas.'
-        : 'Partida competitiva — você ganha moedas conforme o resultado.' ?>
+    <?php if ($partida['tipo'] === 'Amistoso'): ?>
+        Partida amistosa — este jogo não dá moedas.
+    <?php elseif ($jogoCampeonato): ?>
+        Campeonato — rodada <?= (int) $jogoCampeonato['rodada'] ?> de <?= (int) $jogoCampeonato['total_rodadas'] ?>:
+        a partida vale pontos na tabela e moedas conforme o resultado.
+    <?php else: ?>
+        Partida competitiva — você ganha moedas conforme o resultado.
+    <?php endif; ?>
 </p>
 
 <div class="caixa">

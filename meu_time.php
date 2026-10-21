@@ -1,7 +1,8 @@
 <?php
 /* =====================================================================
    TELA DO "MEU TIME" (Figura 25)
-   Painel do modo Meu Time, com os botoes "Jogar" e "Gerenciar Time".
+   Painel do modo Meu Time, com os botoes "Jogar", "Campeonato" (RF15)
+   e "Gerenciar Time".
    ===================================================================== */
 
 require_once __DIR__ . '/php/includes/protege.php';
@@ -71,6 +72,13 @@ require __DIR__ . '/php/includes/cabecalho.php';
             <span class="menu-linha-titulo">Jogar</span>
         </span>
     <?php endif; ?>
+
+    <a class="menu-linha" href="campeonato.php">
+        <span class="menu-linha-icone">
+            <img src="img/menu_campeonato.webp" alt="" width="64" height="64">
+        </span>
+        <span class="menu-linha-titulo">Campeonato</span>
+    </a>
 
     <a class="menu-linha" href="gerenciar_time.php">
         <span class="menu-linha-icone">

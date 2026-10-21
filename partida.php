@@ -3,6 +3,8 @@
    TELA DA PARTIDA (Figura 21) - RF5 Realizar Simulacao
    Mostra o placar final, a posse de bola e a lista de eventos
    (gols e cartoes com o minuto), alem do botao "Encerrar Jogo".
+   Partida de campeonato (RF15): tambem grava a rodada e mostra o atalho
+   para a tabela de classificacao.
    Msg5: "Simulação concluída com sucesso" / "Falha ao processar a simulação"
 
    COMO FUNCIONA:
@@ -16,6 +18,7 @@
 require_once __DIR__ . '/php/includes/protege.php';
 require_once __DIR__ . '/php/simulacao/motor.php';
 require_once __DIR__ . '/php/simulacao/preparar_partida.php';
+require_once __DIR__ . '/php/includes/campeonato.php';
 require_once __DIR__ . '/php/includes/campo.php';      // corLegivelNoFundoEscuro() e corDoNumeroNaCamisa()
 
 /* =================== 1) SIMULAR (recebe o POST) ====================== */
@@ -35,6 +38,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         irPara('modo.php');
     }
 
+    /* Partida de campeonato: o jogo da rodada foi guardado na sessao pela
+       tela do campeonato. Confere se ele e mesmo contra este adversario. */
+    $jogoCampeonato = null;
+    if ($partida['modo'] === 'Meu Time' && $partida['tipo'] === 'Campeonato') {
+        $jogoCampeonato = $_SESSION['jogo_campeonato'] ?? null;
+        if (!$jogoCampeonato
+            || (int) $jogoCampeonato['id_visitante'] !== (int) ($_SESSION['adversario_escolhido'] ?? 0)) {
+            definirAviso('Msg5', 'erro');
+            irPara('campeonato.php');
+        }
+    }
+
     try {
         // ---- Chama o motor de simulacao
         $resultado = simularPartida($partida['mandante'], $partida['visitante']);
@@ -48,16 +63,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $partida['mandante']['escudo'],
             $partida['visitante']['nome'],
             $partida['visitante']['escudo'],
-            $resultado
+            $resultado,
+            $jogoCampeonato
         );
     } catch (Throwable $e) {
         error_log('Falha na simulacao: ' . $e->getMessage());
         definirAviso('Msg5', 'erro');
-        irPara('modo.php');
+        irPara($jogoCampeonato !== null ? 'campeonato.php' : 'modo.php');
     }
 
     // Limpa o adversario para a proxima partida ser sorteada/escolhida de novo
-    unset($_SESSION['adversario_escolhido'], $_SESSION['tatica_adversario']);
+    unset($_SESSION['adversario_escolhido'], $_SESSION['tatica_adversario'], $_SESSION['jogo_campeonato']);
 
     definirAviso('Msg5', 'ok');             // "Simulação concluída com sucesso"
     irPara('partida.php?id=' . $salvo['id_partida']);
@@ -137,7 +153,14 @@ $posseV = (int) ($estatisticas['posse_visitante'] ?? 50);
      - Meu Time: a tela do clube, que ja tem o botao "Jogar";
      - Mundo:    a escolha de adversario, mantendo o time que ele escolheu
                  (o time escolhido continua na sessao depois da partida). */
-if ($partidaSalva['modo_jogo'] === 'Meu Time') {
+/* Partida de campeonato: rodada, situacao do campeonato e atalho para a tabela */
+$campeonatoDaPartida = $partidaSalva['tipo_partida'] === 'Campeonato'
+    ? campeonatoDaPartida((int) $partidaSalva['id_partida'])
+    : null;
+
+if ($campeonatoDaPartida) {
+    $jogarDeNovo = 'campeonato.php';
+} elseif ($partidaSalva['modo_jogo'] === 'Meu Time') {
     $jogarDeNovo = 'meu_time.php';
 } elseif (!empty($_SESSION['time_escolhido'])) {
     $jogarDeNovo = 'mundo_adversario.php';
@@ -194,6 +217,9 @@ function linhaEstatistica(string $rotulo, $valorM, $valorV, string $corM, string
 <h1>Resultado da partida</h1>
 <p class="subtitulo">
     <?= h($partidaSalva['modo_jogo']) ?> &middot; <?= h($partidaSalva['tipo_partida']) ?>
+    <?php if ($campeonatoDaPartida): ?>
+        &middot; Rodada <?= (int) $campeonatoDaPartida['rodada'] ?> de <?= (int) $campeonatoDaPartida['total_rodadas'] ?>
+    <?php endif; ?>
     &middot; <?= h(date('d/m/Y H:i', strtotime($partidaSalva['data_hora']))) ?>
 </p>
 
@@ -221,6 +247,21 @@ function linhaEstatistica(string $rotulo, $valorM, $valorV, string $corM, string
 <?php elseif ($partidaSalva['tipo_partida'] === 'Amistoso'): ?>
     <div class="aviso aviso-erro">
         Partida amistosa: amistosos não dão moedas virtuais.
+    </div>
+<?php endif; ?>
+
+<?php if ($campeonatoDaPartida && $campeonatoDaPartida['situacao'] === 'Finalizado'
+          && (int) $campeonatoDaPartida['rodada'] === (int) $campeonatoDaPartida['total_rodadas']): ?>
+    <div class="faixa-campeonato">
+        Fim do campeonato:
+        <?php if ((int) $campeonatoDaPartida['posicao_final'] === 1): ?>
+            <strong>seu time é o campeão!</strong>
+        <?php else: ?>
+            seu time terminou em <strong><?= (int) $campeonatoDaPartida['posicao_final'] ?>º lugar</strong>.
+        <?php endif; ?>
+        <?php if ((int) $campeonatoDaPartida['premio_moedas'] > 0): ?>
+            Prêmio: <strong><?= (int) $campeonatoDaPartida['premio_moedas'] ?> moedas</strong>.
+        <?php endif; ?>
     </div>
 <?php endif; ?>
 
@@ -278,7 +319,7 @@ function linhaEstatistica(string $rotulo, $valorM, $valorV, string $corM, string
 </div>
 
 <div class="linha-botoes">
-    <a class="botao" href="<?= h($jogarDeNovo) ?>">Jogar outra partida</a>
+    <a class="botao" href="<?= h($jogarDeNovo) ?>"><?= $campeonatoDaPartida ? 'Ver tabela do campeonato' : 'Jogar outra partida' ?></a>
     <a class="botao botao-cinza" href="historico.php">Ver histórico</a>
     <a class="botao botao-cinza" href="modo.php">Trocar de modo</a>
     <a class="botao botao-cinza" href="menu.php">Encerrar Jogo</a>
