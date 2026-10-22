@@ -95,6 +95,13 @@ function colunaDoTime(array $time): void
     <?php endif; ?>
 </p>
 
+<?php foreach ($partida['suspensoes'] ?? [] as $troca): ?>
+    <div class="aviso-fixo">
+        <strong><?= h($troca['saiu']) ?></strong> está suspenso: foi expulso na última partida e cumpre 1 jogo.
+        <strong><?= h($troca['entrou']) ?></strong> entra no lugar dele.
+    </div>
+<?php endforeach; ?>
+
 <div class="caixa">
     <div class="confronto">
         <?php colunaDoTime($mandante); ?>
@@ -102,6 +109,13 @@ function colunaDoTime(array $time): void
         <?php colunaDoTime($visitante); ?>
     </div>
 </div>
+
+<?php if ($partida['modo'] === 'Meu Time'): ?>
+    <!-- Meu Time: da para mexer na escalacao/tatica antes de jogar; depois de
+         salvar, o Gerenciar time volta para esta tela -->
+    <a class="botao botao-cinza botao-largo" href="gerenciar_time.php?partida=1"
+       style="margin-bottom:10px">Gerenciar time</a>
+<?php endif; ?>
 
 <form method="post" action="partida.php">
     <?php campoCsrf(); ?>

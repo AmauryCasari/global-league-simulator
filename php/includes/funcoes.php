@@ -252,6 +252,168 @@ function rotuloRaridade(string $raridade): string
     return ['Lendario' => 'Lendário', 'Epico' => 'Épico'][$raridade] ?? $raridade;
 }
 
+/**
+ * Selo da raridade que aparece no meio da carta: a imagem
+ * img/raridade_comum.webp, _raro, _epico ou _lendario. O nome da raridade
+ * vai no alt e no title (aparece ao parar o mouse em cima).
+ */
+function seloRaridade(string $raridade): string
+{
+    $rotulo = rotuloRaridade($raridade);
+    return '<img class="selo-raridade" src="img/raridade_' . h(strtolower($raridade)) . '.webp"'
+         . ' alt="' . h($rotulo) . '" title="' . h($rotulo) . '">';
+}
+
+/**
+ * Desenha a carta de um jogador (Minha Colecao e abertura de pacote), no
+ * estilo das cartas de jogo: na lateral, over, sigla da posicao e escudo do
+ * clube; no meio, o selo da raridade (que ja traz a silhueta do jogador);
+ * embaixo, o nome (e, na colecao, as posicoes secundarias).
+ * $carta: nome, posicao, raridade, forca_geral e, se tiver, escudo,
+ *         nome_time, quantidade_copias e posicoes_secundarias.
+ * $classeExtra: classe a mais na carta (ex.: "carta-virada").
+ * $dados: atributos data-* (ex.: ['posicao' => 'ATA'] vira data-posicao="ATA").
+ */
+function desenharCarta(array $carta, string $classeExtra = '', array $dados = [], string $rodape = ''): void
+{
+    $atributos = '';
+    foreach ($dados as $nome => $valor) {
+        $atributos .= ' data-' . h($nome) . '="' . h((string) $valor) . '"';
+    }
+    $copias = (int) ($carta['quantidade_copias'] ?? 1);
+    ?>
+    <div class="carta <?= h(classeRaridade($carta['raridade'])) ?> <?= h($classeExtra) ?>"<?= $atributos ?>>
+        <?php if ($copias > 1): ?>
+            <span class="copias" title="Cópias desta carta">x<?= $copias ?></span>
+        <?php endif; ?>
+        <div class="carta-topo">
+            <div class="carta-lado">
+                <div class="forca"><?= (int) $carta['forca_geral'] ?></div>
+                <div class="sigla"><?= h($carta['posicao']) ?></div>
+                <?php if (array_key_exists('escudo', $carta)): ?>
+                    <img class="carta-escudo" src="<?= h(caminhoEscudo($carta['escudo'])) ?>"
+                         alt="<?= h($carta['nome_time'] ?? '') ?>" title="<?= h($carta['nome_time'] ?? '') ?>"
+                         referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">
+                <?php endif; ?>
+            </div>
+            <div class="carta-arte"><?= seloRaridade($carta['raridade']) ?></div>
+        </div>
+        <div class="nome"><?= h($carta['nome']) ?></div>
+        <?php if (!empty($carta['posicoes_secundarias'])): ?>
+            <div class="pos-sec">tb. joga: <?= h(implode(' / ', $carta['posicoes_secundarias'])) ?></div>
+        <?php endif; ?>
+        <?= $rodape /* HTML ja pronto (ex.: botao Vender da colecao) */ ?>
+    </div>
+    <?php
+}
+
+/** Moedas que o usuario recebe ao vender UMA carta deste over (VALOR_VENDA, em config.php). */
+function valorDeVenda(int $over): int
+{
+    $valor = 0;
+    foreach (VALOR_VENDA as $minimo => $moedas) {
+        if ($over >= $minimo) {
+            $valor = $moedas;
+        }
+    }
+    return $valor;
+}
+
+/**
+ * Suspensao do modo Meu Time: quem levou cartao vermelho pelo time do usuario
+ * na ULTIMA partida do Meu Time fica de fora da proxima. Nao precisa de tabela:
+ * a expulsao ja esta nos eventos da partida (simulacoes_partidas), e quando a
+ * proxima partida e jogada ela vira a "ultima" e a suspensao acaba sozinha.
+ * Devolve [id_jogador => nome].
+ */
+function jogadoresSuspensos(int $idUsuario): array
+{
+    $busca = conectar()->prepare(
+        "SELECT eventos_partida FROM simulacoes_partidas
+         WHERE id_usuario = ? AND modo_jogo = 'Meu Time'
+         ORDER BY id_partida DESC LIMIT 1"
+    );
+    $busca->execute([$idUsuario]);
+    $eventos = json_decode((string) $busca->fetchColumn(), true) ?: [];
+
+    $suspensos = [];
+    $idsPorNome = null;
+    foreach ($eventos as $evento) {
+        // no Meu Time o usuario e sempre o mandante
+        if (($evento['tipo'] ?? '') !== 'vermelho' || ($evento['lado'] ?? '') !== 'mandante') {
+            continue;
+        }
+        $id = (int) ($evento['id_jogador'] ?? 0);
+        if ($id === 0) {
+            // partida antiga, de antes do evento guardar o id: acha pelo nome na colecao
+            if ($idsPorNome === null) {
+                $idsPorNome = array_column(jogadoresDaColecao($idUsuario), 'id_jogador', 'nome');
+            }
+            $id = (int) ($idsPorNome[$evento['jogador'] ?? ''] ?? 0);
+        }
+        if ($id > 0) {
+            $suspensos[$id] = $evento['jogador'];
+        }
+    }
+    return $suspensos;
+}
+
+/**
+ * Tira os suspensos da escalacao da partida: cada um da lugar ao melhor
+ * reserva da colecao para aquela vaga (quem rende mais naquela posicao).
+ * A escalacao salva do usuario nao muda -- a troca vale so para esta partida.
+ * Devolve [titulares, trocas]; trocas = lista de ['saiu' => nome, 'entrou' => nome].
+ */
+function trocarSuspensos(array $titulares, array $colecao, array $suspensos): array
+{
+    $trocas = [];
+    if (!$suspensos) {
+        return [$titulares, $trocas];
+    }
+    $usados = array_map('intval', array_column($titulares, 'id_jogador'));
+
+    foreach ($titulares as $indice => $titular) {
+        if (!isset($suspensos[(int) $titular['id_jogador']])) {
+            continue;
+        }
+        $vaga = $titular['vaga']['pos'] ?? $titular['posicao'];
+        $melhor = null;
+        $melhorForca = -1;
+        foreach ($colecao as $reserva) {
+            $id = (int) $reserva['id_jogador'];
+            if (in_array($id, $usados, true) || isset($suspensos[$id])) {
+                continue;
+            }
+            $forca = forcaNaPosicao((int) $reserva['forca_geral'], $reserva['posicao'], $vaga,
+                                    $reserva['posicoes_secundarias'] ?? []);
+            if ($forca > $melhorForca) {
+                $melhor = $reserva;
+                $melhorForca = $forca;
+            }
+        }
+        if ($melhor === null) {
+            continue;   // sem reserva (colecao so com os titulares): ele joga mesmo
+        }
+        $melhor['vaga'] = $titular['vaga'] ?? null;
+        $titulares[$indice] = $melhor;
+        $usados[] = (int) $melhor['id_jogador'];
+        $trocas[] = ['saiu' => $titular['nome'], 'entrou' => $melhor['nome']];
+    }
+    return [$titulares, $trocas];
+}
+
+/** Ids dos jogadores titulares da escalacao salva do modo Meu Time. */
+function titularesDoMeuTime(int $idUsuario): array
+{
+    $sql = conectar()->prepare(
+        "SELECT te.id_jogador FROM titulares_escalacao te
+         JOIN escalacoes e ON e.id_escalacao = te.id_escalacao
+         WHERE e.id_usuario = ? AND e.modo_jogo = 'Meu Time'"
+    );
+    $sql->execute([$idUsuario]);
+    return array_map('intval', $sql->fetchAll(PDO::FETCH_COLUMN));
+}
+
 /* ---------------------------------------------------------------------
    ESQUEMAS TATICOS
    Cada esquema define as 11 vagas (posicao + coordenadas x/y em % para
@@ -756,7 +918,7 @@ function jogadoresDaColecao(int $idUsuario): array
 {
     $sql = conectar()->prepare(
         'SELECT j.id_jogador, j.id_time_real, j.nome, j.posicao, j.raridade,
-                j.forca_geral, c.quantidade_copias, t.nome_time,
+                j.forca_geral, c.quantidade_copias, t.nome_time, t.escudo,
                 ' . SQL_POSICOES_SECUNDARIAS . '
          FROM colecao_usuario c
          JOIN jogadores j    ON j.id_jogador   = c.id_jogador

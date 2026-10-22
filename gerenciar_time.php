@@ -12,6 +12,18 @@ require_once __DIR__ . '/php/includes/protege.php';
 
 $_SESSION['modo_jogo'] = 'Meu Time';
 
+/* Veio do botao "Alterar time" da tela de formacoes (?partida=1): depois de
+   salvar, volta direto para a partida que estava para comecar. Trocar o
+   esquema/estilo recarrega a tela com ?esquema=..., e isso mantem o aviso;
+   entrar de novo pelo menu do Meu Time (sem esses parametros) desliga. */
+if (isset($_GET['partida'])) {
+    $_SESSION['alterar_antes_da_partida'] = true;
+} elseif ($_SERVER['REQUEST_METHOD'] === 'GET' && !isset($_GET['esquema'])) {
+    unset($_SESSION['alterar_antes_da_partida']);
+}
+$voltarParaPartida = !empty($_SESSION['alterar_antes_da_partida'])
+                  && !empty($_SESSION['adversario_escolhido']);
+
 $clube = timeDoUsuario(idUsuario());
 if (!$clube) {
     definirAviso('Msg13', 'erro');
@@ -75,6 +87,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         irPara('gerenciar_time.php?esquema=' . urlencode($esquema) . '&estilo=' . urlencode($estilo));
     }
 
+    $voltaParaTela = 'gerenciar_time.php?esquema=' . urlencode($esquema) . '&estilo=' . urlencode($estilo);
+
+    /* ---- "Escalar automaticamente" com o time ja escalado desse jeito:
+       nao muda nada, so avisa e continua na tela. */
+    if ($acao === 'auto' && $escalacaoSalva
+        && $escalacaoSalva['esquema_tatico'] === $esquema && $escalacaoSalva['estilo_jogo'] === $estilo
+        && array_map('intval', array_column($escalacaoSalva['titulares'], 'id_jogador')) === $idsTitulares) {
+        definirAvisoTexto('Seu time já está escalado com os melhores jogadores para o ' . $esquema . '.', 'ok');
+        irPara($voltaParaTela);
+    }
+
     // ---- Salva a tatica + os titulares
     salvarEscalacao(idUsuario(), 'Meu Time', $esquema, $estilo, $idsTitulares);
 
@@ -100,7 +123,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $atualiza = conectar()->prepare('UPDATE time_usuario SET nivel_forca = ? WHERE id_usuario = ?');
     $atualiza->execute([$forcaTime, idUsuario()]);
 
+    /* "Escalar automaticamente": fica na tela, mostrando o time escalado */
+    if ($acao === 'auto') {
+        definirAvisoTexto('Time escalado automaticamente com os melhores jogadores da coleção para o '
+                          . $esquema . '.', 'ok');
+        irPara($voltaParaTela);
+    }
+
     definirAviso('Msg3', 'ok');         // "Tática e escalação definidas com sucesso"
+    if ($voltarParaPartida) {
+        unset($_SESSION['alterar_antes_da_partida']);
+        irPara('formacoes.php');        // volta para a partida, ja com o time novo
+    }
     irPara('meu_time.php');
 }
 
@@ -115,12 +149,19 @@ if ($escalacaoSalva && $escalacaoSalva['esquema_tatico'] === $esquema) {
 }
 
 $tituloPagina  = 'Gerenciar time';
-$mostrarVoltar = 'meu_time.php';
+$mostrarVoltar = $voltarParaPartida ? 'formacoes.php' : 'meu_time.php';
 require __DIR__ . '/php/includes/cabecalho.php';
 ?>
 
 <h1>Gerenciar <?= h($clube['nome_time']) ?></h1>
 <p class="subtitulo">Clique em uma posição do campo para escolher o jogador daquela vaga.</p>
+
+<?php foreach (jogadoresSuspensos(idUsuario()) as $nomeSuspenso): ?>
+    <div class="aviso-fixo">
+        <strong><?= h($nomeSuspenso) ?></strong> está suspenso para a próxima partida (foi expulso na última).
+        Se ele estiver escalado, o melhor reserva entra no lugar dele só nesse jogo.
+    </div>
+<?php endforeach; ?>
 
 <?php if (count($colecao) < 11): ?>
     <div class="aviso aviso-erro">
@@ -191,7 +232,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
         </form>
 
         <div class="linha-botoes">
-            <a class="botao botao-cinza" href="meu_time.php">Voltar</a>
+            <a class="botao botao-cinza" href="<?= h($mostrarVoltar) ?>">Voltar</a>
             <a class="botao botao-cinza" href="loja.php">Comprar jogadores</a>
         </div>
     </div>

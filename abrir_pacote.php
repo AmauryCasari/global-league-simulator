@@ -26,13 +26,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
 <div class="caixa">
     <div class="grade-cartas" id="cartas-pacote">
         <?php foreach ($pacoteAberto['cartas'] as $i => $carta): ?>
-            <div class="carta <?= h(classeRaridade($carta['raridade'])) ?> carta-virada"
-                 data-indice="<?= (int) $i ?>">
-                <span class="selo"><?= h(rotuloRaridade($carta['raridade'])) ?></span>
-                <div class="forca"><?= (int) $carta['forca_geral'] ?></div>
-                <div class="nome"><?= h($carta['nome']) ?></div>
-                <div class="pos"><?= h($carta['posicao']) ?> — <?= h(nomePosicao($carta['posicao'])) ?></div>
-            </div>
+            <?php desenharCarta($carta, 'carta-virada', ['indice' => $i]); ?>
         <?php endforeach; ?>
     </div>
 
@@ -43,6 +37,6 @@ require __DIR__ . '/php/includes/cabecalho.php';
     </div>
 </div>
 
-<script src="js/abrir_pacote.js"></script>
+<script src="js/abrir_pacote.js?v=2"></script>
 
 <?php require __DIR__ . '/php/includes/rodape.php'; ?>

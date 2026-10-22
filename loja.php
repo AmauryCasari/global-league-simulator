@@ -1,8 +1,9 @@
 <?php
 /* =====================================================================
    TELA DA LOJA (Figura 23) - RF6 Visualizar Loja e RF7 Comprar Pacote
-   Cada pacote mostra: Nome, Custo em moedas, Raridade dos jogadores e
-   Quantidade de jogadores por pacote. O saldo do usuario fica no topo.
+   Cada pacote mostra: Nome, Custo em moedas e a Quantidade de jogadores
+   por pacote. Na confirmacao aparece a lista de quem pode vir, com a
+   chance de cada faixa de over. O saldo do usuario fica no topo.
 
    Fluxo do RF7: selecao do pacote -> confirmacao -> debito automatico.
    Msg6: "Vitrine de pacotes da loja exibida em tela" / "Loja indisponível no momento"
@@ -33,17 +34,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         irPara('loja.php');
     }
 
-    // ---- Cartas que podem sair deste pacote
+    // ---- Cartas que podem sair deste pacote (com o clube, para o escudo na abertura)
     $buscaCartas = $banco->prepare(
-        'SELECT j.id_jogador, j.nome, j.posicao, j.raridade, j.forca_geral
+        'SELECT j.id_jogador, j.nome, j.posicao, j.raridade, j.forca_geral, t.nome_time, t.escudo
          FROM pacotes_jogadores pj
-         JOIN jogadores j ON j.id_jogador = pj.id_jogador
+         JOIN jogadores j   ON j.id_jogador = pj.id_jogador
+         JOIN times_reais t ON t.id_time_real = j.id_time_real
          WHERE pj.id_pacote = ?'
     );
     $buscaCartas->execute([$idPacote]);
     $cartasPossiveis = $buscaCartas->fetchAll();
 
-    if (empty($cartasPossiveis)) {
+    $bilhetes = bilhetesDoPacote($pacote['nome_pacote']);
+    if (empty(chancesDoPacote($cartasPossiveis, $bilhetes))) {
         definirAviso('Msg6', 'erro');
         irPara('loja.php');
     }
@@ -69,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         // ---- Sorteia as cartas do pacote
-        $ganhas = sortearCartasDoPacote($cartasPossiveis, (int) $pacote['quantidade_jogadores']);
+        $ganhas = sortearCartasDoPacote($cartasPossiveis, (int) $pacote['quantidade_jogadores'], $bilhetes);
 
         // ---- Guarda na colecao (soma copia se o usuario ja tiver a carta)
         $procura = $banco->prepare(
@@ -116,26 +119,98 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     irPara('abrir_pacote.php');
 }
 
-/**
- * Sorteia as cartas de um pacote.
- * Cartas mais raras tem menos "bilhetes" na rifa, entao saem menos.
- * Pode repetir carta -- ai o usuario ganha uma copia extra.
- */
-function sortearCartasDoPacote(array $cartasPossiveis, int $quantidade): array
+/** Faixa do over: 0 = 75 a 79, 1 = 80 a 84, 2 = 85 a 89, 3 = 90 ou mais; null = abaixo de 75. */
+function faixaDoOver(int $over): ?int
 {
-    $pesoPorRaridade = ['Comum' => 40, 'Raro' => 26, 'Epico' => 12, 'Lendario' => 4];
+    $faixa = null;
+    foreach (FAIXAS_OVER as $indice => $inicio) {
+        if ($over >= $inicio) {
+            $faixa = $indice;
+        }
+    }
+    return $faixa;
+}
 
-    $roleta = [];
-    foreach ($cartasPossiveis as $indice => $carta) {
-        $peso = $pesoPorRaridade[$carta['raridade']] ?? 10;
-        for ($i = 0; $i < $peso; $i++) {
-            $roleta[] = $indice;
+/** Texto da faixa: "75 a 79", ..., "90 ou mais". */
+function rotuloDaFaixa(int $faixa): string
+{
+    $inicio = FAIXAS_OVER[$faixa];
+    return isset(FAIXAS_OVER[$faixa + 1])
+        ? $inicio . ' a ' . (FAIXAS_OVER[$faixa + 1] - 1)
+        : $inicio . ' ou mais';
+}
+
+/** Bilhetes de um jogador em cada faixa, para este pacote (config.php). */
+function bilhetesDoPacote(string $nomePacote): array
+{
+    return BILHETES_PACOTE[$nomePacote] ?? BILHETES_PACOTE['padrao'];
+}
+
+/** Quantos bilhetes a carta tem no sorteio (0 = nao sai). */
+function bilhetesDaCarta(array $carta, array $bilhetes): int
+{
+    $faixa = faixaDoOver((int) $carta['forca_geral']);
+    return $faixa === null ? 0 : (int) ($bilhetes[$faixa] ?? 0);
+}
+
+/**
+ * Chance (em %) de uma carta do pacote cair em cada faixa de over:
+ * bilhetes da faixa / bilhetes do pacote inteiro. So aparecem as faixas
+ * que podem sair. E o que a tela de confirmacao mostra.
+ */
+function chancesDoPacote(array $cartasPossiveis, array $bilhetes): array
+{
+    $porFaixa = [];
+    $total = 0;
+    foreach ($cartasPossiveis as $carta) {
+        $b = bilhetesDaCarta($carta, $bilhetes);
+        if ($b > 0) {
+            $faixa = faixaDoOver((int) $carta['forca_geral']);
+            $porFaixa[$faixa] = ($porFaixa[$faixa] ?? 0) + $b;
+            $total += $b;
+        }
+    }
+    ksort($porFaixa);
+
+    $chances = [];
+    foreach ($porFaixa as $faixa => $b) {
+        $chances[$faixa] = $b / $total * 100;
+    }
+    return $chances;
+}
+
+/**
+ * Sorteia as cartas de um pacote, como uma rifa: cada jogador tem os
+ * bilhetes da faixa do over dele, e sai quem tiver o bilhete puxado.
+ * O sorteado sai da rifa, entao o mesmo jogador nao vem duas vezes no
+ * mesmo pacote (so se o pacote tiver mais cartas que jogadores possiveis).
+ * Copia repetida entre pacotes diferentes continua valendo.
+ */
+function sortearCartasDoPacote(array $cartasPossiveis, int $quantidade, array $bilhetes): array
+{
+    $rifa = [];
+    foreach ($cartasPossiveis as $carta) {
+        $b = bilhetesDaCarta($carta, $bilhetes);
+        if ($b > 0) {
+            $rifa[] = ['carta' => $carta, 'bilhetes' => $b];
         }
     }
 
+    $restantes = $rifa;
     $sorteadas = [];
-    for ($i = 0; $i < $quantidade; $i++) {
-        $sorteadas[] = $cartasPossiveis[$roleta[array_rand($roleta)]];
+    for ($i = 0; $i < $quantidade && $rifa; $i++) {
+        if (!$restantes) {
+            $restantes = $rifa;
+        }
+        $bilhete = random_int(1, array_sum(array_column($restantes, 'bilhetes')));
+        foreach ($restantes as $chave => $item) {
+            $bilhete -= $item['bilhetes'];
+            if ($bilhete <= 0) {
+                $sorteadas[] = $item['carta'];
+                unset($restantes[$chave]);
+                break;
+            }
+        }
     }
 
     return $sorteadas;
@@ -145,7 +220,7 @@ function sortearCartasDoPacote(array $cartasPossiveis, int $quantidade): array
 try {
     $pacotes = $banco->query(
         'SELECT id_pacote, nome_pacote, custo_moedas, raridade_contida, quantidade_jogadores
-         FROM pacotes_loja ORDER BY custo_moedas'
+         FROM pacotes_loja ORDER BY custo_moedas, id_pacote'
     )->fetchAll();
 } catch (PDOException $e) {
     $pacotes = [];
@@ -160,10 +235,42 @@ foreach ($pacotes as $p) {
     if ((int) $p['id_pacote'] === $idConfirmar) { $pacoteConfirm = $p; break; }
 }
 
+/* Tela do pacote (aberta pelo "Comprar" ou pelo "Ver pacote", mesmo sem
+   moedas): a chance de cada faixa de over, calculada na hora, e a lista dos
+   jogadores que podem vir, separados por faixa (do over mais alto ao mais baixo). */
+$chancesConfirm = [];
+$jogadoresPorFaixa = [];
+if ($pacoteConfirm) {
+    $buscaCartas = $banco->prepare(
+        'SELECT j.nome, j.posicao, j.raridade, j.forca_geral, t.nome_time, t.escudo
+         FROM pacotes_jogadores pj
+         JOIN jogadores j   ON j.id_jogador = pj.id_jogador
+         JOIN times_reais t ON t.id_time_real = j.id_time_real
+         WHERE pj.id_pacote = ?
+         ORDER BY j.forca_geral DESC, j.nome'
+    );
+    $buscaCartas->execute([(int) $pacoteConfirm['id_pacote']]);
+    $cartasDoPacote = $buscaCartas->fetchAll();
+    $bilhetesConfirm = bilhetesDoPacote($pacoteConfirm['nome_pacote']);
+    $chancesConfirm = chancesDoPacote($cartasDoPacote, $bilhetesConfirm);
+    foreach ($cartasDoPacote as $carta) {
+        if (bilhetesDaCarta($carta, $bilhetesConfirm) > 0) {
+            $jogadoresPorFaixa[faixaDoOver((int) $carta['forca_geral'])][] = $carta;
+        }
+    }
+    krsort($jogadoresPorFaixa);
+}
+
+/** 12.345 -> "12,3%" (abaixo de 0,1% aparece como "< 0,1%") */
+function formatarPorcentagem(float $valor): string
+{
+    return $valor < 0.1 ? '< 0,1%' : number_format($valor, 1, ',', '') . '%';
+}
+
 /**
  * Imagem do pacote: a foto em img/pacote_N.webp, se existir; senao o icone
  * antigo em img/pacote_N.svg; senao nada (a tela mostra um icone padrao).
- * O N e o id do pacote (1 a 5, na ordem do database.sql).
+ * O N e o id do pacote (1 a 9, na ordem do database.sql).
  */
 function imagemDoPacote(int $idPacote): ?string
 {
@@ -192,30 +299,37 @@ require __DIR__ . '/php/includes/cabecalho.php';
 
     <p class="subtitulo subtitulo-grande">Ganhe moedas no modo <a href="meu_time.php">Meu Time</a>.</p>
 
-    <?php if ($pacoteConfirm): ?>
-        <!-- ---------- Passo 2 do RF7: confirmacao da compra ---------- -->
+    <?php if ($pacoteConfirm):
+        $custo = (int) $pacoteConfirm['custo_moedas'];
+        $temSaldo = $saldo >= $custo;
+    ?>
+        <!-- ---------- Passo 2 do RF7: conteudo do pacote e confirmacao da compra ---------- -->
         <div class="caixa" style="border-color:var(--azul)">
-            <h2>Confirmar compra</h2>
+            <h2><?= $temSaldo ? 'Confirmar compra' : 'Conteúdo do pacote' ?></h2>
             <?php $iconeConfirmar = imagemDoPacote((int) $pacoteConfirm['id_pacote']); ?>
             <div class="confirmar-pacote">
                 <?php if ($iconeConfirmar): ?>
                     <img class="pacote-imagem-confirmar" src="<?= h($iconeConfirmar) ?>" alt="">
                 <?php endif; ?>
                 <div>
-                    <p>
-                        Você está comprando o pacote <strong><?= h($pacoteConfirm['nome_pacote']) ?></strong>
-                        por <strong style="color:var(--amarelo)"><?= (int) $pacoteConfirm['custo_moedas'] ?> moedas</strong>.
+                    <p class="texto-compra">
+                        <?php if ($temSaldo): ?>
+                            Você está comprando o pacote <strong><?= h($pacoteConfirm['nome_pacote']) ?></strong>
+                            por <strong style="color:var(--amarelo)"><?= $custo ?> moedas</strong>.
+                        <?php else: ?>
+                            O pacote <strong><?= h($pacoteConfirm['nome_pacote']) ?></strong>
+                            custa <strong style="color:var(--amarelo)"><?= $custo ?> moedas</strong>.
+                        <?php endif; ?>
                     </p>
-                    <p class="subtitulo">
-                        Ele contém <?= (int) $pacoteConfirm['quantidade_jogadores'] ?> jogador(es)
-                        da raridade: <?= h($pacoteConfirm['raridade_contida']) ?>.<br>
-                        Saldo atual: <?= $saldo ?> moedas &rarr;
-                        saldo depois: <?= $saldo - (int) $pacoteConfirm['custo_moedas'] ?> moedas.
-                    </p>
+                    <?php if (!$temSaldo): ?>
+                        <p class="subtitulo">
+                            Você tem <?= $saldo ?> moedas: faltam <?= $custo - $saldo ?> para comprar.
+                        </p>
+                    <?php endif; ?>
                 </div>
             </div>
 
-            <?php if ($saldo < (int) $pacoteConfirm['custo_moedas']): ?>
+            <?php if (!$temSaldo): ?>
                 <div class="aviso aviso-erro"><?= h(msg('Msg7', 'erro')) ?></div>
                 <a class="botao botao-cinza" href="loja.php">Voltar para a loja</a>
             <?php else: ?>
@@ -226,6 +340,29 @@ require __DIR__ . '/php/includes/cabecalho.php';
                     <a class="botao botao-cinza" href="loja.php">Cancelar</a>
                 </form>
             <?php endif; ?>
+
+            <!-- Quem pode vir neste pacote, por faixa de over -->
+            <div class="conteudo-pacote">
+                <h3>Jogadores que podem vir</h3>
+                <?php foreach ($jogadoresPorFaixa as $faixa => $jogadores): ?>
+                    <div class="faixa-pacote">
+                        Over <?= h(rotuloDaFaixa($faixa)) ?>
+                        <span><?= count($jogadores) ?> jogador(es) &middot;
+                            <strong><?= h(formatarPorcentagem($chancesConfirm[$faixa] ?? 0)) ?></strong> por carta</span>
+                    </div>
+                    <ul class="lista-pacote">
+                        <?php foreach ($jogadores as $j): ?>
+                            <li class="<?= h(classeRaridade($j['raridade'])) ?>">
+                                <img src="<?= h(caminhoEscudo($j['escudo'])) ?>" alt="" title="<?= h($j['nome_time']) ?>"
+                                     referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">
+                                <span class="forca"><?= (int) $j['forca_geral'] ?></span>
+                                <span class="lp-nome"><?= h($j['nome']) ?></span>
+                                <span class="lp-pos"><?= h($j['posicao']) ?></span>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endforeach; ?>
+            </div>
         </div>
     <?php endif; ?>
 
@@ -243,14 +380,14 @@ require __DIR__ . '/php/includes/cabecalho.php';
                 <?php endif; ?>
 
                 <div class="nome-pacote"><?= h($p['nome_pacote']) ?></div>
-                <div class="info">Raridade: <?= h($p['raridade_contida']) ?></div>
                 <div class="info"><?= (int) $p['quantidade_jogadores'] ?> jogadores por pacote</div>
                 <div class="custo"><?= (int) $p['custo_moedas'] ?> moedas</div>
 
                 <?php if ($podeComprar): ?>
                     <a class="botao" href="loja.php?confirmar=<?= (int) $p['id_pacote'] ?>">Comprar</a>
                 <?php else: ?>
-                    <span class="botao botao-desativado">Saldo insuficiente</span>
+                    <!-- sem moedas o usuario ainda pode ver o que vem no pacote -->
+                    <a class="botao botao-cinza" href="loja.php?confirmar=<?= (int) $p['id_pacote'] ?>">Ver pacote</a>
                 <?php endif; ?>
             </div>
         <?php endforeach; ?>

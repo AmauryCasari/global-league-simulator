@@ -9,7 +9,7 @@ const estilo = document.createElement('style');
 estilo.textContent =
     '.carta-virada > *          { visibility: hidden; }' +
     '.carta-virada              { cursor: pointer; background: var(--fundo-caixa2);' +
-    '                             border-top-color: var(--azul) !important; position: relative; }' +
+    '                             border-color: var(--azul) !important;   position: relative; }' +
     '.carta-virada::after       { content: "?"; visibility: visible; position: absolute;' +
     '                             inset: 0; display: flex; align-items: center;' +
     '                             justify-content: center; font-size: 40px;' +

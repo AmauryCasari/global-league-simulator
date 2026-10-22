@@ -41,7 +41,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
                           vertical-align:-2px;background:<?= h($clube['cor_principal']) ?>"></span>
         </p>
     </div>
-    <a class="botao botao-cinza" style="margin-left:auto" href="criar_time.php">Editar identidade</a>
+    <a class="botao botao-cinza" style="margin-left:auto" href="criar_time.php">Editar clube</a>
 </div>
 
 <?php if (!$escalacaoOk): ?>

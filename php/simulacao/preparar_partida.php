@@ -122,6 +122,14 @@ function prepararTimesDaPartida(): ?array
             return null;   // escalacao incompleta -> quem chamou mostra a Msg3 de erro
         }
 
+        /* Suspensao: quem foi expulso na ultima partida do Meu Time nao
+           joga esta; o melhor reserva entra no lugar (so nesta partida). */
+        [$titularesDaPartida, $trocasSuspensao] = trocarSuspensos(
+            anexarVagas($escalacaoSalva['titulares'], $escalacaoSalva['esquema_tatico']),
+            jogadoresDaColecao(idUsuario()),
+            jogadoresSuspensos(idUsuario())
+        );
+
         $mandante = [
             'nome'      => $clube['nome_time'],
             'escudo'    => $clube['escudo'],
@@ -132,14 +140,12 @@ function prepararTimesDaPartida(): ?array
             /* A escalacao vem do banco na ordem das vagas, mas sem dizer
                qual vaga e qual. anexarVagas() faz essa ligacao, senao o
                motor nao teria como saber quem esta fora de posicao. */
-            'titulares' => anexarVagas(
-                $escalacaoSalva['titulares'],
-                $escalacaoSalva['esquema_tatico']
-            ),
+            'titulares' => $titularesDaPartida,
         ];
 
         return ['modo' => 'Meu Time', 'tipo' => $tipo,
-                'mandante' => $mandante, 'visitante' => $visitante];
+                'mandante' => $mandante, 'visitante' => $visitante,
+                'suspensoes' => $trocasSuspensao];
     }
 
     return null;

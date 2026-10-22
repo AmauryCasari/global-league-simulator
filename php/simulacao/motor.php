@@ -253,6 +253,7 @@ function simularPartida(array $timeA, array $timeB): array
                 'minuto'    => sortearMinuto($minutosUsados),
                 'tipo'      => 'vermelho',
                 'jogador'   => $expulso['nome'],
+                'id_jogador'=> (int) ($expulso['id_jogador'] ?? 0),   // usado na suspensao do Meu Time
                 'lado'      => $ehMandante ? 'mandante' : 'visitante',
                 'nome_time' => $time['nome'],
             ];

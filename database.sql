@@ -1134,48 +1134,60 @@ SET t.nivel_forca = (
 -- =====================================================================
 -- LOJA: pacotes (Figura 23 do TCC)
 -- =====================================================================
+-- Cada pacote sorteia jogadores de CLUBES das ligas (selecao e o elenco
+-- inicial nao saem em pacote), com over 75 ou mais (80 ou mais na Copa do
+-- Mundo). A chance de cada jogador sair depende da faixa do over dele
+-- (75-79, 80-84, 85-89, 90+) e fica em php/includes/config.php
+-- (BILHETES_PACOTE); a tela da loja mostra a chance de cada faixa.
 INSERT INTO pacotes_loja (id_pacote, nome_pacote, custo_moedas, raridade_contida, quantidade_jogadores) VALUES
-(1, 'Brasileirão',      20, 'Comum e Raro',   3),
-(2, 'Libertadores',     30, 'Raro',           3),
-(3, 'Premier League',   40, 'Raro e Épico',   4),
-(4, 'Champions League', 50, 'Épico',          4),
-(5, 'Copa do Mundo',    70, 'Lendário',       5);
+(1, 'Brasileirão',      20, 'Over 75+', 3),
+(2, 'Libertadores',     30, 'Over 75+', 3),
+(3, 'Premier League',   40, 'Over 75+', 3),
+(4, 'Champions League', 50, 'Over 75+', 3),
+(5, 'Copa do Mundo',    70, 'Over 80+', 3),
+(6, 'LaLiga',           40, 'Over 75+', 3),
+(7, 'Serie A',          40, 'Over 75+', 3),
+(8, 'Bundesliga',       40, 'Over 75+', 3),
+(9, 'Ligue 1',          40, 'Over 75+', 3);
 
 -- Vincula quais cartas podem sair de cada pacote.
--- Usamos INSERT ... SELECT para nao precisar digitar centenas de linhas.
+-- Usamos INSERT ... SELECT para nao precisar digitar centenas de linhas, e
+-- por liga: time novo de uma liga ja entra nos pacotes dela.
 
--- Pacote 1 (Brasileirão): jogadores brasileiros Comuns e Raros
+-- Pacotes de liga (Brasileirão, Premier League, LaLiga, Serie A, Bundesliga,
+-- Ligue 1): o pacote tem o mesmo nome da liga e traz os clubes dela.
 INSERT INTO pacotes_jogadores (id_pacote, id_jogador)
-SELECT 1, j.id_jogador
-FROM jogadores j
-JOIN times_reais t ON t.id_time_real = j.id_time_real
-WHERE t.tipo = 'Clube' AND t.pais_origem = 'Brasil' AND j.raridade IN ('Comum', 'Raro');
+SELECT p.id_pacote, j.id_jogador
+FROM pacotes_loja p
+JOIN ligas l       ON l.nome_liga = p.nome_pacote
+JOIN times_reais t ON t.id_liga = l.id_liga AND t.tipo = 'Clube'
+JOIN jogadores j   ON j.id_time_real = t.id_time_real
+WHERE j.forca_geral >= 75;
 
--- Pacote 2 (Libertadores): jogadores brasileiros Raros e Epicos
+-- Libertadores: clubes sul-americanos (hoje, os do Brasileirão)
 INSERT INTO pacotes_jogadores (id_pacote, id_jogador)
 SELECT 2, j.id_jogador
 FROM jogadores j
-JOIN times_reais t ON t.id_time_real = j.id_time_real
-WHERE t.tipo = 'Clube' AND t.pais_origem = 'Brasil' AND j.raridade IN ('Raro', 'Epico');
+JOIN times_reais t ON t.id_time_real = j.id_time_real AND t.tipo = 'Clube'
+JOIN ligas l       ON l.id_liga = t.id_liga
+WHERE l.nome_liga = 'Brasileirão' AND j.forca_geral >= 75;
 
--- Pacote 3 (Premier League): jogadores europeus Raros e Epicos
+-- Champions League: clubes das ligas europeias
 INSERT INTO pacotes_jogadores (id_pacote, id_jogador)
-SELECT 3, j.id_jogador
+SELECT 4, j.id_jogador
 FROM jogadores j
-JOIN times_reais t ON t.id_time_real = j.id_time_real
-WHERE t.tipo = 'Clube' AND t.pais_origem IN ('Itália', 'Espanha') AND j.raridade IN ('Raro', 'Epico');
+JOIN times_reais t ON t.id_time_real = j.id_time_real AND t.tipo = 'Clube'
+JOIN ligas l       ON l.id_liga = t.id_liga
+WHERE l.nome_liga IN ('Premier League', 'LaLiga', 'Serie A', 'Bundesliga', 'Ligue 1')
+  AND j.forca_geral >= 75;
 
--- Pacote 4 (Champions League): qualquer jogador Epico de clube
+-- Copa do Mundo: clubes de todas as ligas, so over 80 ou mais
 INSERT INTO pacotes_jogadores (id_pacote, id_jogador)
-SELECT 4, j.id_jogador FROM jogadores j
-JOIN times_reais t ON t.id_time_real = j.id_time_real
-WHERE t.tipo = 'Clube' AND j.raridade = 'Epico';
-
--- Pacote 5 (Copa do Mundo): Lendarios + os Epicos mais fortes (>= 83), de clubes
-INSERT INTO pacotes_jogadores (id_pacote, id_jogador)
-SELECT 5, j.id_jogador FROM jogadores j
-JOIN times_reais t ON t.id_time_real = j.id_time_real
-WHERE t.tipo = 'Clube' AND j.forca_geral >= 83;
+SELECT 5, j.id_jogador
+FROM jogadores j
+JOIN times_reais t ON t.id_time_real = j.id_time_real AND t.tipo = 'Clube'
+JOIN ligas l       ON l.id_liga = t.id_liga
+WHERE j.forca_geral >= 80;
 
 -- =====================================================================
 -- USUARIO ADMIN (conta de teste local; a senha esta so como hash)

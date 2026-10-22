@@ -26,6 +26,39 @@ define('MOEDAS_DERROTA',  5);
 /* Saldo inicial de moedas de um usuario novo */
 define('MOEDAS_INICIAIS', 100);
 
+/* Pacotes da loja (RF7). Cada carta e sorteada entre os jogadores que
+   podem sair no pacote (tabela pacotes_jogadores: clubes da liga do pacote,
+   over 75 ou mais). Cada jogador entra no sorteio com um numero de
+   "bilhetes" que depende da faixa do over dele -- mais bilhetes, mais
+   chance. Na mesma abertura o jogador nao se repete.
+   FAIXAS_OVER: onde comeca cada faixa (75-79, 80-84, 85-89, 90+).
+   BILHETES_PACOTE: bilhetes de UM jogador em cada faixa, na mesma ordem.
+   Pacote que nao aparece na lista usa o 'padrao' (pacotes de liga). */
+define('FAIXAS_OVER', [75, 80, 85, 90]);
+define('BILHETES_PACOTE', [
+    'padrao'           => [8, 4, 2, 1],
+    'Libertadores'     => [4, 8, 4, 2],
+    'Champions League' => [2, 4, 4, 4],
+    'Copa do Mundo'    => [0, 2, 3, 4],
+]);
+
+/* Venda de jogadores da colecao: quantas moedas o usuario recebe por UMA
+   carta, pelo over dele (a chave e o over minimo de cada faixa). Os valores
+   ficam bem abaixo do preco dos pacotes (20 a 70 moedas por 3 cartas), para
+   que comprar e vender nunca de lucro. */
+define('VALOR_VENDA', [
+    0  => 2,    // abaixo de 75 (elenco inicial)
+    75 => 4,    // 75 a 79
+    80 => 8,    // 80 a 84
+    85 => 15,   // 85 a 89
+    90 => 30,   // 90 ou mais
+]);
+
+/* A colecao nunca fica com menos jogadores DIFERENTES do que isto: com 16
+   da para escalar 11 titulares e ter reservas. Vender copia repetida
+   continua liberado, porque nao tira o jogador da colecao. */
+define('MINIMO_JOGADORES_COLECAO', 16);
+
 /* Campeonato do modo Meu Time (RF15): o clube do usuario e mais
    CAMPEONATO_RIVAIS clubes, todos contra todos (7 rivais = 7 rodadas).
    Os rivais sao sorteados entre os CAMPEONATO_CANDIDATOS clubes com a

@@ -275,14 +275,22 @@ require __DIR__ . '/php/includes/cabecalho.php';
                 [$nomeV, $escudoV]            = ladoDoJogo($jogo, 'visitante', $clube);
             ?>
                 <li class="<?= $usuarioM ? 'jogo-usuario' : '' ?>">
-                    <span class="time-casa"><?= h($nomeM) ?></span>
+                    <span class="time-casa">
+                        <span><?= h($nomeM) ?></span>
+                        <img src="<?= h(caminhoEscudo($escudoM)) ?>" alt="" referrerpolicy="no-referrer"
+                             onerror="this.style.visibility='hidden'">
+                    </span>
                     <?php if ($jogo['id_partida']): ?>
                         <a class="placar-curto" href="partida.php?id=<?= (int) $jogo['id_partida'] ?>"
                            title="Ver a partida"><?= (int) $jogo['gols_mandante'] ?> × <?= (int) $jogo['gols_visitante'] ?></a>
                     <?php else: ?>
                         <span class="placar-curto"><?= (int) $jogo['gols_mandante'] ?> × <?= (int) $jogo['gols_visitante'] ?></span>
                     <?php endif; ?>
-                    <span class="time-fora"><?= h($nomeV) ?></span>
+                    <span class="time-fora">
+                        <img src="<?= h(caminhoEscudo($escudoV)) ?>" alt="" referrerpolicy="no-referrer"
+                             onerror="this.style.visibility='hidden'">
+                        <span><?= h($nomeV) ?></span>
+                    </span>
                 </li>
             <?php endforeach; ?>
         </ul>
