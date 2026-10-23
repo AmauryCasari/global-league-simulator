@@ -1004,6 +1004,12 @@ svg.liga-icone { width: 34px; color: var(--azul); }
     text-transform: uppercase; letter-spacing: .5px;
 }
 .cartao-time-pais { color: var(--texto-fraco); font-size: 13px; margin: 2px 0 14px; }
+/* Lado a lado (seu time x adversario): o nome sempre ocupa duas linhas, centralizado,
+   para um nome comprido (ex.: Red Bull Bragantino) nao desalinhar os dois cartoes */
+.confronto-cartoes .cartao-time-nome {
+    min-height: 2.5em; line-height: 1.25;
+    display: flex; align-items: center; justify-content: center;
+}
 
 .estrelas { position: relative; display: inline-block; color: var(--amarelo); }
 .estrelas-vazias, .estrelas-cheias { display: flex; gap: 3px; }
