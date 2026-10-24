@@ -7,7 +7,7 @@
    1) O time e dividido em tres setores, e cada setor tem uma media de
       forca calculada a partir dos 11 titulares:
          - DEFESA .. GOL, LD, LE, ZAG   (o goleiro pesa um pouco mais)
-         - MEIO ... VOL, MC, MAT
+         - MEIO ... VOL, MC, MAT, ME, MD
          - ATAQUE . PD, PE, ATA
 
    2) O esquema tatico e o estilo de jogo aplicam um ajuste percentual
@@ -142,11 +142,11 @@ function sortearJogadorPorPeso(array $titulares, array $pesos): ?array
 }
 
 /* Chance de cada posicao marcar um gol (atacante marca muito mais) */
-const PESO_GOL = ['ATA' => 12, 'PD' => 8, 'PE' => 8, 'MC' => 5, 'MAT' => 7,
+const PESO_GOL = ['ATA' => 12, 'PD' => 8, 'PE' => 8, 'MC' => 5, 'MAT' => 7, 'MD' => 5, 'ME' => 5,
                   'VOL' => 2,  'LD' => 2, 'LE' => 2, 'ZAG' => 2, 'GOL' => 0];
 
 /* Chance de cada posicao levar cartao (quem marca mais, falta mais) */
-const PESO_CARTAO = ['VOL' => 6, 'ZAG' => 5, 'LD' => 4, 'LE' => 4, 'MC' => 4, 'MAT' => 3,
+const PESO_CARTAO = ['VOL' => 6, 'ZAG' => 5, 'LD' => 4, 'LE' => 4, 'MC' => 4, 'MAT' => 3, 'MD' => 3, 'ME' => 3,
                      'ATA' => 3, 'PD' => 2, 'PE' => 2, 'GOL' => 1];
 
 /**
@@ -169,7 +169,7 @@ function simularPartida(array $timeA, array $timeB): array
     /* ---------- 1) Forca de cada setor ------------------------------ */
     $setores = [
         'defesa' => ['GOL', 'LD', 'LE', 'ZAG'],
-        'meio'   => ['VOL', 'MC', 'MAT'],
+        'meio'   => ['VOL', 'MC', 'MAT', 'ME', 'MD'],
         'ataque' => ['PD', 'PE', 'ATA'],
     ];
 

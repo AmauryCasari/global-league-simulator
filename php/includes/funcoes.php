@@ -426,8 +426,8 @@ const ESQUEMAS = [
             ['pos' => 'GOL', 'x' => 50, 'y' => 90],
             ['pos' => 'LE',  'x' => 14, 'y' => 73], ['pos' => 'ZAG', 'x' => 38, 'y' => 78],
             ['pos' => 'ZAG', 'x' => 62, 'y' => 78], ['pos' => 'LD',  'x' => 86, 'y' => 73],
-            ['pos' => 'PE',  'x' => 14, 'y' => 50], ['pos' => 'MC',  'x' => 38, 'y' => 53],
-            ['pos' => 'MC',  'x' => 62, 'y' => 53], ['pos' => 'PD',  'x' => 86, 'y' => 50],
+            ['pos' => 'ME',  'x' => 14, 'y' => 50], ['pos' => 'MC',  'x' => 38, 'y' => 53],
+            ['pos' => 'MC',  'x' => 62, 'y' => 53], ['pos' => 'MD',  'x' => 86, 'y' => 50],
             ['pos' => 'ATA', 'x' => 38, 'y' => 22], ['pos' => 'ATA', 'x' => 62, 'y' => 22],
         ],
     ],
@@ -524,10 +524,12 @@ const POSICOES_COMPATIVEIS = [
     'LE'  => ['LE',  'LD',  'ZAG', 'VOL'],
     'ZAG' => ['ZAG', 'VOL', 'LD',  'LE'],
     'VOL' => ['VOL', 'MC',  'ZAG'],
-    'MC'  => ['MC',  'VOL', 'MAT', 'PD',  'PE'],
+    'MC'  => ['MC',  'VOL', 'MAT', 'MD',  'ME'],
     'MAT' => ['MAT', 'MC',  'ATA', 'PD',  'PE'],
-    'PD'  => ['PD',  'PE',  'ATA', 'MAT', 'MC'],
-    'PE'  => ['PE',  'PD',  'ATA', 'MAT', 'MC'],
+    'MD'  => ['MD',  'PD',  'ME',  'MC',  'LD'],
+    'ME'  => ['ME',  'PE',  'MD',  'MC',  'LE'],
+    'PD'  => ['PD',  'MD',  'PE',  'ATA', 'MAT'],
+    'PE'  => ['PE',  'ME',  'PD',  'ATA', 'MAT'],
     'ATA' => ['ATA', 'PD',  'MAT', 'PE',  'MC'],
 ];
 
@@ -649,6 +651,7 @@ function nomePosicao(string $sigla): string
     $nomes = [
         'GOL' => 'Goleiro',   'LD'  => 'Lateral Direito', 'ZAG' => 'Zagueiro',
         'LE'  => 'Lateral Esquerdo', 'VOL' => 'Volante',  'MC'  => 'Meia Central', 'MAT' => 'Meia Atacante',
+        'MD'  => 'Meia Direita',     'ME'  => 'Meia Esquerda',
         'PD'  => 'Ponta Direita',    'PE'  => 'Ponta Esquerda', 'ATA' => 'Atacante',
     ];
     return $nomes[$sigla] ?? $sigla;

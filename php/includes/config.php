@@ -39,7 +39,7 @@ define('BILHETES_PACOTE', [
     'padrao'           => [4, 8, 4, 2, 1],
     'Libertadores'     => [0, 4, 8, 4, 2],
     'Champions League' => [0, 2, 4, 4, 4],
-    'Copa do Mundo'    => [0, 0, 2, 3, 4],
+    'Copa do Mundo'    => [1, 4, 6, 4, 3],
 ]);
 
 /* Venda de jogadores da colecao: quantas moedas o usuario recebe por UMA

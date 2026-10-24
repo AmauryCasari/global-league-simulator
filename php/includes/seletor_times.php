@@ -34,7 +34,7 @@ function acrescentarResumoDoTime(array $time): array
 {
     $setores = [
         'ata' => ['PD', 'PE', 'ATA'],
-        'mei' => ['VOL', 'MC', 'MAT'],
+        'mei' => ['VOL', 'MC', 'MAT', 'ME', 'MD'],
         'def' => ['GOL', 'LD', 'LE', 'ZAG'],
     ];
 
