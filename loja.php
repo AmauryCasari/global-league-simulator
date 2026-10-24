@@ -135,6 +135,9 @@ function faixaDoOver(int $over): ?int
 function rotuloDaFaixa(int $faixa): string
 {
     $inicio = FAIXAS_OVER[$faixa];
+    if ($inicio === 0) {
+        return 'até ' . (FAIXAS_OVER[$faixa + 1] - 1);
+    }
     return isset(FAIXAS_OVER[$faixa + 1])
         ? $inicio . ' a ' . (FAIXAS_OVER[$faixa + 1] - 1)
         : $inicio . ' ou mais';

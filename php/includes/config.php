@@ -27,19 +27,19 @@ define('MOEDAS_DERROTA',  5);
 define('MOEDAS_INICIAIS', 100);
 
 /* Pacotes da loja (RF7). Cada carta e sorteada entre os jogadores que
-   podem sair no pacote (tabela pacotes_jogadores: clubes da liga do pacote,
-   over 75 ou mais). Cada jogador entra no sorteio com um numero de
+   podem sair no pacote (tabela pacotes_jogadores: nos pacotes de liga, todo
+   o elenco dos clubes da liga; nos outros, over 75 ou mais). Cada jogador entra no sorteio com um numero de
    "bilhetes" que depende da faixa do over dele -- mais bilhetes, mais
    chance. Na mesma abertura o jogador nao se repete.
-   FAIXAS_OVER: onde comeca cada faixa (75-79, 80-84, 85-89, 90+).
+   FAIXAS_OVER: onde comeca cada faixa (ate 74, 75-79, 80-84, 85-89, 90+).
    BILHETES_PACOTE: bilhetes de UM jogador em cada faixa, na mesma ordem.
    Pacote que nao aparece na lista usa o 'padrao' (pacotes de liga). */
-define('FAIXAS_OVER', [75, 80, 85, 90]);
+define('FAIXAS_OVER', [0, 75, 80, 85, 90]);
 define('BILHETES_PACOTE', [
-    'padrao'           => [8, 4, 2, 1],
-    'Libertadores'     => [4, 8, 4, 2],
-    'Champions League' => [2, 4, 4, 4],
-    'Copa do Mundo'    => [0, 2, 3, 4],
+    'padrao'           => [4, 8, 4, 2, 1],
+    'Libertadores'     => [0, 4, 8, 4, 2],
+    'Champions League' => [0, 2, 4, 4, 4],
+    'Copa do Mundo'    => [0, 0, 2, 3, 4],
 ]);
 
 /* Venda de jogadores da colecao: quantas moedas o usuario recebe por UMA
