@@ -220,6 +220,7 @@ function simularPartida(array $timeA, array $timeB): array
                 'minuto'    => sortearMinuto($minutosUsados),
                 'tipo'      => 'gol',
                 'jogador'   => $autor ? $autor['nome'] : 'Gol contra',
+                'id_jogador'=> $autor ? (int) ($autor['id_jogador'] ?? 0) : 0,
                 'lado'      => $ladoNome,
                 'nome_time' => $time['nome'],
             ];
@@ -238,6 +239,7 @@ function simularPartida(array $timeA, array $timeB): array
             'minuto'    => sortearMinuto($minutosUsados),
             'tipo'      => 'amarelo',
             'jogador'   => $punido['nome'],
+            'id_jogador'=> (int) ($punido['id_jogador'] ?? 0),
             'lado'      => $ehMandante ? 'mandante' : 'visitante',
             'nome_time' => $time['nome'],
         ];
@@ -262,6 +264,7 @@ function simularPartida(array $timeA, array $timeB): array
 
     // coloca os eventos em ordem de minuto
     usort($eventos, fn($x, $y) => $x['minuto'] <=> $y['minuto']);
+    $eventos = aplicarExpulsoes($eventos, $timeA['titulares'], $timeB['titulares']);
 
     /* ---------- 6) Posse de bola e demais estatisticas -------------- */
     $diferencaMeio = $forcaA['meio'] - $forcaB['meio'];
@@ -311,6 +314,59 @@ function simularPartida(array $timeA, array $timeB): array
         'eventos'      => $eventos,
         'estatisticas' => $estatisticas,
     ];
+}
+
+/**
+ * Percorre os eventos (ja em ordem de minuto) aplicando as regras de expulsao:
+ *  - o 2o amarelo do mesmo jogador vira cartao VERMELHO (ele e expulso, e
+ *    isso conta para a suspensao do Meu Time, como o vermelho direto);
+ *  - quem ja foi expulso nao leva mais cartao;
+ *  - se o sorteio deu a ele um gol depois da expulsao, o gol passa para um
+ *    companheiro que ainda esta em campo.
+ * Os cartoes e os gols sao sorteados separados, por isso a regra vem depois.
+ */
+function aplicarExpulsoes(array $eventos, array $titularesA, array $titularesB): array
+{
+    $chave      = fn($e) => $e['lado'] . '|' . (!empty($e['id_jogador']) ? 'id' . $e['id_jogador'] : $e['jogador']);
+    $amarelos   = [];   // chave do jogador => quantos amarelos ja levou
+    $expulsos   = [];   // chave do jogador => true
+    $titulares  = ['mandante' => $titularesA, 'visitante' => $titularesB];
+    $resultado  = [];
+
+    foreach ($eventos as $e) {
+        $k = $chave($e);
+
+        if ($e['tipo'] === 'amarelo' || $e['tipo'] === 'vermelho') {
+            if (isset($expulsos[$k])) {
+                continue;                                     // ja saiu de campo
+            }
+            if ($e['tipo'] === 'amarelo') {
+                $amarelos[$k] = ($amarelos[$k] ?? 0) + 1;
+                $resultado[] = $e;
+                if ($amarelos[$k] < 2) {
+                    continue;
+                }
+                // 2o amarelo: o vermelho vem logo em seguida, no mesmo minuto
+                $e['tipo']   = 'vermelho';
+                $e['motivo'] = 'segundo amarelo';
+            }
+            $expulsos[$k] = true;
+            $resultado[] = $e;
+            continue;
+        }
+
+        if ($e['tipo'] === 'gol' && isset($expulsos[$k])) {
+            // o gol fica com um companheiro que ainda esta em campo
+            $emCampo = array_values(array_filter($titulares[$e['lado']], function ($j) use ($e, $expulsos, $chave) {
+                return !isset($expulsos[$chave(['lado' => $e['lado'], 'id_jogador' => $j['id_jogador'] ?? 0, 'jogador' => $j['nome']])]);
+            }));
+            $novo = sortearJogadorPorPeso($emCampo, PESO_GOL);
+            $e['jogador']    = $novo ? $novo['nome'] : 'Gol contra';
+            $e['id_jogador'] = $novo ? (int) ($novo['id_jogador'] ?? 0) : 0;
+        }
+        $resultado[] = $e;
+    }
+    return $resultado;
 }
 
 /**

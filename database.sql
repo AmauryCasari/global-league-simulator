@@ -55,7 +55,8 @@ INSERT INTO ligas (id_liga, nome_liga, imagem, ordem) VALUES
 (4, 'Serie A',        'liga_serie_a.webp',     4),
 (5, 'Seleções',       'liga_selecoes.webp',    7),
 (6, 'Ligue 1',        'liga_ligue1.webp',      5),
-(7, 'Bundesliga',     'liga_bundesliga.webp',  6);
+(7, 'Bundesliga',     'liga_bundesliga.webp',  6),
+(8, 'Times Especiais', 'liga_especiais.webp',  8);   -- times historicos (ex.: Brasil 2002)
 
 -- ---------------------------------------------------------------------
 -- TABELA: times_reais  (FK -> ligas)
@@ -318,7 +319,7 @@ CREATE TABLE campeonato_jogos (
 INSERT INTO times_reais SET
     id_time_real     = 1,
     nome_time        = 'Corinthians',
-    escudo           = 'https://upload.wikimedia.org/wikipedia/pt/b/b4/Corinthians_simbolo.png',
+    escudo           = 'escudos/corinthians.webp',
     pais_origem      = 'Brasil',
     tipo             = 'Clube',
     esquema_padrao   = '4-3-3',
@@ -348,7 +349,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais SET
     id_time_real     = 2,
     nome_time        = 'Milan',
-    escudo           = 'https://www.ogol.com.br/img/logos/equipas_a_data/5356_logo__20260720120416.png',
+    escudo           = 'escudos/milan.webp',
     pais_origem      = 'Itália',
     tipo             = 'Clube',
     esquema_padrao   = '4-3-3',
@@ -378,7 +379,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais SET
     id_time_real     = 3,
     nome_time        = 'São Paulo',
-    escudo           = 'https://upload.wikimedia.org/wikipedia/commons/4/4b/S%C3%A3o_Paulo_Futebol_Clube.png?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original',
+    escudo           = 'escudos/sao_paulo.webp',
     pais_origem      = 'Brasil',
     tipo             = 'Clube',
     esquema_padrao   = '4-3-3',
@@ -408,7 +409,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais SET
     id_time_real     = 4,
     nome_time        = 'Barcelona',
-    escudo           = 'https://assets.football-logos.cc/logos/spain/1500x1500/barcelona.8e8b43a3.png',
+    escudo           = 'escudos/barcelona.webp',
     pais_origem      = 'Espanha',
     tipo             = 'Clube',
     esquema_padrao   = '4-3-3',
@@ -473,7 +474,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais SET
     id_time_real     = 6,
     nome_time        = 'Santos',
-    escudo           = 'https://upload.wikimedia.org/wikipedia/commons/0/0e/Santos_Futebol_Clube_logo_%28with_stars_and_crown%29.png',
+    escudo           = 'escudos/santos.webp',
     pais_origem      = 'Brasil',
     tipo             = 'Clube',
     esquema_padrao   = '4-3-3',
@@ -503,7 +504,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais SET
     id_time_real     = 7,
     nome_time        = 'Brasil',
-    escudo           = 'https://upload.wikimedia.org/wikipedia/commons/9/99/Brazilian_Football_Confederation_logo.svg',
+    escudo           = 'escudos/brasil.webp',
     pais_origem      = 'Brasil',
     tipo             = 'Selecao',
     esquema_padrao   = '4-3-3',
@@ -534,7 +535,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais SET
     id_time_real     = 8,
     nome_time        = 'França',
-    escudo           = 'https://upload.wikimedia.org/wikipedia/en/1/12/France_national_football_team_seal.svg',
+    escudo           = 'escudos/franca.webp',
     pais_origem      = 'França',
     tipo             = 'Selecao',
     esquema_padrao   = '4-3-3',
@@ -565,7 +566,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais SET
     id_time_real     = 9,
     nome_time        = 'Portugal',
-    escudo           = 'https://upload.wikimedia.org/wikipedia/en/e/e4/Portugal_national_football_team_logo.svg',
+    escudo           = 'escudos/portugal.webp',
     pais_origem      = 'Portugal',
     tipo             = 'Selecao',
     esquema_padrao   = '4-3-3',
@@ -596,12 +597,12 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais SET
     id_time_real     = 10,
     nome_time        = 'Brasil 2002',
-    escudo           = 'https://upload.wikimedia.org/wikipedia/commons/9/99/Brazilian_Football_Confederation_logo.svg',
+    escudo           = 'escudos/brasil.webp',
     pais_origem      = 'Brasil',
     tipo             = 'Selecao',
     esquema_padrao   = '4-2-3-1',
     cor_principal    = '#C9962F',
-    id_liga          = 5,         -- Seleções
+    id_liga          = 8,         -- Times Especiais
     disponivel_mundo = 1;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -626,7 +627,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais SET
     id_time_real     = 11,
     nome_time        = 'Holanda',
-    escudo           = 'https://upload.wikimedia.org/wikipedia/pt/a/a1/Netherlands_national_football_team_logo_2017.png',
+    escudo           = 'escudos/holanda.webp',
     pais_origem      = 'Holanda',
     tipo             = 'Selecao',
     esquema_padrao   = '4-3-3',
@@ -656,7 +657,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais SET
     id_time_real     = 12,
     nome_time        = 'Arsenal',
-    escudo           = 'https://thumb.wikimedia.org/wikipedia/pt/thumb/5/53/Arsenal_FC.svg/1280px-Arsenal_FC.svg.png',
+    escudo           = 'escudos/arsenal.webp',
     pais_origem      = 'Inglaterra',
     tipo             = 'Clube',
     esquema_padrao   = '4-3-3',
@@ -686,7 +687,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais SET
     id_time_real     = 13,
     nome_time        = 'Flamengo',
-    escudo           = 'https://upload.wikimedia.org/wikipedia/commons/2/22/Logo_Flamengo_crest_1980-2018.png',
+    escudo           = 'escudos/flamengo.webp',
     pais_origem      = 'Brasil',
     tipo             = 'Clube',
     esquema_padrao   = '4-3-3',
@@ -716,7 +717,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais SET
     id_time_real     = 14,
     nome_time        = 'Real Madrid',
-    escudo           = 'https://upload.wikimedia.org/wikipedia/pt/9/98/Real_Madrid.png',
+    escudo           = 'escudos/real_madrid.webp',
     pais_origem      = 'Espanha',
     tipo             = 'Clube',
     esquema_padrao   = '4-3-3',
@@ -746,7 +747,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais SET
     id_time_real     = 15,
     nome_time        = 'PSG',
-    escudo           = 'https://upload.wikimedia.org/wikipedia/en/thumb/a/a7/Paris_Saint-Germain_F.C..svg/500px-Paris_Saint-Germain_F.C..svg.png',
+    escudo           = 'escudos/psg.webp',
     pais_origem      = 'França',
     tipo             = 'Clube',
     esquema_padrao   = '4-3-3',
@@ -776,7 +777,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais SET
     id_time_real     = 16,
     nome_time        = 'Bayern de Munique',
-    escudo           = 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg/500px-FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg.png',
+    escudo           = 'escudos/bayern_de_munique.webp',
     pais_origem      = 'Alemanha',
     tipo             = 'Clube',
     esquema_padrao   = '4-2-3-1',
@@ -806,7 +807,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais SET
     id_time_real     = 17,
     nome_time        = 'Manchester City',
-    escudo           = 'https://upload.wikimedia.org/wikipedia/pt/0/02/Manchester_City_Football_Club.png',
+    escudo           = 'escudos/manchester_city.webp',
     pais_origem      = 'Inglaterra',
     tipo             = 'Clube',
     esquema_padrao   = '4-3-3',
@@ -836,7 +837,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais SET
     id_time_real     = 18,
     nome_time        = 'Inter de Milão',
-    escudo           = 'https://upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg',
+    escudo           = 'escudos/inter_de_milao.webp',
     pais_origem      = 'Itália',
     tipo             = 'Clube',
     esquema_padrao   = '3-5-2',
@@ -865,7 +866,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(19, 'Red Bull Bragantino', 'https://upload.wikimedia.org/wikipedia/pt/9/9e/RedBullBragantino.png', 'Brasil', 'Clube');
+(19, 'Red Bull Bragantino', 'escudos/red_bull_bragantino.webp', 'Brasil', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 19;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Brasileirão') WHERE id_time_real = 19;
@@ -892,7 +893,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(20, 'Palmeiras', 'https://upload.wikimedia.org/wikipedia/commons/6/68/Sociedade_Esportiva_Palmeiras_logo_%281_red_star%29.svg', 'Brasil', 'Clube');
+(20, 'Palmeiras', 'escudos/palmeiras.webp', 'Brasil', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#006437' WHERE id_time_real = 20;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Brasileirão') WHERE id_time_real = 20;
@@ -919,7 +920,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(21, 'Athletico-PR', 'https://upload.wikimedia.org/wikipedia/commons/4/43/Athletico_Paranaense_%28Logo_2019%29.svg', 'Brasil', 'Clube');
+(21, 'Athletico-PR', 'escudos/athletico_pr.webp', 'Brasil', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#C8102E' WHERE id_time_real = 21;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Brasileirão') WHERE id_time_real = 21;
@@ -946,7 +947,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(22, 'Cruzeiro', 'https://upload.wikimedia.org/wikipedia/commons/9/90/Cruzeiro_Esporte_Clube_%28logo%29.svg', 'Brasil', 'Clube');
+(22, 'Cruzeiro', 'escudos/cruzeiro.webp', 'Brasil', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#0033A0' WHERE id_time_real = 22;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Brasileirão') WHERE id_time_real = 22;
@@ -973,7 +974,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(23, 'Fluminense', 'https://upload.wikimedia.org/wikipedia/commons/1/12/Fluminense_Football_Club.svg', 'Brasil', 'Clube');
+(23, 'Fluminense', 'escudos/fluminense.webp', 'Brasil', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#8A1538' WHERE id_time_real = 23;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Brasileirão') WHERE id_time_real = 23;
@@ -1000,7 +1001,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(24, 'Atlético-MG', 'https://upload.wikimedia.org/wikipedia/commons/2/27/Clube_Atl%C3%A9tico_Mineiro_logo.svg', 'Brasil', 'Clube');
+(24, 'Atlético-MG', 'escudos/atletico_mg.webp', 'Brasil', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#1C1C1C' WHERE id_time_real = 24;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Brasileirão') WHERE id_time_real = 24;
@@ -1027,7 +1028,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(25, 'Bahia', 'https://upload.wikimedia.org/wikipedia/commons/2/2c/Esporte_Clube_Bahia_logo.svg', 'Brasil', 'Clube');
+(25, 'Bahia', 'escudos/bahia.webp', 'Brasil', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#0055A4' WHERE id_time_real = 25;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Brasileirão') WHERE id_time_real = 25;
@@ -1054,7 +1055,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(26, 'Botafogo', 'https://upload.wikimedia.org/wikipedia/commons/5/52/Botafogo_de_Futebol_e_Regatas_logo.svg', 'Brasil', 'Clube');
+(26, 'Botafogo', 'escudos/botafogo.webp', 'Brasil', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#1C1C1C' WHERE id_time_real = 26;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Brasileirão') WHERE id_time_real = 26;
@@ -1081,7 +1082,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(27, 'Coritiba', 'https://upload.wikimedia.org/wikipedia/commons/b/bd/Coritiba_Foot_Ball_Club_logo.svg', 'Brasil', 'Clube');
+(27, 'Coritiba', 'escudos/coritiba.webp', 'Brasil', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#00703C' WHERE id_time_real = 27;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Brasileirão') WHERE id_time_real = 27;
@@ -1108,7 +1109,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(28, 'Vitória', 'https://upload.wikimedia.org/wikipedia/commons/1/15/Esporte_Clube_Vit%C3%B3ria_%282024%29.svg', 'Brasil', 'Clube');
+(28, 'Vitória', 'escudos/vitoria.webp', 'Brasil', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#D50000' WHERE id_time_real = 28;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Brasileirão') WHERE id_time_real = 28;
@@ -1135,7 +1136,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(29, 'Mirassol', 'https://upload.wikimedia.org/wikipedia/commons/f/fd/Mirassol_Futebol_Clube_logo_%283_stars%29.png', 'Brasil', 'Clube');
+(29, 'Mirassol', 'escudos/mirassol.webp', 'Brasil', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#FFD100' WHERE id_time_real = 29;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Brasileirão') WHERE id_time_real = 29;
@@ -1162,7 +1163,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(30, 'Vasco da Gama', 'https://upload.wikimedia.org/wikipedia/pt/8/8b/EscudoDoVascoDaGama.svg', 'Brasil', 'Clube');
+(30, 'Vasco da Gama', 'escudos/vasco_da_gama.webp', 'Brasil', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#F2F2F2' WHERE id_time_real = 30;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Brasileirão') WHERE id_time_real = 30;
@@ -1189,7 +1190,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(31, 'Internacional', 'https://upload.wikimedia.org/wikipedia/commons/c/c5/Sport_Club_Internacional_logo.svg', 'Brasil', 'Clube');
+(31, 'Internacional', 'escudos/internacional.webp', 'Brasil', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#E30613' WHERE id_time_real = 31;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Brasileirão') WHERE id_time_real = 31;
@@ -1216,7 +1217,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(32, 'Grêmio', 'https://upload.wikimedia.org/wikipedia/commons/0/08/Gremio_logo.svg', 'Brasil', 'Clube');
+(32, 'Grêmio', 'escudos/gremio.webp', 'Brasil', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '3-4-3', cor_principal = '#0D80BF' WHERE id_time_real = 32;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Brasileirão') WHERE id_time_real = 32;
@@ -1243,7 +1244,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(33, 'Remo', 'https://upload.wikimedia.org/wikipedia/commons/7/70/Clube_do_Remo.svg', 'Brasil', 'Clube');
+(33, 'Remo', 'escudos/remo.webp', 'Brasil', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#002D72' WHERE id_time_real = 33;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Brasileirão') WHERE id_time_real = 33;
@@ -1270,7 +1271,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(34, 'Chapecoense', 'https://upload.wikimedia.org/wikipedia/commons/4/4e/Logo_Associa%C3%A7%C3%A3o_Chapecoense_de_Futebol.svg', 'Brasil', 'Clube');
+(34, 'Chapecoense', 'escudos/chapecoense.webp', 'Brasil', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#00A651' WHERE id_time_real = 34;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Brasileirão') WHERE id_time_real = 34;
@@ -1297,7 +1298,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(35, 'Chelsea', 'https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg', 'Inglaterra', 'Clube');
+(35, 'Chelsea', 'escudos/chelsea.webp', 'Inglaterra', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#034694' WHERE id_time_real = 35;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Premier League') WHERE id_time_real = 35;
@@ -1324,7 +1325,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(36, 'Liverpool', 'https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg', 'Inglaterra', 'Clube');
+(36, 'Liverpool', 'escudos/liverpool.webp', 'Inglaterra', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#C8102E' WHERE id_time_real = 36;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Premier League') WHERE id_time_real = 36;
@@ -1351,7 +1352,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(37, 'Manchester United', 'https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg', 'Inglaterra', 'Clube');
+(37, 'Manchester United', 'escudos/manchester_united.webp', 'Inglaterra', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#DA291C' WHERE id_time_real = 37;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Premier League') WHERE id_time_real = 37;
@@ -1378,7 +1379,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(38, 'Tottenham', 'https://upload.wikimedia.org/wikipedia/en/b/b4/Tottenham_Hotspur.svg', 'Inglaterra', 'Clube');
+(38, 'Tottenham', 'escudos/tottenham.webp', 'Inglaterra', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 38;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Premier League') WHERE id_time_real = 38;
@@ -1405,7 +1406,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(39, 'Newcastle', 'https://upload.wikimedia.org/wikipedia/en/8/87/Newcastle_United_FC_2026_crest.svg', 'Inglaterra', 'Clube');
+(39, 'Newcastle', 'escudos/newcastle.webp', 'Inglaterra', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#1C1C1C' WHERE id_time_real = 39;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Premier League') WHERE id_time_real = 39;
@@ -1432,7 +1433,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(40, 'Brighton', 'https://upload.wikimedia.org/wikipedia/en/d/d0/Brighton_and_Hove_Albion_FC_crest.svg', 'Inglaterra', 'Clube');
+(40, 'Brighton', 'escudos/brighton.webp', 'Inglaterra', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#0057B8' WHERE id_time_real = 40;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Premier League') WHERE id_time_real = 40;
@@ -1459,7 +1460,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(41, 'Brentford', 'https://upload.wikimedia.org/wikipedia/en/2/2a/Brentford_FC_crest.svg', 'Inglaterra', 'Clube');
+(41, 'Brentford', 'escudos/brentford.webp', 'Inglaterra', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#E30613' WHERE id_time_real = 41;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Premier League') WHERE id_time_real = 41;
@@ -1486,7 +1487,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(42, 'Aston Villa', 'https://upload.wikimedia.org/wikipedia/en/9/9a/Aston_Villa_FC_new_crest.svg', 'Inglaterra', 'Clube');
+(42, 'Aston Villa', 'escudos/aston_villa.webp', 'Inglaterra', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#670E36' WHERE id_time_real = 42;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Premier League') WHERE id_time_real = 42;
@@ -1513,7 +1514,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(43, 'Bournemouth', 'https://upload.wikimedia.org/wikipedia/en/e/e5/AFC_Bournemouth_%282013%29.svg', 'Inglaterra', 'Clube');
+(43, 'Bournemouth', 'escudos/bournemouth.webp', 'Inglaterra', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#B50E12' WHERE id_time_real = 43;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Premier League') WHERE id_time_real = 43;
@@ -1540,7 +1541,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(44, 'Crystal Palace', 'https://upload.wikimedia.org/wikipedia/en/a/a2/Crystal_Palace_FC_logo_%282022%29.svg', 'Inglaterra', 'Clube');
+(44, 'Crystal Palace', 'escudos/crystal_palace.webp', 'Inglaterra', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#1B458F' WHERE id_time_real = 44;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Premier League') WHERE id_time_real = 44;
@@ -1567,7 +1568,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(45, 'Nottingham Forest', 'https://upload.wikimedia.org/wikipedia/en/e/e5/Nottingham_Forest_F.C._logo.svg', 'Inglaterra', 'Clube');
+(45, 'Nottingham Forest', 'escudos/nottingham_forest.webp', 'Inglaterra', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#DD0000' WHERE id_time_real = 45;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Premier League') WHERE id_time_real = 45;
@@ -1594,7 +1595,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(46, 'Sunderland', 'https://upload.wikimedia.org/wikipedia/en/7/77/Logo_Sunderland.svg', 'Inglaterra', 'Clube');
+(46, 'Sunderland', 'escudos/sunderland.webp', 'Inglaterra', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#EB172B' WHERE id_time_real = 46;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Premier League') WHERE id_time_real = 46;
@@ -1621,7 +1622,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(47, 'Leeds United', 'https://upload.wikimedia.org/wikipedia/en/5/54/Leeds_United_F.C._logo.svg', 'Inglaterra', 'Clube');
+(47, 'Leeds United', 'escudos/leeds_united.webp', 'Inglaterra', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 47;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Premier League') WHERE id_time_real = 47;
@@ -1648,7 +1649,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(48, 'Everton', 'https://upload.wikimedia.org/wikipedia/en/7/7c/Everton_FC_logo.svg', 'Inglaterra', 'Clube');
+(48, 'Everton', 'escudos/everton.webp', 'Inglaterra', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#003399' WHERE id_time_real = 48;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Premier League') WHERE id_time_real = 48;
@@ -1675,7 +1676,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(49, 'Fulham', 'https://upload.wikimedia.org/wikipedia/en/e/eb/Fulham_FC_%28shield%29.svg', 'Inglaterra', 'Clube');
+(49, 'Fulham', 'escudos/fulham.webp', 'Inglaterra', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#F2F2F2' WHERE id_time_real = 49;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Premier League') WHERE id_time_real = 49;
@@ -1702,7 +1703,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(50, 'Ipswich Town', 'https://upload.wikimedia.org/wikipedia/en/4/43/Ipswich_Town.svg', 'Inglaterra', 'Clube');
+(50, 'Ipswich Town', 'escudos/ipswich_town.webp', 'Inglaterra', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#0044A9' WHERE id_time_real = 50;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Premier League') WHERE id_time_real = 50;
@@ -1729,7 +1730,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(51, 'Coventry City', 'https://upload.wikimedia.org/wikipedia/en/7/7b/Coventry_City_FC_crest.svg', 'Inglaterra', 'Clube');
+(51, 'Coventry City', 'escudos/coventry_city.webp', 'Inglaterra', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#59CBE8' WHERE id_time_real = 51;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Premier League') WHERE id_time_real = 51;
@@ -1756,7 +1757,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(52, 'Hull City', 'https://upload.wikimedia.org/wikipedia/en/5/54/Hull_City_A.F.C._logo.svg', 'Inglaterra', 'Clube');
+(52, 'Hull City', 'escudos/hull_city.webp', 'Inglaterra', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F5A12D' WHERE id_time_real = 52;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Premier League') WHERE id_time_real = 52;
@@ -1783,7 +1784,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(53, 'Atlético de Madrid', 'https://upload.wikimedia.org/wikipedia/en/f/f9/Atletico_Madrid_Logo_2024.svg', 'Espanha', 'Clube');
+(53, 'Atlético de Madrid', 'escudos/atletico_de_madrid.webp', 'Espanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#CB3524' WHERE id_time_real = 53;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'LaLiga') WHERE id_time_real = 53;
@@ -1810,7 +1811,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(54, 'Villarreal', 'https://upload.wikimedia.org/wikipedia/en/b/b9/Villarreal_CF_logo-en.svg', 'Espanha', 'Clube');
+(54, 'Villarreal', 'escudos/villarreal.webp', 'Espanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#FFE667' WHERE id_time_real = 54;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'LaLiga') WHERE id_time_real = 54;
@@ -1837,7 +1838,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(55, 'Real Sociedad', 'https://upload.wikimedia.org/wikipedia/en/f/f1/Real_Sociedad_logo.svg', 'Espanha', 'Clube');
+(55, 'Real Sociedad', 'escudos/real_sociedad.webp', 'Espanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#0067B1' WHERE id_time_real = 55;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'LaLiga') WHERE id_time_real = 55;
@@ -1864,7 +1865,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(56, 'Real Betis', 'https://upload.wikimedia.org/wikipedia/en/2/2f/Real_Betis_2022_logo.svg', 'Espanha', 'Clube');
+(56, 'Real Betis', 'escudos/real_betis.webp', 'Espanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#00954C' WHERE id_time_real = 56;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'LaLiga') WHERE id_time_real = 56;
@@ -1891,7 +1892,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(57, 'Athletic Bilbao', 'https://upload.wikimedia.org/wikipedia/en/9/98/Club_Athletic_Bilbao_logo.svg', 'Espanha', 'Clube');
+(57, 'Athletic Bilbao', 'escudos/athletic_bilbao.webp', 'Espanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#EE2523' WHERE id_time_real = 57;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'LaLiga') WHERE id_time_real = 57;
@@ -1918,7 +1919,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(58, 'Celta de Vigo', 'https://upload.wikimedia.org/wikipedia/en/1/12/RC_Celta_de_Vigo_logo.svg', 'Espanha', 'Clube');
+(58, 'Celta de Vigo', 'escudos/celta_de_vigo.webp', 'Espanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#8AC3EE' WHERE id_time_real = 58;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'LaLiga') WHERE id_time_real = 58;
@@ -1945,7 +1946,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(59, 'Sevilla', 'https://upload.wikimedia.org/wikipedia/en/3/3b/Sevilla_FC_logo.svg', 'Espanha', 'Clube');
+(59, 'Sevilla', 'escudos/sevilla.webp', 'Espanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 59;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'LaLiga') WHERE id_time_real = 59;
@@ -1972,7 +1973,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(60, 'Valencia', 'https://upload.wikimedia.org/wikipedia/en/c/ce/Valenciacf.svg', 'Espanha', 'Clube');
+(60, 'Valencia', 'escudos/valencia.webp', 'Espanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 60;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'LaLiga') WHERE id_time_real = 60;
@@ -1999,7 +2000,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(61, 'Espanyol', 'https://upload.wikimedia.org/wikipedia/en/9/92/RCD_Espanyol_crest.svg', 'Espanha', 'Clube');
+(61, 'Espanyol', 'escudos/espanyol.webp', 'Espanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#007FC8' WHERE id_time_real = 61;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'LaLiga') WHERE id_time_real = 61;
@@ -2026,7 +2027,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(62, 'Deportivo La Coruña', 'https://upload.wikimedia.org/wikipedia/en/5/56/RC_Deportivo_A_Coru%C3%B1a_logo_2026.svg', 'Espanha', 'Clube');
+(62, 'Deportivo La Coruña', 'escudos/deportivo_la_coruna.webp', 'Espanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#0060A9' WHERE id_time_real = 62;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'LaLiga') WHERE id_time_real = 62;
@@ -2053,7 +2054,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(63, 'Racing Santander', 'https://upload.wikimedia.org/wikipedia/en/f/f5/Racing_de_Santander_logo.svg', 'Espanha', 'Clube');
+(63, 'Racing Santander', 'escudos/racing_santander.webp', 'Espanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 63;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'LaLiga') WHERE id_time_real = 63;
@@ -2080,7 +2081,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(64, 'Rayo Vallecano', 'https://upload.wikimedia.org/wikipedia/en/d/d8/Rayo_Vallecano_logo.svg', 'Espanha', 'Clube');
+(64, 'Rayo Vallecano', 'escudos/rayo_vallecano.webp', 'Espanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 64;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'LaLiga') WHERE id_time_real = 64;
@@ -2107,7 +2108,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(65, 'Levante', 'https://upload.wikimedia.org/wikipedia/en/7/7b/Levante_Uni%C3%B3n_Deportiva%2C_S.A.D._logo.svg', 'Espanha', 'Clube');
+(65, 'Levante', 'escudos/levante.webp', 'Espanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#003E8A' WHERE id_time_real = 65;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'LaLiga') WHERE id_time_real = 65;
@@ -2134,7 +2135,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(66, 'Getafe', 'https://upload.wikimedia.org/wikipedia/en/4/46/Getafe_logo.svg', 'Espanha', 'Clube');
+(66, 'Getafe', 'escudos/getafe.webp', 'Espanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#005999' WHERE id_time_real = 66;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'LaLiga') WHERE id_time_real = 66;
@@ -2161,7 +2162,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(67, 'Osasuna', 'https://upload.wikimedia.org/wikipedia/en/3/38/CA_Osasuna_2024_crest.svg', 'Espanha', 'Clube');
+(67, 'Osasuna', 'escudos/osasuna.webp', 'Espanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#D91A21' WHERE id_time_real = 67;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'LaLiga') WHERE id_time_real = 67;
@@ -2188,7 +2189,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(68, 'Alavés', 'https://upload.wikimedia.org/wikipedia/en/f/f8/Deportivo_Alaves_logo_%282020%29.svg', 'Espanha', 'Clube');
+(68, 'Alavés', 'escudos/alaves.webp', 'Espanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#0761AF' WHERE id_time_real = 68;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'LaLiga') WHERE id_time_real = 68;
@@ -2215,7 +2216,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(69, 'Elche', 'https://upload.wikimedia.org/wikipedia/en/a/a7/Elche_CF_logo.svg', 'Espanha', 'Clube');
+(69, 'Elche', 'escudos/elche.webp', 'Espanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 69;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'LaLiga') WHERE id_time_real = 69;
@@ -2242,7 +2243,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(70, 'Málaga', 'https://upload.wikimedia.org/wikipedia/en/6/6d/M%C3%A1laga_CF.svg', 'Espanha', 'Clube');
+(70, 'Málaga', 'escudos/malaga.webp', 'Espanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '3-4-3', cor_principal = '#5AB4E5' WHERE id_time_real = 70;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'LaLiga') WHERE id_time_real = 70;
@@ -2269,7 +2270,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(71, 'Juventus', 'https://upload.wikimedia.org/wikipedia/commons/e/ed/Juventus_FC_-_logo_black_%28Italy%2C_2020%29.svg', 'Itália', 'Clube');
+(71, 'Juventus', 'escudos/juventus.webp', 'Itália', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#1C1C1C' WHERE id_time_real = 71;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Serie A') WHERE id_time_real = 71;
@@ -2296,7 +2297,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(72, 'Como', 'https://upload.wikimedia.org/wikipedia/commons/9/99/Calcio_Como_-_logo_%28Italy%2C_2019-%29.svg', 'Itália', 'Clube');
+(72, 'Como', 'escudos/como.webp', 'Itália', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#003DA5' WHERE id_time_real = 72;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Serie A') WHERE id_time_real = 72;
@@ -2323,7 +2324,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(73, 'Napoli', 'https://upload.wikimedia.org/wikipedia/commons/4/4d/SSC_Napoli_2025_%28white_and_azure%29.svg', 'Itália', 'Clube');
+(73, 'Napoli', 'escudos/napoli.webp', 'Itália', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#12A0D7' WHERE id_time_real = 73;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Serie A') WHERE id_time_real = 73;
@@ -2350,7 +2351,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(74, 'Atalanta', 'https://upload.wikimedia.org/wikipedia/commons/0/0c/Atalanta_BC.png', 'Itália', 'Clube');
+(74, 'Atalanta', 'escudos/atalanta.webp', 'Itália', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#1E71B8' WHERE id_time_real = 74;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Serie A') WHERE id_time_real = 74;
@@ -2377,7 +2378,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(75, 'Roma', 'https://upload.wikimedia.org/wikipedia/en/f/f7/AS_Roma_logo_%282017%29.svg', 'Itália', 'Clube');
+(75, 'Roma', 'escudos/roma.webp', 'Itália', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#8E1F2F' WHERE id_time_real = 75;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Serie A') WHERE id_time_real = 75;
@@ -2404,7 +2405,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(76, 'Fiorentina', 'https://upload.wikimedia.org/wikipedia/commons/8/8c/ACF_Fiorentina_-_logo_%28Italy%2C_2022%29.svg', 'Itália', 'Clube');
+(76, 'Fiorentina', 'escudos/fiorentina.webp', 'Itália', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#482E92' WHERE id_time_real = 76;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Serie A') WHERE id_time_real = 76;
@@ -2431,7 +2432,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(77, 'Lazio', 'https://upload.wikimedia.org/wikipedia/en/c/ce/S.S._Lazio_badge.svg', 'Itália', 'Clube');
+(77, 'Lazio', 'escudos/lazio.webp', 'Itália', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#87D8F7' WHERE id_time_real = 77;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Serie A') WHERE id_time_real = 77;
@@ -2458,7 +2459,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(78, 'Bologna', 'https://upload.wikimedia.org/wikipedia/commons/5/5b/Bologna_F.C._1909_logo.svg', 'Itália', 'Clube');
+(78, 'Bologna', 'escudos/bologna.webp', 'Itália', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#1A2F48' WHERE id_time_real = 78;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Serie A') WHERE id_time_real = 78;
@@ -2485,7 +2486,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(79, 'Sassuolo', 'https://upload.wikimedia.org/wikipedia/en/1/1c/US_Sassuolo_Calcio_logo.svg', 'Itália', 'Clube');
+(79, 'Sassuolo', 'escudos/sassuolo.webp', 'Itália', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#00A752' WHERE id_time_real = 79;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Serie A') WHERE id_time_real = 79;
@@ -2512,7 +2513,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(80, 'Torino', 'https://upload.wikimedia.org/wikipedia/en/2/2e/Torino_FC_Logo.svg', 'Itália', 'Clube');
+(80, 'Torino', 'escudos/torino.webp', 'Itália', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#881F19' WHERE id_time_real = 80;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Serie A') WHERE id_time_real = 80;
@@ -2539,7 +2540,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(81, 'Genoa', 'https://upload.wikimedia.org/wikipedia/en/2/2c/Genoa_CFC_crest.svg', 'Itália', 'Clube');
+(81, 'Genoa', 'escudos/genoa.webp', 'Itália', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#A51D2D' WHERE id_time_real = 81;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Serie A') WHERE id_time_real = 81;
@@ -2566,7 +2567,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(82, 'Udinese', 'https://upload.wikimedia.org/wikipedia/en/c/ce/Udinese_Calcio_logo.svg', 'Itália', 'Clube');
+(82, 'Udinese', 'escudos/udinese.webp', 'Itália', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#1C1C1C' WHERE id_time_real = 82;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Serie A') WHERE id_time_real = 82;
@@ -2593,7 +2594,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(83, 'Parma', 'https://upload.wikimedia.org/wikipedia/commons/9/97/Logo_Parma_Calcio_1913_%28adozione_2016%29.svg', 'Itália', 'Clube');
+(83, 'Parma', 'escudos/parma.webp', 'Itália', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#FFD200' WHERE id_time_real = 83;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Serie A') WHERE id_time_real = 83;
@@ -2620,7 +2621,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(84, 'Cagliari', 'https://upload.wikimedia.org/wikipedia/en/6/61/Cagliari_Calcio_1920.svg', 'Itália', 'Clube');
+(84, 'Cagliari', 'escudos/cagliari.webp', 'Itália', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#A6192E' WHERE id_time_real = 84;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Serie A') WHERE id_time_real = 84;
@@ -2647,7 +2648,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(85, 'Venezia', 'https://upload.wikimedia.org/wikipedia/en/3/39/Venezia_FC_crest.svg', 'Itália', 'Clube');
+(85, 'Venezia', 'escudos/venezia.webp', 'Itália', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#1C1C1C' WHERE id_time_real = 85;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Serie A') WHERE id_time_real = 85;
@@ -2674,7 +2675,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(86, 'Frosinone', 'https://upload.wikimedia.org/wikipedia/en/0/0b/Frosinone_Calcio_logo.svg', 'Itália', 'Clube');
+(86, 'Frosinone', 'escudos/frosinone.webp', 'Itália', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#FFD200' WHERE id_time_real = 86;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Serie A') WHERE id_time_real = 86;
@@ -2701,7 +2702,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(87, 'Monza', 'https://upload.wikimedia.org/wikipedia/en/a/a7/AC_Monza_logo_%282021%29.svg', 'Itália', 'Clube');
+(87, 'Monza', 'escudos/monza.webp', 'Itália', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#E2001A' WHERE id_time_real = 87;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Serie A') WHERE id_time_real = 87;
@@ -2728,7 +2729,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(88, 'Lecce', 'https://upload.wikimedia.org/wikipedia/en/2/23/US_Lecce_crest.svg', 'Itália', 'Clube');
+(88, 'Lecce', 'escudos/lecce.webp', 'Itália', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#FFD200' WHERE id_time_real = 88;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Serie A') WHERE id_time_real = 88;
@@ -2755,7 +2756,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(89, 'Monaco', 'https://upload.wikimedia.org/wikipedia/en/c/cf/LogoASMonacoFC2021.svg', 'França', 'Clube');
+(89, 'Monaco', 'escudos/monaco.webp', 'França', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#E30613' WHERE id_time_real = 89;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Ligue 1') WHERE id_time_real = 89;
@@ -2782,7 +2783,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(90, 'Strasbourg', 'https://upload.wikimedia.org/wikipedia/en/8/80/Racing_Club_de_Strasbourg_logo.svg', 'França', 'Clube');
+(90, 'Strasbourg', 'escudos/strasbourg.webp', 'França', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#009FE3' WHERE id_time_real = 90;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Ligue 1') WHERE id_time_real = 90;
@@ -2809,7 +2810,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(91, 'Lyon', 'https://upload.wikimedia.org/wikipedia/en/1/1c/Olympique_Lyonnais_logo.svg', 'França', 'Clube');
+(91, 'Lyon', 'escudos/lyon.webp', 'França', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 91;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Ligue 1') WHERE id_time_real = 91;
@@ -2836,7 +2837,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(92, 'Rennes', 'https://upload.wikimedia.org/wikipedia/en/9/9e/Stade_Rennais_FC.svg', 'França', 'Clube');
+(92, 'Rennes', 'escudos/rennes.webp', 'França', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#E13327' WHERE id_time_real = 92;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Ligue 1') WHERE id_time_real = 92;
@@ -2863,7 +2864,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(93, 'Lille', 'https://upload.wikimedia.org/wikipedia/en/3/3f/Lille_OSC_2018_logo.svg', 'França', 'Clube');
+(93, 'Lille', 'escudos/lille.webp', 'França', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#E01E13' WHERE id_time_real = 93;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Ligue 1') WHERE id_time_real = 93;
@@ -2890,7 +2891,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(94, 'Lens', 'https://upload.wikimedia.org/wikipedia/en/c/cc/RC_Lens_logo.svg', 'França', 'Clube');
+(94, 'Lens', 'escudos/lens.webp', 'França', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#FFD700' WHERE id_time_real = 94;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Ligue 1') WHERE id_time_real = 94;
@@ -2917,7 +2918,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(95, 'Paris FC', 'https://upload.wikimedia.org/wikipedia/commons/f/f3/Paris_FCLogo_11-24.png', 'França', 'Clube');
+(95, 'Paris FC', 'escudos/paris_fc.webp', 'França', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#1A2D5A' WHERE id_time_real = 95;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Ligue 1') WHERE id_time_real = 95;
@@ -2944,7 +2945,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(96, 'Olympique de Marseille', 'https://upload.wikimedia.org/wikipedia/commons/4/4f/Olympique_de_Marseille_2026_logo.svg', 'França', 'Clube');
+(96, 'Olympique de Marseille', 'escudos/olympique_de_marseille.webp', 'França', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#F2F2F2' WHERE id_time_real = 96;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Ligue 1') WHERE id_time_real = 96;
@@ -2971,7 +2972,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(97, 'Nice', 'https://upload.wikimedia.org/wikipedia/en/2/2e/OGC_Nice_logo.svg', 'França', 'Clube');
+(97, 'Nice', 'escudos/nice.webp', 'França', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#C8102E' WHERE id_time_real = 97;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Ligue 1') WHERE id_time_real = 97;
@@ -2998,7 +2999,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(98, 'Toulouse', 'https://upload.wikimedia.org/wikipedia/en/6/63/Toulouse_FC_2018_logo.svg', 'França', 'Clube');
+(98, 'Toulouse', 'escudos/toulouse.webp', 'França', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#5B2A86' WHERE id_time_real = 98;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Ligue 1') WHERE id_time_real = 98;
@@ -3025,7 +3026,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(99, 'Lorient', 'https://upload.wikimedia.org/wikipedia/en/4/4c/FC_Lorient_logo.svg', 'França', 'Clube');
+(99, 'Lorient', 'escudos/lorient.webp', 'França', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-4-2', cor_principal = '#F58220' WHERE id_time_real = 99;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Ligue 1') WHERE id_time_real = 99;
@@ -3052,7 +3053,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(100, 'Auxerre', 'https://upload.wikimedia.org/wikipedia/en/5/51/AJAuxerreLogo.svg', 'França', 'Clube');
+(100, 'Auxerre', 'escudos/auxerre.webp', 'França', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 100;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Ligue 1') WHERE id_time_real = 100;
@@ -3079,7 +3080,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(101, 'Brest', 'https://upload.wikimedia.org/wikipedia/en/0/05/Stade_Brestois_29_logo.svg', 'França', 'Clube');
+(101, 'Brest', 'escudos/brest.webp', 'França', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#E30613' WHERE id_time_real = 101;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Ligue 1') WHERE id_time_real = 101;
@@ -3106,7 +3107,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(102, 'Angers', 'https://upload.wikimedia.org/wikipedia/commons/f/f6/Angers_Sporting_Club_de_l%27Ouest_logo.svg', 'França', 'Clube');
+(102, 'Angers', 'escudos/angers.webp', 'França', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#1C1C1C' WHERE id_time_real = 102;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Ligue 1') WHERE id_time_real = 102;
@@ -3133,7 +3134,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(103, 'Le Havre', 'https://upload.wikimedia.org/wikipedia/en/f/fc/Le_Havre_AC_logo.svg', 'França', 'Clube');
+(103, 'Le Havre', 'escudos/le_havre.webp', 'França', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#80BFFF' WHERE id_time_real = 103;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Ligue 1') WHERE id_time_real = 103;
@@ -3160,7 +3161,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(104, 'Troyes', 'https://upload.wikimedia.org/wikipedia/commons/a/a9/ESTAC_Troyes_Logo.svg', 'França', 'Clube');
+(104, 'Troyes', 'escudos/troyes.webp', 'França', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-4-2', cor_principal = '#0055A4' WHERE id_time_real = 104;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Ligue 1') WHERE id_time_real = 104;
@@ -3187,7 +3188,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(105, 'Le Mans', 'https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg', 'França', 'Clube');
+(105, 'Le Mans', 'escudos/le_mans.webp', 'França', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '3-4-3', cor_principal = '#E30613' WHERE id_time_real = 105;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Ligue 1') WHERE id_time_real = 105;
@@ -3214,7 +3215,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(106, 'Borussia Dortmund', 'https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg', 'Alemanha', 'Clube');
+(106, 'Borussia Dortmund', 'escudos/borussia_dortmund.webp', 'Alemanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#FDE100' WHERE id_time_real = 106;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Bundesliga') WHERE id_time_real = 106;
@@ -3241,7 +3242,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(107, 'Bayer Leverkusen', 'https://upload.wikimedia.org/wikipedia/en/5/59/Bayer_04_Leverkusen_logo.svg', 'Alemanha', 'Clube');
+(107, 'Bayer Leverkusen', 'escudos/bayer_leverkusen.webp', 'Alemanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#E32221' WHERE id_time_real = 107;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Bundesliga') WHERE id_time_real = 107;
@@ -3268,7 +3269,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(108, 'RB Leipzig', 'https://upload.wikimedia.org/wikipedia/en/0/04/RB_Leipzig_2014_logo.svg', 'Alemanha', 'Clube');
+(108, 'RB Leipzig', 'escudos/rb_leipzig.webp', 'Alemanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 108;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Bundesliga') WHERE id_time_real = 108;
@@ -3295,7 +3296,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(109, 'Stuttgart', 'https://upload.wikimedia.org/wikipedia/commons/e/eb/VfB_Stuttgart_1893_Logo.svg', 'Alemanha', 'Clube');
+(109, 'Stuttgart', 'escudos/stuttgart.webp', 'Alemanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#F2F2F2' WHERE id_time_real = 109;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Bundesliga') WHERE id_time_real = 109;
@@ -3322,7 +3323,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(110, 'Eintracht Frankfurt', 'https://upload.wikimedia.org/wikipedia/en/7/7e/Eintracht_Frankfurt_crest.svg', 'Alemanha', 'Clube');
+(110, 'Eintracht Frankfurt', 'escudos/eintracht_frankfurt.webp', 'Alemanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#1C1C1C' WHERE id_time_real = 110;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Bundesliga') WHERE id_time_real = 110;
@@ -3349,7 +3350,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(111, 'Hoffenheim', 'https://upload.wikimedia.org/wikipedia/commons/e/e7/Logo_TSG_Hoffenheim.svg', 'Alemanha', 'Clube');
+(111, 'Hoffenheim', 'escudos/hoffenheim.webp', 'Alemanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#1961B5' WHERE id_time_real = 111;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Bundesliga') WHERE id_time_real = 111;
@@ -3376,7 +3377,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(112, 'Freiburg', 'https://upload.wikimedia.org/wikipedia/en/6/6d/SC_Freiburg_logo.svg', 'Alemanha', 'Clube');
+(112, 'Freiburg', 'escudos/freiburg.webp', 'Alemanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#E2001A' WHERE id_time_real = 112;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Bundesliga') WHERE id_time_real = 112;
@@ -3403,7 +3404,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(113, 'Köln', 'https://upload.wikimedia.org/wikipedia/commons/0/01/1._FC_Koeln_Logo_2014%E2%80%93.svg', 'Alemanha', 'Clube');
+(113, 'Köln', 'escudos/koln.webp', 'Alemanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 113;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Bundesliga') WHERE id_time_real = 113;
@@ -3430,7 +3431,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(114, 'Augsburg', 'https://upload.wikimedia.org/wikipedia/en/c/c5/FC_Augsburg_logo.svg', 'Alemanha', 'Clube');
+(114, 'Augsburg', 'escudos/augsburg.webp', 'Alemanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#BA3733' WHERE id_time_real = 114;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Bundesliga') WHERE id_time_real = 114;
@@ -3457,7 +3458,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(115, 'Mainz 05', 'https://upload.wikimedia.org/wikipedia/commons/1/1b/1._FSV_Mainz_05_logo.svg', 'Alemanha', 'Clube');
+(115, 'Mainz 05', 'escudos/mainz_05.webp', 'Alemanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#C3141E' WHERE id_time_real = 115;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Bundesliga') WHERE id_time_real = 115;
@@ -3484,7 +3485,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(116, 'Hamburger SV', 'https://upload.wikimedia.org/wikipedia/commons/f/f7/Hamburger_SV_logo.svg', 'Alemanha', 'Clube');
+(116, 'Hamburger SV', 'escudos/hamburger_sv.webp', 'Alemanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#F2F2F2' WHERE id_time_real = 116;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Bundesliga') WHERE id_time_real = 116;
@@ -3511,7 +3512,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(117, 'Borussia Mönchengladbach', 'https://upload.wikimedia.org/wikipedia/commons/8/81/Borussia_M%C3%B6nchengladbach_logo.svg', 'Alemanha', 'Clube');
+(117, 'Borussia Mönchengladbach', 'escudos/borussia_monchengladbach.webp', 'Alemanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 117;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Bundesliga') WHERE id_time_real = 117;
@@ -3538,7 +3539,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(118, 'Werder Bremen', 'https://upload.wikimedia.org/wikipedia/commons/b/be/SV-Werder-Bremen-Logo.svg', 'Alemanha', 'Clube');
+(118, 'Werder Bremen', 'escudos/werder_bremen.webp', 'Alemanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#1D9053' WHERE id_time_real = 118;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Bundesliga') WHERE id_time_real = 118;
@@ -3565,7 +3566,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(119, 'Union Berlin', 'https://upload.wikimedia.org/wikipedia/commons/4/44/1._FC_Union_Berlin_Logo.svg', 'Alemanha', 'Clube');
+(119, 'Union Berlin', 'escudos/union_berlin.webp', 'Alemanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#EB1923' WHERE id_time_real = 119;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Bundesliga') WHERE id_time_real = 119;
@@ -3592,7 +3593,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(120, 'Schalke 04', 'https://upload.wikimedia.org/wikipedia/commons/6/6d/FC_Schalke_04_Logo.svg', 'Alemanha', 'Clube');
+(120, 'Schalke 04', 'escudos/schalke_04.webp', 'Alemanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#004D9D' WHERE id_time_real = 120;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Bundesliga') WHERE id_time_real = 120;
@@ -3619,7 +3620,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(121, 'Elversberg', 'https://upload.wikimedia.org/wikipedia/commons/d/d4/SV_Elversberg_Logo_2021.svg', 'Alemanha', 'Clube');
+(121, 'Elversberg', 'escudos/elversberg.webp', 'Alemanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#1C1C1C' WHERE id_time_real = 121;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Bundesliga') WHERE id_time_real = 121;
@@ -3646,7 +3647,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(122, 'Paderborn 07', 'https://upload.wikimedia.org/wikipedia/commons/6/67/SC_Paderborn_07_Logo_new.svg', 'Alemanha', 'Clube');
+(122, 'Paderborn 07', 'escudos/paderborn_07.webp', 'Alemanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#005CA9' WHERE id_time_real = 122;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Bundesliga') WHERE id_time_real = 122;
@@ -3673,7 +3674,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(123, 'Inglaterra', 'https://upload.wikimedia.org/wikipedia/en/8/8b/England_national_football_team_crest.svg', 'Inglaterra', 'Selecao');
+(123, 'Inglaterra', 'escudos/inglaterra.webp', 'Inglaterra', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 123;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 123;
@@ -3700,7 +3701,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(124, 'Alemanha', 'https://upload.wikimedia.org/wikipedia/en/e/e3/DFBEagle.svg', 'Alemanha', 'Selecao');
+(124, 'Alemanha', 'escudos/alemanha.webp', 'Alemanha', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#F2F2F2' WHERE id_time_real = 124;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 124;
@@ -3727,7 +3728,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(125, 'Espanha', 'https://upload.wikimedia.org/wikipedia/en/3/39/Spain_national_football_team_crest.svg', 'Espanha', 'Selecao');
+(125, 'Espanha', 'escudos/espanha.webp', 'Espanha', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#C60B1E' WHERE id_time_real = 125;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 125;
@@ -3754,7 +3755,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(126, 'Argentina', 'https://upload.wikimedia.org/wikipedia/en/c/c1/Argentina_national_football_team_logo.svg', 'Argentina', 'Selecao');
+(126, 'Argentina', 'escudos/argentina.webp', 'Argentina', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#75AADB' WHERE id_time_real = 126;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 126;
@@ -3781,7 +3782,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(127, 'Noruega', 'https://upload.wikimedia.org/wikipedia/en/6/6c/Norway_national_football_team_logo.svg', 'Noruega', 'Selecao');
+(127, 'Noruega', 'escudos/noruega.webp', 'Noruega', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#BA0C2F' WHERE id_time_real = 127;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 127;
@@ -3808,7 +3809,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(128, 'Bélgica', 'https://upload.wikimedia.org/wikipedia/en/f/f9/Royal_Belgian_FA_logo_2019.svg', 'Bélgica', 'Selecao');
+(128, 'Bélgica', 'escudos/belgica.webp', 'Bélgica', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#E30613' WHERE id_time_real = 128;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 128;
@@ -3835,7 +3836,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(129, 'Senegal', 'https://upload.wikimedia.org/wikipedia/en/1/16/Senegalese_Football_Federation_logo.svg', 'Senegal', 'Selecao');
+(129, 'Senegal', 'escudos/senegal.webp', 'Senegal', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#00853F' WHERE id_time_real = 129;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 129;
@@ -3862,7 +3863,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(130, 'Marrocos', 'https://upload.wikimedia.org/wikipedia/en/d/d0/Royal_Moroccan_Football_Federation_logo.svg', 'Marrocos', 'Selecao');
+(130, 'Marrocos', 'escudos/marrocos.webp', 'Marrocos', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#C1272D' WHERE id_time_real = 130;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 130;
@@ -3889,7 +3890,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(131, 'Croácia', 'https://upload.wikimedia.org/wikipedia/en/e/ea/Croatia_national_football_team_logo.svg', 'Croácia', 'Selecao');
+(131, 'Croácia', 'escudos/croacia.webp', 'Croácia', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#E30613' WHERE id_time_real = 131;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 131;
@@ -3916,7 +3917,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(132, 'Costa do Marfim', 'https://upload.wikimedia.org/wikipedia/en/0/09/Ivory_Coast_national_football_team_logo.svg', 'Costa do Marfim', 'Selecao');
+(132, 'Costa do Marfim', 'escudos/costa_do_marfim.webp', 'Costa do Marfim', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F77F00' WHERE id_time_real = 132;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 132;
@@ -3943,7 +3944,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(133, 'Suécia', 'https://upload.wikimedia.org/wikipedia/en/8/8d/Swedish_Football_Association_crest.svg', 'Suécia', 'Selecao');
+(133, 'Suécia', 'escudos/suecia.webp', 'Suécia', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#FECC00' WHERE id_time_real = 133;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 133;
@@ -3970,7 +3971,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(134, 'Uruguai', 'https://upload.wikimedia.org/wikipedia/en/4/43/Uruguay_national_football_team_seal.svg', 'Uruguai', 'Selecao');
+(134, 'Uruguai', 'escudos/uruguai.webp', 'Uruguai', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#5CBFEB' WHERE id_time_real = 134;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 134;
@@ -3997,7 +3998,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(135, 'Suíça', 'https://upload.wikimedia.org/wikipedia/en/a/a0/Swiss_Football_Association_logo.svg', 'Suíça', 'Selecao');
+(135, 'Suíça', 'escudos/suica.webp', 'Suíça', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#D52B1E' WHERE id_time_real = 135;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 135;
@@ -4024,7 +4025,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(136, 'Turquia', 'https://upload.wikimedia.org/wikipedia/en/7/70/Turkish_Football_Federation_crest.svg', 'Turquia', 'Selecao');
+(136, 'Turquia', 'escudos/turquia.webp', 'Turquia', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#E30A17' WHERE id_time_real = 136;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 136;
@@ -4051,7 +4052,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(137, 'Japão', 'https://upload.wikimedia.org/wikipedia/en/8/84/Japan_national_football_team_crest.svg', 'Japão', 'Selecao');
+(137, 'Japão', 'escudos/japao.webp', 'Japão', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#0A2A8C' WHERE id_time_real = 137;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 137;
@@ -4078,7 +4079,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(138, 'Estados Unidos', 'https://upload.wikimedia.org/wikipedia/commons/1/1e/United_States_Soccer_Federation_logo.svg', 'Estados Unidos', 'Selecao');
+(138, 'Estados Unidos', 'escudos/estados_unidos.webp', 'Estados Unidos', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 138;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 138;
@@ -4105,7 +4106,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(139, 'Áustria', 'https://upload.wikimedia.org/wikipedia/en/b/b7/Austria_national_football_team_crest.svg', 'Áustria', 'Selecao');
+(139, 'Áustria', 'escudos/austria.webp', 'Áustria', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#ED2939' WHERE id_time_real = 139;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 139;
@@ -4132,7 +4133,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(140, 'Colômbia', 'https://upload.wikimedia.org/wikipedia/commons/2/29/FCF-Logo-2023.svg', 'Colômbia', 'Selecao');
+(140, 'Colômbia', 'escudos/colombia.webp', 'Colômbia', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#FCD116' WHERE id_time_real = 140;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 140;
@@ -4159,7 +4160,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(141, 'México', 'https://upload.wikimedia.org/wikipedia/en/3/3f/Mexico_national_football_team_crest.svg', 'México', 'Selecao');
+(141, 'México', 'escudos/mexico.webp', 'México', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#006847' WHERE id_time_real = 141;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 141;
@@ -4186,7 +4187,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(142, 'Argélia', 'https://upload.wikimedia.org/wikipedia/en/2/2d/Algerian_NT_%28logo%29.png', 'Argélia', 'Selecao');
+(142, 'Argélia', 'escudos/argelia.webp', 'Argélia', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 142;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 142;
@@ -4213,7 +4214,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(143, 'Tchéquia', 'https://upload.wikimedia.org/wikipedia/en/7/76/Czech_Republic_national_football_team_logo.svg', 'Tchéquia', 'Selecao');
+(143, 'Tchéquia', 'escudos/tchequia.webp', 'Tchéquia', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#D7141A' WHERE id_time_real = 143;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 143;
@@ -4240,7 +4241,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(144, 'Equador', 'https://upload.wikimedia.org/wikipedia/commons/e/e3/Logo_de_la_Federaci%C3%B3n_Ecuatoriana_de_F%C3%BAtbol_%282%29.svg', 'Equador', 'Selecao');
+(144, 'Equador', 'escudos/equador.webp', 'Equador', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '3-4-3', cor_principal = '#FFD100' WHERE id_time_real = 144;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 144;
@@ -4267,7 +4268,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(145, 'Bósnia e Herzegovina', 'https://upload.wikimedia.org/wikipedia/en/d/da/Football_Association_of_Bosnia_and_Herzegovina_logo.svg', 'Bósnia e Herzegovina', 'Selecao');
+(145, 'Bósnia e Herzegovina', 'escudos/bosnia_e_herzegovina.webp', 'Bósnia e Herzegovina', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#002395' WHERE id_time_real = 145;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 145;
@@ -4294,7 +4295,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(146, 'Escócia', 'https://upload.wikimedia.org/wikipedia/en/5/50/Scotland_national_football_team_logo_2014.svg', 'Escócia', 'Selecao');
+(146, 'Escócia', 'escudos/escocia.webp', 'Escócia', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-4-2', cor_principal = '#1C2C5B' WHERE id_time_real = 146;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 146;
@@ -4321,7 +4322,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(147, 'Paraguai', 'https://upload.wikimedia.org/wikipedia/commons/1/14/Asociaci%C3%B3n_Paraguaya_de_F%C3%BAtbol_logo.svg', 'Paraguai', 'Selecao');
+(147, 'Paraguai', 'escudos/paraguai.webp', 'Paraguai', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#D52B1E' WHERE id_time_real = 147;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 147;
@@ -4348,7 +4349,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(148, 'Gana', 'https://upload.wikimedia.org/wikipedia/en/9/9c/Ghana_Football_Association_logo_%282001%29.svg', 'Gana', 'Selecao');
+(148, 'Gana', 'escudos/gana.webp', 'Gana', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#F2F2F2' WHERE id_time_real = 148;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 148;
@@ -4375,7 +4376,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(149, 'República Democrática do Congo', 'https://upload.wikimedia.org/wikipedia/en/6/62/Congolese_Association_Football_Federation_logo.png', 'República Democrática do Congo', 'Selecao');
+(149, 'República Democrática do Congo', 'escudos/republica_democratica_do_congo.webp', 'República Democrática do Congo', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#007FFF' WHERE id_time_real = 149;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 149;
@@ -4402,7 +4403,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(150, 'Canadá', 'https://upload.wikimedia.org/wikipedia/en/9/9e/Football_canada_logo.png', 'Canadá', 'Selecao');
+(150, 'Canadá', 'escudos/canada.webp', 'Canadá', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#D80621' WHERE id_time_real = 150;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 150;
@@ -4429,7 +4430,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(151, 'Egito', 'https://upload.wikimedia.org/wikipedia/en/f/f8/Egyptian_Football_Association_logo.svg', 'Egito', 'Selecao');
+(151, 'Egito', 'escudos/egito.webp', 'Egito', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#C8102E' WHERE id_time_real = 151;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 151;
@@ -4456,7 +4457,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(152, 'Coreia do Sul', 'https://upload.wikimedia.org/wikipedia/en/4/41/South_Korea_national_football_team.svg', 'Coreia do Sul', 'Selecao');
+(152, 'Coreia do Sul', 'escudos/coreia_do_sul.webp', 'Coreia do Sul', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#C60C30' WHERE id_time_real = 152;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 152;
@@ -4483,7 +4484,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(153, 'Uzbequistão', 'https://upload.wikimedia.org/wikipedia/en/3/3d/Uzbekistan_Football_Association.svg', 'Uzbequistão', 'Selecao');
+(153, 'Uzbequistão', 'escudos/uzbequistao.webp', 'Uzbequistão', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 153;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 153;
@@ -4510,7 +4511,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(154, 'Austrália', 'https://upload.wikimedia.org/wikipedia/commons/c/cf/Australia_national_football_team_badge.svg', 'Austrália', 'Selecao');
+(154, 'Austrália', 'escudos/australia.webp', 'Austrália', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#FFCD00' WHERE id_time_real = 154;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 154;
@@ -4537,7 +4538,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(155, 'Cabo Verde', 'https://upload.wikimedia.org/wikipedia/en/c/ce/Cape_Verdean_Football_Federation_logo.svg', 'Cabo Verde', 'Selecao');
+(155, 'Cabo Verde', 'escudos/cabo_verde.webp', 'Cabo Verde', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#003893' WHERE id_time_real = 155;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 155;
@@ -4564,7 +4565,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(156, 'Haiti', 'https://upload.wikimedia.org/wikipedia/en/e/e7/Federation_Haitienne_de_Football.png', 'Haiti', 'Selecao');
+(156, 'Haiti', 'escudos/haiti.webp', 'Haiti', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '3-4-3', cor_principal = '#00209F' WHERE id_time_real = 156;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 156;
@@ -4591,7 +4592,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(157, 'Tunísia', 'https://upload.wikimedia.org/wikipedia/en/c/c4/Tunisia_national_football_team_logo.png', 'Tunísia', 'Selecao');
+(157, 'Tunísia', 'escudos/tunisia.webp', 'Tunísia', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#E70013' WHERE id_time_real = 157;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 157;
@@ -4618,7 +4619,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(158, 'África do Sul', 'https://upload.wikimedia.org/wikipedia/en/e/e7/South_Africa_national_soccer_team_logo.svg', 'África do Sul', 'Selecao');
+(158, 'África do Sul', 'escudos/africa_do_sul.webp', 'África do Sul', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#FFB81C' WHERE id_time_real = 158;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 158;
@@ -4645,7 +4646,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(159, 'Nova Zelândia', 'https://upload.wikimedia.org/wikipedia/en/3/3a/New_Zealand_Football_Crest_2022.svg', 'Nova Zelândia', 'Selecao');
+(159, 'Nova Zelândia', 'escudos/nova_zelandia.webp', 'Nova Zelândia', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#F2F2F2' WHERE id_time_real = 159;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 159;
@@ -4672,7 +4673,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(160, 'Panamá', 'https://upload.wikimedia.org/wikipedia/en/e/ee/Panamanian_Football_Federation_logo_2024.svg', 'Panamá', 'Selecao');
+(160, 'Panamá', 'escudos/panama.webp', 'Panamá', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#DA121A' WHERE id_time_real = 160;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 160;
@@ -4699,7 +4700,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(161, 'Irã', 'https://upload.wikimedia.org/wikipedia/en/d/d6/Football_Federation_Islamic_Republic_of_Iran_logo.svg', 'Irã', 'Selecao');
+(161, 'Irã', 'escudos/ira.webp', 'Irã', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#F2F2F2' WHERE id_time_real = 161;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 161;
@@ -4726,7 +4727,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(162, 'Curaçao', 'https://upload.wikimedia.org/wikipedia/en/1/1c/Curacao_Football_Federation.svg', 'Curaçao', 'Selecao');
+(162, 'Curaçao', 'escudos/curacao.webp', 'Curaçao', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#002B7F' WHERE id_time_real = 162;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 162;
@@ -4753,7 +4754,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(163, 'Jordânia', 'https://upload.wikimedia.org/wikipedia/commons/5/54/Jordan_national_football_team_logo_2024.svg', 'Jordânia', 'Selecao');
+(163, 'Jordânia', 'escudos/jordania.webp', 'Jordânia', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 163;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 163;
@@ -4780,7 +4781,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(164, 'Arábia Saudita', 'https://upload.wikimedia.org/wikipedia/en/e/ee/Saudi_Arabia_national_football_team_logo.svg', 'Arábia Saudita', 'Selecao');
+(164, 'Arábia Saudita', 'escudos/arabia_saudita.webp', 'Arábia Saudita', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#006C35' WHERE id_time_real = 164;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 164;
@@ -4807,7 +4808,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(165, 'Catar', 'https://upload.wikimedia.org/wikipedia/en/3/3a/Qatar_Football_Association_logo.svg', 'Catar', 'Selecao');
+(165, 'Catar', 'escudos/catar.webp', 'Catar', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#8A1538' WHERE id_time_real = 165;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 165;
@@ -4834,7 +4835,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
 -- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
-(166, 'Iraque', 'https://upload.wikimedia.org/wikipedia/commons/2/24/Iraq_National_Team_Badge_2021_v1.svg', 'Iraque', 'Selecao');
+(166, 'Iraque', 'escudos/iraque.webp', 'Iraque', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#007A3D' WHERE id_time_real = 166;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 166;
@@ -4856,6 +4857,191 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (166, 'Aymen Hussein', 'ATA', 68),
 (166, 'Marko Farji', 'PE', 67),
 (166, 'Ibrahim Bayesh', 'PD', 66);
+
+-- ---- Barcelona 2012 (Clube, Espanha) --------------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(167, 'Barcelona 2012', 'escudos/barcelona_2012.webp', 'Espanha', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#A50044' WHERE id_time_real = 167;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Times Especiais') WHERE id_time_real = 167;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(167, 'Víctor Valdés', 'GOL', 87),
+(167, 'José Manuel Pinto', 'GOL', 78),
+(167, 'Daniel Alves', 'LD', 88),
+(167, 'Éric Abidal', 'LE', 84),
+(167, 'Gerard Piqué', 'ZAG', 88),
+(167, 'Carles Puyol', 'ZAG', 88),
+(167, 'Javier Mascherano', 'ZAG', 86),
+(167, 'Sergio Busquets', 'VOL', 88),
+(167, 'Xavi', 'MC', 92),
+(167, 'Andrés Iniesta', 'MC', 92),
+(167, 'Cesc Fàbregas', 'MAT', 87),
+(167, 'Seydou Keita', 'VOL', 82),
+(167, 'Lionel Messi', 'ATA', 97),
+(167, 'David Villa', 'ATA', 87),
+(167, 'Alexis Sánchez', 'PE', 85),
+(167, 'Pedro', 'PD', 84);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 167 AND nome = 'Daniel Alves';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 167 AND nome = 'Daniel Alves';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ZAG' FROM jogadores WHERE id_time_real = 167 AND nome = 'Éric Abidal';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'LD' FROM jogadores WHERE id_time_real = 167 AND nome = 'Carles Puyol';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 167 AND nome = 'Javier Mascherano';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 167 AND nome = 'Sergio Busquets';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ZAG' FROM jogadores WHERE id_time_real = 167 AND nome = 'Sergio Busquets';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 167 AND nome = 'Xavi';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 167 AND nome = 'Andrés Iniesta';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 167 AND nome = 'Andrés Iniesta';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 167 AND nome = 'Cesc Fàbregas';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ATA' FROM jogadores WHERE id_time_real = 167 AND nome = 'Cesc Fàbregas';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 167 AND nome = 'Seydou Keita';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 167 AND nome = 'Lionel Messi';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 167 AND nome = 'Lionel Messi';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 167 AND nome = 'David Villa';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 167 AND nome = 'Alexis Sánchez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ATA' FROM jogadores WHERE id_time_real = 167 AND nome = 'Alexis Sánchez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 167 AND nome = 'Pedro';
+
+-- ---- Manchester United 2008 (Clube, Inglaterra) ---------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(168, 'Manchester United 2008', 'escudos/manchester_united.webp', 'Inglaterra', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#DA291C' WHERE id_time_real = 168;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Times Especiais') WHERE id_time_real = 168;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(168, 'Edwin van der Sar', 'GOL', 89),
+(168, 'Tomasz Kuszczak', 'GOL', 74),
+(168, 'Wes Brown', 'LD', 82),
+(168, 'Patrice Evra', 'LE', 87),
+(168, 'Rio Ferdinand', 'ZAG', 89),
+(168, 'Nemanja Vidić', 'ZAG', 89),
+(168, 'John O''Shea', 'ZAG', 79),
+(168, 'Paul Scholes', 'MC', 88),
+(168, 'Michael Carrick', 'VOL', 86),
+(168, 'Owen Hargreaves', 'VOL', 84),
+(168, 'Anderson', 'MC', 81),
+(168, 'Ryan Giggs', 'ME', 86),
+(168, 'Cristiano Ronaldo', 'PD', 96),
+(168, 'Wayne Rooney', 'ATA', 89),
+(168, 'Carlos Tevez', 'ATA', 87),
+(168, 'Nani', 'PE', 82);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ZAG' FROM jogadores WHERE id_time_real = 168 AND nome = 'Wes Brown';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'LD' FROM jogadores WHERE id_time_real = 168 AND nome = 'John O''Shea';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'LE' FROM jogadores WHERE id_time_real = 168 AND nome = 'John O''Shea';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 168 AND nome = 'Paul Scholes';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 168 AND nome = 'Michael Carrick';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 168 AND nome = 'Owen Hargreaves';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 168 AND nome = 'Anderson';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 168 AND nome = 'Anderson';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 168 AND nome = 'Ryan Giggs';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 168 AND nome = 'Ryan Giggs';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 168 AND nome = 'Cristiano Ronaldo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ATA' FROM jogadores WHERE id_time_real = 168 AND nome = 'Cristiano Ronaldo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 168 AND nome = 'Wayne Rooney';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 168 AND nome = 'Wayne Rooney';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 168 AND nome = 'Carlos Tevez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 168 AND nome = 'Carlos Tevez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 168 AND nome = 'Nani';
+
+-- ---- Brasil 1970 (Selecao, Brasil) ----------------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(169, 'Brasil 1970', 'escudos/brasil.webp', 'Brasil', 'Selecao');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '3-4-3', cor_principal = '#FFDC02' WHERE id_time_real = 169;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Times Especiais') WHERE id_time_real = 169;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(169, 'Félix', 'GOL', 80),
+(169, 'Leão', 'GOL', 78),
+(169, 'Carlos Alberto Torres', 'LD', 91),
+(169, 'Everaldo', 'LE', 82),
+(169, 'Brito', 'ZAG', 84),
+(169, 'Piazza', 'ZAG', 85),
+(169, 'Fontana', 'ZAG', 77),
+(169, 'Clodoaldo', 'VOL', 87),
+(169, 'Gérson', 'MC', 91),
+(169, 'Rivelino', 'ME', 92),
+(169, 'Paulo César Caju', 'PE', 84),
+(169, 'Pelé', 'MAT', 99),
+(169, 'Jairzinho', 'PD', 93),
+(169, 'Tostão', 'ATA', 92),
+(169, 'Edu', 'PE', 80),
+(169, 'Roberto Miranda', 'ATA', 78);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ZAG' FROM jogadores WHERE id_time_real = 169 AND nome = 'Carlos Alberto Torres';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 169 AND nome = 'Piazza';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 169 AND nome = 'Clodoaldo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 169 AND nome = 'Gérson';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 169 AND nome = 'Rivelino';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 169 AND nome = 'Rivelino';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 169 AND nome = 'Paulo César Caju';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 169 AND nome = 'Paulo César Caju';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ATA' FROM jogadores WHERE id_time_real = 169 AND nome = 'Pelé';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 169 AND nome = 'Pelé';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ATA' FROM jogadores WHERE id_time_real = 169 AND nome = 'Jairzinho';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 169 AND nome = 'Tostão';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 169 AND nome = 'Edu';
 
 -- ---------------------------------------------------------------------
 -- POSICOES SECUNDARIAS
@@ -6852,12 +7038,14 @@ INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) VALUES
 
 -- ---------------------------------------------------------------------
 -- REGRA DE RARIDADE (a mesma esta em php/includes/funcoes.php)
---   forca >= 85 .......... Lendario
+--   forca >= 96 .......... Prime (a melhor: craques historicos)
+--   forca entre 85 e 95 .. Lendario
 --   forca entre 78 e 84 .. Epico
 --   forca entre 73 e 77 .. Raro
 --   forca abaixo de 73 ... Comum
 -- ---------------------------------------------------------------------
 UPDATE jogadores SET raridade = CASE
+    WHEN forca_geral >= 96 THEN 'Prime'
     WHEN forca_geral >= 85 THEN 'Lendario'
     WHEN forca_geral >= 78 THEN 'Epico'
     WHEN forca_geral >= 73 THEN 'Raro'
@@ -6881,7 +7069,8 @@ SET t.nivel_forca = (
 -- Os pacotes de liga, a Libertadores e a Champions sorteiam jogadores de
 -- CLUBES (o elenco inicial nao sai em pacote): os de liga trazem o elenco
 -- inteiro; Libertadores e Champions, over 75 ou mais. A Copa do Mundo sorteia
--- os convocados das selecoes da Copa de 2026 (o Brasil 2002 fica de fora).
+-- os convocados das selecoes da Copa de 2026 e o Prime, os jogadores dos
+-- Times Especiais (times historicos, como o Brasil 2002).
 -- A chance de cada jogador sair depende da faixa do over dele
 -- (ate 74, 75-79, 80-84, 85-89, 90+) e fica em php/includes/config.php
 -- (BILHETES_PACOTE); a tela da loja mostra a chance de cada faixa.
@@ -6894,7 +7083,8 @@ INSERT INTO pacotes_loja (id_pacote, nome_pacote, custo_moedas, raridade_contida
 (6, 'LaLiga',           40, 'Todos', 3),
 (7, 'Serie A',          40, 'Todos', 3),
 (8, 'Bundesliga',       40, 'Todos', 3),
-(9, 'Ligue 1',          40, 'Todos', 3);
+(9, 'Ligue 1',          40, 'Todos', 3),
+(10, 'Prime',           100, 'Times Especiais', 3);
 
 -- Vincula quais cartas podem sair de cada pacote.
 -- Usamos INSERT ... SELECT para nao precisar digitar centenas de linhas, e
@@ -6918,22 +7108,36 @@ JOIN times_reais t ON t.id_time_real = j.id_time_real AND t.tipo = 'Clube'
 JOIN ligas l       ON l.id_liga = t.id_liga
 WHERE l.nome_liga = 'Brasileirão' AND j.forca_geral >= 75;
 
--- Champions League: clubes das ligas europeias
+-- Champions League: so os clubes do jogo que disputam a Champions 2026/27
+-- (lista do Transfermarkt; os outros participantes nao estao cadastrados)
 INSERT INTO pacotes_jogadores (id_pacote, id_jogador)
 SELECT 4, j.id_jogador
 FROM jogadores j
 JOIN times_reais t ON t.id_time_real = j.id_time_real AND t.tipo = 'Clube'
-JOIN ligas l       ON l.id_liga = t.id_liga
-WHERE l.nome_liga IN ('Premier League', 'LaLiga', 'Serie A', 'Bundesliga', 'Ligue 1')
+WHERE t.nome_time IN (
+        'Manchester City', 'Arsenal', 'Liverpool', 'Manchester United', 'Aston Villa',
+        'Real Madrid', 'Barcelona', 'Atlético de Madrid', 'Villarreal', 'Real Betis',
+        'Inter de Milão', 'Napoli', 'Roma', 'Como',
+        'Bayern de Munique', 'Borussia Dortmund', 'RB Leipzig', 'Stuttgart',
+        'PSG', 'Lille', 'Lens')
   AND j.forca_geral >= 75;
 
--- Copa do Mundo: convocados das selecoes da Copa de 2026, de qualquer over
--- (o Brasil 2002 e uma selecao historica e nao entra)
+-- Copa do Mundo: convocados das selecoes da Copa de 2026 (liga Selecoes),
+-- de qualquer over
 INSERT INTO pacotes_jogadores (id_pacote, id_jogador)
 SELECT 5, j.id_jogador
 FROM jogadores j
 JOIN times_reais t ON t.id_time_real = j.id_time_real AND t.tipo = 'Selecao'
-WHERE t.nome_time <> 'Brasil 2002';
+JOIN ligas l       ON l.id_liga = t.id_liga
+WHERE l.nome_liga = 'Seleções';
+
+-- Prime: jogadores dos Times Especiais (times historicos, como o Brasil 2002)
+INSERT INTO pacotes_jogadores (id_pacote, id_jogador)
+SELECT 10, j.id_jogador
+FROM jogadores j
+JOIN times_reais t ON t.id_time_real = j.id_time_real
+JOIN ligas l       ON l.id_liga = t.id_liga
+WHERE l.nome_liga = 'Times Especiais';
 
 -- =====================================================================
 -- USUARIO ADMIN (conta de teste local; a senha esta so como hash)

@@ -136,13 +136,15 @@ $ligaInicial  = $ligasComTime[0] ?? null;
         <?php endforeach; ?>
     </div>
 
+    <?php /* loading="lazy": os escudos das ligas escondidas so carregam quando a
+             liga e aberta (antes a pagina baixava os de todas as ligas de uma vez) */ ?>
     <?php foreach ($ligasComTime as $chave): ?>
         <div class="grade-times" data-liga="<?= h($chave) ?>"<?= $chave === $ligaInicial ? '' : ' hidden' ?>>
             <?php foreach ($timesDaLiga[$chave] as $t): ?>
                 <button type="button" class="tile-time" data-id="<?= (int) $t['id_time_real'] ?>"
                         title="<?= h($t['nome_time']) ?>" aria-pressed="false">
                     <img src="<?= h(caminhoEscudo($t['escudo'])) ?>" alt="" referrerpolicy="no-referrer"
-                         onerror="this.style.visibility='hidden'">
+                         loading="lazy" width="64" height="64" onerror="this.style.visibility='hidden'">
                     <span><?= h($t['nome_time']) ?></span>
                 </button>
             <?php endforeach; ?>

@@ -226,10 +226,12 @@ function saldoUsuario(): int
 
 /* ---------------------------------------------------------------------
    RARIDADE DAS CARTAS
-   Regra do TCC: >=85 Lendario | 78-84 Epico | 73-77 Raro | <73 Comum
+   Regra do TCC: >=85 Lendario | 78-84 Epico | 73-77 Raro | <73 Comum,
+   mais a Prime (>=96), a melhor raridade do jogo (craques historicos).
    --------------------------------------------------------------------- */
 function definirRaridade(int $forca): string
 {
+    if ($forca >= 96) return 'Prime';
     if ($forca >= 85) return 'Lendario';
     if ($forca >= 78) return 'Epico';
     if ($forca >= 73) return 'Raro';
@@ -254,23 +256,24 @@ function rotuloRaridade(string $raridade): string
 
 /**
  * Selo da raridade que aparece no meio da carta: a imagem
- * img/raridade_comum.webp, _raro, _epico ou _lendario. O nome da raridade
+ * img/raridade_comum.webp, _raro, _epico, _lendario ou _prime. O nome da raridade
  * vai no alt e no title (aparece ao parar o mouse em cima).
  */
 function seloRaridade(string $raridade): string
 {
     $rotulo = rotuloRaridade($raridade);
-    return '<img class="selo-raridade" src="img/raridade_' . h(strtolower($raridade)) . '.webp"'
+    return '<img class="selo-raridade" src="img/raridade_' . h(strtolower($raridade)) . '.webp?v=3"'
          . ' alt="' . h($rotulo) . '" title="' . h($rotulo) . '">';
 }
 
 /**
  * Desenha a carta de um jogador (Minha Colecao e abertura de pacote), no
- * estilo das cartas de jogo: na lateral, over, sigla da posicao e escudo do
- * clube; no meio, o selo da raridade (que ja traz a silhueta do jogador);
+ * estilo das cartas de jogo: na lateral esquerda, over e sigla da posicao;
+ * na direita, icone da liga e escudo do clube; no meio, o selo da raridade (que ja traz a silhueta do jogador);
  * embaixo, o nome (e, na colecao, as posicoes secundarias).
  * $carta: nome, posicao, raridade, forca_geral e, se tiver, escudo,
- *         nome_time, quantidade_copias e posicoes_secundarias.
+ *         nome_time, imagem_liga, nome_liga, quantidade_copias e
+ *         posicoes_secundarias.
  * $classeExtra: classe a mais na carta (ex.: "carta-virada").
  * $dados: atributos data-* (ex.: ['posicao' => 'ATA'] vira data-posicao="ATA").
  */
@@ -283,20 +286,26 @@ function desenharCarta(array $carta, string $classeExtra = '', array $dados = []
     $copias = (int) ($carta['quantidade_copias'] ?? 1);
     ?>
     <div class="carta <?= h(classeRaridade($carta['raridade'])) ?> <?= h($classeExtra) ?>"<?= $atributos ?>>
-        <?php if ($copias > 1): ?>
-            <span class="copias" title="Cópias desta carta">x<?= $copias ?></span>
-        <?php endif; ?>
         <div class="carta-topo">
             <div class="carta-lado">
                 <div class="forca"><?= (int) $carta['forca_geral'] ?></div>
                 <div class="sigla"><?= h($carta['posicao']) ?></div>
+            </div>
+            <div class="carta-arte"><?= seloRaridade($carta['raridade']) ?></div>
+            <div class="carta-direita">
+                <?php if (!empty($carta['imagem_liga'])): ?>
+                    <img class="carta-liga" src="img/<?= h($carta['imagem_liga']) ?>"
+                         alt="<?= h($carta['nome_liga'] ?? '') ?>" title="<?= h($carta['nome_liga'] ?? '') ?>">
+                <?php endif; ?>
                 <?php if (array_key_exists('escudo', $carta)): ?>
                     <img class="carta-escudo" src="<?= h(caminhoEscudo($carta['escudo'])) ?>"
                          alt="<?= h($carta['nome_time'] ?? '') ?>" title="<?= h($carta['nome_time'] ?? '') ?>"
                          referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">
                 <?php endif; ?>
+                <?php if ($copias > 1): ?>
+                    <span class="copias" title="Cópias desta carta">x<?= $copias ?></span>
+                <?php endif; ?>
             </div>
-            <div class="carta-arte"><?= seloRaridade($carta['raridade']) ?></div>
         </div>
         <div class="nome"><?= h($carta['nome']) ?></div>
         <?php if (!empty($carta['posicoes_secundarias'])): ?>
@@ -922,10 +931,12 @@ function jogadoresDaColecao(int $idUsuario): array
     $sql = conectar()->prepare(
         'SELECT j.id_jogador, j.id_time_real, j.nome, j.posicao, j.raridade,
                 j.forca_geral, c.quantidade_copias, t.nome_time, t.escudo,
+                l.nome_liga, l.imagem AS imagem_liga,
                 ' . SQL_POSICOES_SECUNDARIAS . '
          FROM colecao_usuario c
          JOIN jogadores j    ON j.id_jogador   = c.id_jogador
          JOIN times_reais t  ON t.id_time_real = j.id_time_real
+         LEFT JOIN ligas l   ON l.id_liga      = t.id_liga
          WHERE c.id_usuario = ?
          ORDER BY j.forca_geral DESC'
     );

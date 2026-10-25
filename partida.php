@@ -188,7 +188,8 @@ function textoEvento(array $evento): string
     return match ($evento['tipo']) {
         'gol'      => 'Gol de ' . $evento['jogador'],
         'amarelo'  => 'Cartão amarelo — ' . $evento['jogador'],
-        'vermelho' => 'Cartão vermelho — ' . $evento['jogador'],
+        'vermelho' => 'Cartão vermelho — ' . $evento['jogador']
+                      . (($evento['motivo'] ?? '') === 'segundo amarelo' ? ' (2º amarelo)' : ''),
         default    => $evento['jogador'],
     };
 }

@@ -201,7 +201,8 @@ require __DIR__ . '/php/includes/cabecalho.php';
         <?php foreach ($colecao as $carta):
             $botaoVender = '<div class="carta-rodape"><a class="botao botao-cinza botao-vender" href="colecao.php?vender='
                          . (int) $carta['id_jogador'] . '">Vender &middot; '
-                         . valorDeVenda((int) $carta['forca_geral']) . ' moedas</a></div>';
+                         . valorDeVenda((int) $carta['forca_geral'])
+                         . ' <img src="img/moeda.webp" alt="moedas" class="moeda-botao"></a></div>';
         ?>
             <?php desenharCarta($carta, '', ['posicao' => $carta['posicao']], $botaoVender); ?>
         <?php endforeach; ?>

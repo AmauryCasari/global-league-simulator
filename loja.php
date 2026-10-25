@@ -36,10 +36,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // ---- Cartas que podem sair deste pacote (com o clube, para o escudo na abertura)
     $buscaCartas = $banco->prepare(
-        'SELECT j.id_jogador, j.nome, j.posicao, j.raridade, j.forca_geral, t.nome_time, t.escudo
+        'SELECT j.id_jogador, j.nome, j.posicao, j.raridade, j.forca_geral, t.nome_time, t.escudo,
+                l.nome_liga, l.imagem AS imagem_liga
          FROM pacotes_jogadores pj
          JOIN jogadores j   ON j.id_jogador = pj.id_jogador
          JOIN times_reais t ON t.id_time_real = j.id_time_real
+         LEFT JOIN ligas l  ON l.id_liga = t.id_liga
          WHERE pj.id_pacote = ?'
     );
     $buscaCartas->execute([$idPacote]);
@@ -334,7 +336,9 @@ require __DIR__ . '/php/includes/cabecalho.php';
 
             <?php if (!$temSaldo): ?>
                 <div class="aviso aviso-erro"><?= h(msg('Msg7', 'erro')) ?></div>
-                <a class="botao botao-cinza" href="loja.php">Voltar para a loja</a>
+                <div class="linha-botoes">
+                    <a class="botao botao-cinza" href="loja.php">Voltar para a loja</a>
+                </div>
             <?php else: ?>
                 <form method="post" action="loja.php" class="linha-botoes">
                     <?php campoCsrf(); ?>

@@ -40,6 +40,7 @@ define('BILHETES_PACOTE', [
     'Libertadores'     => [0, 4, 8, 4, 2],
     'Champions League' => [0, 2, 4, 4, 4],
     'Copa do Mundo'    => [1, 4, 6, 4, 3],
+    'Prime'            => [0, 6, 5, 3, 2],
 ]);
 
 /* Venda de jogadores da colecao: quantas moedas o usuario recebe por UMA
@@ -51,7 +52,8 @@ define('VALOR_VENDA', [
     75 => 4,    // 75 a 79
     80 => 8,    // 80 a 84
     85 => 15,   // 85 a 89
-    90 => 30,   // 90 ou mais
+    90 => 30,   // 90 a 95
+    96 => 60,   // 96 ou mais (raridade Prime)
 ]);
 
 /* A colecao nunca fica com menos jogadores DIFERENTES do que isto: com 16

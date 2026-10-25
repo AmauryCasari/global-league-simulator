@@ -1,0 +1,5 @@
+# Escudos dos times: o navegador guarda por 30 dias e nao pergunta de novo ao
+# servidor a cada pagina. Se um escudo mudar, troque o nome do arquivo.
+<IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=2592000"
+</IfModule>
