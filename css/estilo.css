@@ -393,10 +393,10 @@ input[type=color] {
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 16px;
 }
-/* Carta no estilo das cartas de jogo: na lateral, over, sigla da posicao e
-   escudo do clube; no meio, o selo da raridade (que ja traz a silhueta do
-   jogador); embaixo, o nome. A borda em volta tem a cor da raridade
-   (--cor-raridade, definida nas classes r-* logo abaixo). */
+/* Carta no estilo das cartas de jogo: na lateral esquerda, over e sigla da
+   posicao; na direita, icone da liga, escudo do clube e copias; no meio, o
+   selo da raridade (a silhueta do jogador); embaixo, o nome. A borda em volta
+   tem a cor da raridade (--cor-raridade, definida nas classes r-* abaixo). */
 .carta {
     background: var(--fundo-caixa);
     border: 3px solid var(--cor-raridade, var(--borda));
@@ -561,27 +561,6 @@ input[type=color] {
     display: inline-block; margin: auto 0 14px; padding-top: 14px;
     color: var(--amarelo); font-family: var(--fonte-numero);
     font-weight: 700; font-size: 19px;
-}
-
-/* ---- Times (escolha de time / adversario) -------------------------- */
-.lista-times { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px,1fr)); gap: 12px; }
-.time-card {
-    background: var(--fundo-caixa); border: 1px solid var(--borda);
-    border-radius: var(--canto); padding: 16px; text-align: center; cursor: pointer;
-    color: var(--texto);
-}
-.time-card:hover, .time-card.selecionado {
-    border-color: var(--azul); background: var(--fundo-caixa2); text-decoration: none;
-}
-.time-card img, .time-card .escudo-txt { width: 58px; height: 58px; object-fit: contain; margin-bottom: 10px; }
-.time-card .nome-time {
-    font-family: var(--fonte-titulo); font-weight: 700; font-size: 18px;
-    text-transform: uppercase; letter-spacing: .5px;
-}
-.time-card .pais { font-size: 12px; color: var(--texto-fraco); }
-.time-card .forca-time {
-    margin-top: 8px; font-size: 13px; color: var(--azul-claro);
-    font-family: var(--fonte-numero); font-weight: 700;
 }
 
 /* ---- Campo de futebol (escalacao / gerenciar time) ----------------- */
@@ -819,8 +798,6 @@ input[type=color] {
 .eventos .ev-gol { width: 30px; height: 30px; }
 .eventos .ev-cartao { width: 14px; height: 21px; object-fit: contain; }
 .eventos .quem-time { color: var(--texto-fraco); font-size: 12px; margin-left: auto; }
-.cartao-vermelho { color: var(--vermelho); }
-.cartao-amarelo  { color: var(--amarelo); }
 
 /* ---- Tabela do historico ------------------------------------------- */
 .tabela { width: 100%; border-collapse: collapse; font-size: 17px; font-weight: 600; }   /* mesmo tamanho do botao Voltar */
@@ -928,14 +905,6 @@ input[type=color] {
 }
 .resultados-rodada .jogo-usuario { color: var(--azul-claro); font-weight: 600; }
 
-.escudo-txt {
-    display: inline-flex; align-items: center; justify-content: center;
-    border-radius: 50%; background: var(--fundo-caixa2);
-    border: 1px solid var(--borda);
-    color: var(--azul-claro);
-    font-family: var(--fonte-titulo);
-    font-weight: 700; font-size: 22px;
-}
 .duas-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .colunas-escalacao { grid-template-columns: 3fr 2fr; }
 /* A lista de titulares tem a mesma altura do campo: as linhas se esticam
@@ -1315,16 +1284,12 @@ body.tela-auth .conteudo { position: relative; z-index: 1; }
     .confronto-x { font-size: 18px; }
     .cartao-time-interrogacao { font-size: 48px; }
 
-    /* loja e listas de times tambem em duas colunas */
+    /* loja tambem em duas colunas */
     .grade-pacotes { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
     .pacote { padding: 16px 12px; }
     .pacote .icone { font-size: 30px; }
     .pacote .pacote-imagem { max-width: 130px; }
     .pacote .nome-pacote { font-size: 13px; }
-    .lista-times { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-    .time-card { padding: 13px 10px; }
-    .time-card img, .time-card .escudo-txt { width: 46px; height: 46px; }
-    .time-card .nome-time { font-size: 15px; }
 
     /* placar da partida */
     .placar { padding: 20px 10px; gap: 8px; }

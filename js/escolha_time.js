@@ -27,11 +27,11 @@ function esc(texto) {
     return div.innerHTML;
 }
 
-/* Caminho do escudo: arquivo local ("milan.svg") ou URL completa da
-   internet ("https://..."), igual a funcao caminhoEscudo() do PHP. */
+/* Caminho do escudo: arquivo local ("escudos/flamengo.webp") ou URL completa
+   da internet ("https://..."), igual a funcao caminhoEscudo() do PHP. */
 function caminhoEscudo(valor) {
     valor = String(valor || '').trim();
-    if (valor === '' || valor === 'escudo_padrao.svg') { return 'img/escudo_padrao.webp'; }
+    if (valor === '') { return 'img/escudo_padrao.webp'; }
     if (valor.indexOf('http://') === 0 || valor.indexOf('https://') === 0) { return valor; }
     return 'img/' + valor;
 }

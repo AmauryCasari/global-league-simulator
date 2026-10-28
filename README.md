@@ -48,7 +48,7 @@ C:\xampp\htdocs\global-league-simulator\index.php
 3. Clique em **Escolher arquivo** e selecione o arquivo `database.sql` que está na pasta do projeto.
 4. Role a página até o final e clique em **Executar** (ou *Go*).
 5. Deve aparecer uma mensagem verde de sucesso e, na coluna da esquerda, o banco
-   **global_league_simulator** com 10 tabelas.
+   **global_league_simulator** com 14 tabelas.
 
 > **Atenção:** o `database.sql` apaga e recria o banco toda vez que é importado.
 > Se você já estiver jogando e importar de novo, perde os usuários e as cartas.
@@ -117,9 +117,11 @@ Depois acesse <http://localhost:8000>. (O MySQL precisa estar rodando do mesmo j
 O sistema tem dois modos:
 
 ### Modo Mundo
-Você escolhe um dos times reais já cadastrados (Corinthians, Milan, São Paulo ou Barcelona),
-escolhe manualmente o adversário, ajusta o esquema tático e o estilo de jogo, e simula um
-**amistoso**. Amistosos **não dão moedas**.
+Você escolhe um dos 168 times reais cadastrados — clubes do Brasileirão, Premier League,
+LaLiga, Serie A, Ligue 1 e Bundesliga, as 48 seleções da Copa de 2026 e os Times Especiais
+(Brasil 2002, Brasil 1970, Barcelona 2012 e Manchester United 2008), com um filtro por liga —,
+escolhe o adversário, ajusta o esquema tático e o estilo de jogo, e simula um **amistoso**.
+Amistosos **não dão moedas**.
 
 ### Modo Meu Time
 1. Você cria a identidade do seu clube (nome, escudo e cor).
@@ -128,9 +130,19 @@ escolhe manualmente o adversário, ajusta o esquema tático e o estilo de jogo, 
    (ou usa o botão *Escalar automaticamente*).
 4. Em **Jogar**, o sistema sorteia um adversário do seu nível de força e simula a partida.
    Aqui você **ganha moedas**: 30 pela vitória, 15 pelo empate e 5 pela derrota.
+5. Em **Campeonato**, seu clube enfrenta mais 7 clubes, todos contra todos; os três primeiros
+   ganham prêmio em moedas (100, 50 e 25).
 
-Você precisa de **11 jogadores diferentes** na coleção para conseguir escalar o time.
+Na **Coleção** você pode vender cartas (a coleção nunca fica com menos de 16 jogadores
+diferentes). Quem é expulso numa partida do Meu Time fica suspenso na seguinte.
 Se estiver sem moedas, jogue no Modo Meu Time para ganhar mais.
+
+### Cartas, raridades e pacotes
+Cada jogador tem um **over** (força geral) e uma raridade, que sai do over:
+Comum (até 72), Raro (73–77), Épico (78–84), Lendário (85–95) e **Prime** (96 ou mais).
+A **Loja** tem pacotes de 3 cartas: um por liga, Libertadores, Champions League, Copa do Mundo
+(seleções da Copa de 2026) e Prime (Times Especiais). Antes de comprar, a loja mostra os
+jogadores do pacote e a chance de cada faixa de over.
 
 ---
 
@@ -142,7 +154,7 @@ global-league-simulator/
 │   └── estilo.css              folha de estilo única (tema escuro)
 ├── js/
 │   ├── geral.js                funções usadas em todas as telas
-│   ├── escolha_time.js         filtro de país e exibição do elenco
+│   ├── escolha_time.js         filtro por liga e cartão do time escolhido
 │   ├── colecao.js              filtro da coleção por posição
 │   ├── abrir_pacote.js         animação de abertura de pacote
 │   └── gerenciar_time.js       campo interativo e painel lateral
@@ -153,12 +165,15 @@ global-league-simulator/
 │   │   ├── funcoes.php         mensagens do sistema, táticas, funções gerais
 │   │   ├── protege.php         bloqueia páginas para quem não está logado
 │   │   ├── campo.php           desenho do campo de futebol
+│   │   ├── campeonato.php      regras do campeonato do Meu Time
+│   │   ├── seletor_times.php   escolha de time do Modo Mundo (filtro por liga)
 │   │   ├── cabecalho.php       topo padrão das telas
 │   │   └── rodape.php          rodapé padrão das telas
 │   └── simulacao/
 │       ├── motor.php           motor de simulação (Poisson) e gravação da partida
 │       └── preparar_partida.php monta os dois times antes de simular
-├── img/                        escudos, ícones dos pacotes e avatar
+├── img/                        ícones, imagens das ligas e dos pacotes e avatar
+│   └── escudos/                escudos de todos os times (WebP, guardados no navegador por 30 dias)
 ├── database.sql                script que cria e popula o banco
 ├── index.php                   tela de login
 └── README.md                   este arquivo
@@ -183,6 +198,7 @@ global-league-simulator/
 | `meu_time.php` | [Meu Time] Painel do clube |
 | `gerenciar_time.php` | [Meu Time] Gerenciamento do elenco |
 | `jogar_partida.php` | [Meu Time] Sorteio do adversário |
+| `campeonato.php` | [Meu Time] Campeonato |
 | `historico.php` | Histórico de partidas |
 | `perfil.php` | Gerenciar usuário |
 
@@ -193,9 +209,10 @@ global-league-simulator/
 O cálculo está em `php/simulacao/motor.php`, todo comentado. Em resumo:
 
 1. **Força por setor** — os 11 titulares são divididos em defesa (GOL, LD, LE, ZAG),
-   meio (VOL, MC) e ataque (PD, PE, ATA). O goleiro pesa 1,5 na média da defesa.
+   meio (VOL, MC, MAT, ME, MD) e ataque (PD, PE, ATA). O goleiro pesa 1,5 na média da
+   defesa. Quem joga fora da sua posição (natural ou secundária) perde pontos de over.
 
-2. **Ajuste tático** — o esquema (4-4-2, 4-3-3, 4-2-3-1, 3-5-2, 5-3-2) e o estilo
+2. **Ajuste tático** — o esquema (4-4-2, 4-3-3, 4-2-3-1, 3-4-3, 3-5-2, 5-3-2) e o estilo
    (Equilibrado, Ofensivo, Defensivo, Contra-Ataque, Posse de Bola) aplicam
    percentuais de bônus/penalidade no ataque, na defesa e na posse.
 
@@ -214,7 +231,8 @@ O cálculo está em `php/simulacao/motor.php`, todo comentado. Em resumo:
    dos gols de uma partida.
 
 5. **Eventos** — quem marcou (atacantes têm mais chance), em que minuto, e os cartões
-   (0 a 4 amarelos por jogo; vermelho em cerca de 8% das partidas).
+   (0 a 4 amarelos por jogo; vermelho em cerca de 8% das partidas). O segundo amarelo do
+   mesmo jogador vira vermelho, e quem é expulso não marca nem leva cartão depois.
 
 6. **Posse de bola** — sai da diferença entre os meio-campos mais o ajuste do estilo,
    limitada entre 25% e 75%.
@@ -247,6 +265,6 @@ Quer deixar o jogo mais ou menos goleador? Mude as constantes no topo do `motor.
 | "Não foi possível conectar ao banco de dados" | O MySQL não está ligado no XAMPP, ou usuário/senha em `config.php` estão errados. |
 | A página aparece como texto/código | Você abriu o arquivo direto (`file:///...`). Precisa acessar por `http://localhost/...` com o Apache ligado. |
 | "Loja indisponível no momento" | O `database.sql` não foi importado, ou foi importado só em parte. Importe de novo. |
-| Escudos não aparecem | Confira se a pasta `img/` foi copiada junto com o resto do projeto. |
+| Escudos não aparecem | Confira se a pasta `img/escudos/` foi copiada junto com o resto do projeto. |
 | Não consigo escalar o time | É preciso ter 11 jogadores **diferentes** na coleção. Compre mais pacotes na loja. |
 | Estou sem moedas | Jogue partidas no modo **Meu Time** — só elas dão moedas (amistosos não dão). |

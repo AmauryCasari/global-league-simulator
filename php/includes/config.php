@@ -27,8 +27,9 @@ define('MOEDAS_DERROTA',  5);
 define('MOEDAS_INICIAIS', 100);
 
 /* Pacotes da loja (RF7). Cada carta e sorteada entre os jogadores que
-   podem sair no pacote (tabela pacotes_jogadores: nos pacotes de liga, todo
-   o elenco dos clubes da liga; nos outros, over 75 ou mais). Cada jogador entra no sorteio com um numero de
+   podem sair no pacote (tabela pacotes_jogadores: nos pacotes de liga, na Copa
+   do Mundo e no Prime, o elenco inteiro; na Libertadores e na Champions, over
+   75 ou mais). Cada jogador entra no sorteio com um numero de
    "bilhetes" que depende da faixa do over dele -- mais bilhetes, mais
    chance. Na mesma abertura o jogador nao se repete.
    FAIXAS_OVER: onde comeca cada faixa (ate 74, 75-79, 80-84, 85-89, 90+).

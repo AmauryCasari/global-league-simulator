@@ -68,8 +68,8 @@ CREATE TABLE times_reais (
     nome_time     VARCHAR(100)  NOT NULL,
     escudo        VARCHAR(255)  NOT NULL,
     pais_origem   VARCHAR(50)   NOT NULL,
-    -- 'Clube' ou 'Selecao'. So os clubes entram nos pacotes da loja; as
-    -- selecoes existem apenas no Modo Mundo (ver os pacotes mais abaixo).
+    -- 'Clube' ou 'Selecao'. As selecoes so saem no pacote Copa do Mundo (e as
+    -- historicas, dos Times Especiais, no Prime) -- ver os pacotes mais abaixo.
     tipo          ENUM('Clube','Selecao') NOT NULL DEFAULT 'Clube',
     nivel_forca   INT           NOT NULL DEFAULT 0,
     -- Esquema tatico que melhor encaixa no elenco (ver melhorEsquemaDoElenco()

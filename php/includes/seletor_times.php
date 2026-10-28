@@ -174,4 +174,4 @@ $ligaInicial  = $ligasComTime[0] ?? null;
 const TIMES    = <?= json_encode(array_values($times), JSON_UNESCAPED_UNICODE) ?>;
 const MEU_TIME = <?= $modoConfronto ? json_encode($meuTimeCartao, JSON_UNESCAPED_UNICODE) : 'null' ?>;
 </script>
-<script src="js/escolha_time.js?v=13"></script>
+<script src="js/escolha_time.js?v=14"></script>

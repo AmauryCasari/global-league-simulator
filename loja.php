@@ -273,19 +273,13 @@ function formatarPorcentagem(float $valor): string
 }
 
 /**
- * Imagem do pacote: a foto em img/pacote_N.webp, se existir; senao o icone
- * antigo em img/pacote_N.svg; senao nada (a tela mostra um icone padrao).
- * O N e o id do pacote (1 a 9, na ordem do database.sql).
+ * Imagem do pacote: img/pacote_N.webp, onde N e o id do pacote (1 a 10, na
+ * ordem do database.sql). Sem a imagem, a tela mostra um icone padrao.
  */
 function imagemDoPacote(int $idPacote): ?string
 {
-    foreach (['webp', 'svg'] as $extensao) {
-        $caminho = 'img/pacote_' . $idPacote . '.' . $extensao;
-        if (is_file(__DIR__ . '/' . $caminho)) {
-            return $caminho;
-        }
-    }
-    return null;
+    $caminho = 'img/pacote_' . $idPacote . '.webp';
+    return is_file(__DIR__ . '/' . $caminho) ? $caminho : null;
 }
 
 $tituloPagina  = 'Loja';

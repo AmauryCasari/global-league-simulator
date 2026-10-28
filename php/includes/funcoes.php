@@ -190,8 +190,7 @@ function validarUrlFoto(string $valor, string $paginaVolta): ?string
 function caminhoFotoPerfil(?array $usuario): string
 {
     $foto = trim((string) ($usuario['foto_perfil'] ?? ''));
-    // avatar.png era o nome antigo da foto padrao (usuarios cadastrados antes da troca)
-    if ($foto === '' || $foto === 'avatar.png') {
+    if ($foto === '') {
         return 'img/avatar.webp';
     }
     if (str_starts_with($foto, 'http://') || str_starts_with($foto, 'https://')) {
@@ -228,15 +227,9 @@ function saldoUsuario(): int
    RARIDADE DAS CARTAS
    Regra do TCC: >=85 Lendario | 78-84 Epico | 73-77 Raro | <73 Comum,
    mais a Prime (>=96), a melhor raridade do jogo (craques historicos).
+   A raridade de cada jogador e calculada pelo over no database.sql (UPDATE
+   jogadores SET raridade = CASE ...); aqui ficam so as funcoes de exibicao.
    --------------------------------------------------------------------- */
-function definirRaridade(int $forca): string
-{
-    if ($forca >= 96) return 'Prime';
-    if ($forca >= 85) return 'Lendario';
-    if ($forca >= 78) return 'Epico';
-    if ($forca >= 73) return 'Raro';
-    return 'Comum';
-}
 
 /** Classe CSS que pinta a borda/selo da carta conforme a raridade. */
 function classeRaridade(string $raridade): string
@@ -975,8 +968,7 @@ function mediaForca(array $jogadores): int
 function caminhoEscudo(?string $valor): string
 {
     $valor = trim((string) $valor);
-    // escudo_padrao.svg era o nome antigo do escudo padrao (clubes criados antes da troca)
-    if ($valor === '' || $valor === 'escudo_padrao.svg') {
+    if ($valor === '') {
         return 'img/escudo_padrao.webp';
     }
     if (str_starts_with($valor, 'http://') || str_starts_with($valor, 'https://')) {
