@@ -23,6 +23,16 @@ function prepararTimesDaPartida(): ?array
         return null;
     }
 
+    /* O adversario guardado precisa ser do modo atual: amistoso so no Mundo;
+       partida avulsa (Competitiva) e de campeonato so no Meu Time. Se o
+       usuario trocou de modo no meio do caminho, o adversario antigo e
+       descartado e ele escolhe outro. */
+    $tiposDoModo = ['Mundo' => ['Amistoso'], 'Meu Time' => ['Competitiva', 'Campeonato']];
+    if (!in_array($tipo, $tiposDoModo[$modo] ?? [], true)) {
+        unset($_SESSION['adversario_escolhido'], $_SESSION['tatica_adversario'], $_SESSION['jogo_campeonato']);
+        return null;
+    }
+
     $idAdversario = (int) $_SESSION['adversario_escolhido'];
 
     // ---- Dados do time adversario (sempre um time real)

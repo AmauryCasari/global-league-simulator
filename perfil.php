@@ -30,6 +30,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         definirAvisoTexto('Digite um e-mail válido.', 'erro');
         irPara('perfil.php');
     }
+    // mesmos limites das colunas do banco (e do maxlength do formulario)
+    if (mb_strlen($nome) > 50 || mb_strlen($email) > 100) {
+        definirAvisoTexto('O nome pode ter até 50 caracteres e o e-mail até 100.', 'erro');
+        irPara('perfil.php');
+    }
 
     $banco = conectar();
 

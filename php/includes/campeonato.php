@@ -100,12 +100,14 @@ function iniciarCampeonato(int $idUsuario, int $forcaUsuario): int
 {
     $banco = conectar();
 
-    /* Rivais: clubes do Modo Mundo (selecao fica de fora), ordenados pela
+    /* Rivais: clubes do Modo Mundo (selecao e Times Especiais ficam de fora), ordenados pela
        diferenca de forca em relacao ao usuario. Dos 10 mais parecidos,
        7 sao sorteados: o campeonato fica equilibrado, mas nunca igual. */
     $clubes = $banco->query(
-        "SELECT id_time_real, nivel_forca FROM times_reais
-         WHERE tipo = 'Clube' AND disponivel_mundo = 1"
+        "SELECT t.id_time_real, t.nivel_forca FROM times_reais t
+         LEFT JOIN ligas l ON l.id_liga = t.id_liga
+         WHERE t.tipo = 'Clube' AND t.disponivel_mundo = 1
+           AND COALESCE(l.nome_liga, '') <> 'Times Especiais'"
     )->fetchAll();
 
     if (count($clubes) < CAMPEONATO_RIVAIS || (CAMPEONATO_RIVAIS + 1) % 2 !== 0) {

@@ -121,7 +121,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     irPara('abrir_pacote.php');
 }
 
-/** Faixa do over: 0 = 75 a 79, 1 = 80 a 84, 2 = 85 a 89, 3 = 90 ou mais; null = abaixo de 75. */
+/** Faixa do over (indice de FAIXAS_OVER): 0 = ate 74, 1 = 75 a 79, 2 = 80 a 84, 3 = 85 a 89, 4 = 90 ou mais. */
 function faixaDoOver(int $over): ?int
 {
     $faixa = null;

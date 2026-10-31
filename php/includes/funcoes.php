@@ -183,8 +183,8 @@ function validarUrlFoto(string $valor, string $paginaVolta): ?string
 
 /**
  * Caminho da foto de um usuario, pronto para usar num <img src="...">.
- * Times reais/clubes guardam um nome de arquivo local ("avatar.webp") ou
- * um endereco completo da internet ("https://..."), digitado pelo
+ * A foto e um nome de arquivo local da pasta /img ("avatar.webp", a padrao)
+ * ou um endereco completo da internet ("https://..."), digitado pelo
  * usuario -- mesma ideia usada em caminhoEscudo().
  */
 function caminhoFotoPerfil(?array $usuario): string
@@ -961,9 +961,9 @@ function mediaForca(array $jogadores): int
 
 /**
  * Monta o caminho da imagem do escudo.
- * Times reais guardam um nome de arquivo ("milan.svg") que fica na pasta
- * /img. O clube criado pelo usuario pode guardar um endereco completo da
- * internet ("https://..."), digitado na tela de criacao do time.
+ * Times reais guardam um arquivo da pasta /img ("escudos/milan.webp"). O
+ * clube criado pelo usuario pode guardar um endereco completo da internet
+ * ("https://..."), digitado na tela de criacao do time.
  */
 function caminhoEscudo(?string $valor): string
 {

@@ -34,6 +34,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         definirAvisoTexto('Digite um e-mail válido.', 'erro');
         irPara('cadastro.php');
     }
+    // mesmos limites das colunas do banco (e do maxlength do formulario)
+    if (mb_strlen($nome) > 50 || mb_strlen($email) > 100) {
+        definirAvisoTexto('O nome pode ter até 50 caracteres e o e-mail até 100.', 'erro');
+        irPara('cadastro.php');
+    }
     if (strlen($senha) < 4) {
         definirAvisoTexto('A senha precisa ter pelo menos 4 caracteres.', 'erro');
         irPara('cadastro.php');

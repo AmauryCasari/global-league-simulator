@@ -8,6 +8,10 @@
 -- Este arquivo APAGA e RECRIA o banco. Nao rode em producao com dados reais.
 -- =====================================================================
 
+-- O arquivo esta em UTF-8: sem esta linha, a importacao pelo terminal grava
+-- os acentos errados ("SÃ£o Paulo" em vez de "São Paulo").
+SET NAMES utf8mb4;
+
 DROP DATABASE IF EXISTS global_league_simulator;
 CREATE DATABASE global_league_simulator
     DEFAULT CHARACTER SET utf8mb4
@@ -4936,7 +4940,7 @@ UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'T
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (168, 'Edwin van der Sar', 'GOL', 89),
-(168, 'Tomasz Kuszczak', 'GOL', 74),
+(168, 'Tomasz Kuszczak', 'GOL', 75),
 (168, 'Wes Brown', 'LD', 82),
 (168, 'Patrice Evra', 'LE', 87),
 (168, 'Rio Ferdinand', 'ZAG', 89),

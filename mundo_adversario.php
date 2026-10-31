@@ -17,6 +17,11 @@ if (empty($_SESSION['time_escolhido'])) {
 
 $idMeuTime = (int) $_SESSION['time_escolhido'];
 
+/* Esta tela pertence ao Modo Mundo. O usuario pode chegar aqui vindo do Meu
+   Time (ex.: "Jogar outra partida" de um amistoso antigo, no historico);
+   sem isso, o amistoso escolhido seria jogado com o clube do Meu Time. */
+$_SESSION['modo_jogo'] = 'Mundo';
+
 /* ---- Carrega as equipes adversarias (todas menos a minha) ---------- */
 try {
     $consulta = conectar()->prepare(

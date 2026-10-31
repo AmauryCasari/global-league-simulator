@@ -43,8 +43,10 @@ $forcaUsuario = mediaForca(
    Assim o confronto e sempre equilibrado, mas nunca previsivel. */
 try {
     $times = conectar()
-        ->query('SELECT id_time_real, nome_time, escudo, pais_origem, nivel_forca
-                 FROM times_reais WHERE disponivel_mundo = 1')
+        ->query("SELECT t.id_time_real, t.nome_time, t.escudo, t.pais_origem, t.nivel_forca
+                 FROM times_reais t LEFT JOIN ligas l ON l.id_liga = t.id_liga
+                 WHERE t.disponivel_mundo = 1
+                   AND COALESCE(l.nome_liga, '') <> 'Times Especiais'")  // historicos ficam so no Modo Mundo
         ->fetchAll();
 } catch (PDOException $e) {
     $times = [];

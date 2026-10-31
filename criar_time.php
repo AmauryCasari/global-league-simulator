@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // ---- Escudo e opcional; se vier preenchido precisa ser um endereco valido
-    if ($escudo !== '' && !filter_var($escudo, FILTER_VALIDATE_URL)) {
+    if ($escudo !== '' && (!filter_var($escudo, FILTER_VALIDATE_URL) || !preg_match('#^https?://#i', $escudo))) {
         definirAvisoTexto('O endereço do escudo precisa começar com http:// ou https://.', 'erro');
         irPara('criar_time.php');
     }
