@@ -46,7 +46,7 @@ define('BILHETES_PACOTE', [
 
 /* Venda de jogadores da colecao: quantas moedas o usuario recebe por UMA
    carta, pelo over dele (a chave e o over minimo de cada faixa). Os valores
-   ficam bem abaixo do preco dos pacotes (20 a 70 moedas por 3 cartas), para
+   ficam bem abaixo do preco dos pacotes (20 a 100 moedas por 3 cartas), para
    que comprar e vender nunca de lucro. */
 define('VALOR_VENDA', [
     0  => 2,    // abaixo de 75 (elenco inicial)

@@ -114,8 +114,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $colecao   = jogadoresDaColecao(idUsuario());
 $titulares = titularesDoMeuTime(idUsuario());
 
-// Posicoes que o usuario realmente tem (para montar os botoes de filtro)
-$posicoesDisponiveis = array_values(array_unique(array_column($colecao, 'posicao')));
+// Posicoes que o usuario realmente tem (para montar os botoes de filtro), na
+// ordem do campo -- do goleiro ao atacante --, e nao na ordem das cartas
+$posicoesDisponiveis = array_values(array_intersect(
+    array_keys(POSICOES_COMPATIVEIS), array_column($colecao, 'posicao')
+));
 
 // Se o usuario clicou em "Vender", mostramos a confirmacao dessa carta
 $idVender    = (int) ($_GET['vender'] ?? 0);
@@ -125,7 +128,9 @@ foreach ($colecao as $c) {
 }
 
 $tituloPagina  = 'Coleção';
-$mostrarVoltar = 'menu.php';
+/* Voltar: da confirmacao de venda volta para a colecao; da colecao, para o
+   Meu Time, que e de onde se chega aqui. */
+$mostrarVoltar = $cartaVender ? 'colecao.php' : 'meu_time.php';
 require __DIR__ . '/php/includes/cabecalho.php';
 ?>
 
@@ -144,8 +149,8 @@ require __DIR__ . '/php/includes/cabecalho.php';
     <div class="aviso aviso-ok"><?= h(msg('Msg8', 'ok')) ?></div>
 
     <p class="subtitulo subtitulo-grande">
-        <?= count($colecao) ?> jogador(es) diferente(s) &middot;
-        <?= array_sum(array_column($colecao, 'quantidade_copias')) ?> carta(s) no total.
+        <?= h(plural(count($colecao), 'jogador diferente', 'jogadores diferentes')) ?>,
+        <?= h(plural((int) array_sum(array_column($colecao, 'quantidade_copias')), 'carta', 'cartas')) ?> no total.
     </p>
 
     <?php if ($cartaVender):
@@ -174,7 +179,8 @@ require __DIR__ . '/php/includes/cabecalho.php';
             </p>
 
             <?php if ($motivoVenda !== null): ?>
-                <div class="aviso aviso-erro"><?= h($motivoVenda) ?></div>
+                <?php /* aviso-fixo: o motivo fica na tela (a classe .aviso some sozinha) */ ?>
+                <div class="aviso-fixo"><?= h($motivoVenda) ?></div>
                 <a class="botao botao-cinza" href="colecao.php">Voltar</a>
             <?php else: ?>
                 <form method="post" action="colecao.php" class="linha-botoes">
@@ -200,9 +206,9 @@ require __DIR__ . '/php/includes/cabecalho.php';
     <div class="grade-cartas" id="grade-colecao">
         <?php foreach ($colecao as $carta):
             $botaoVender = '<div class="carta-rodape"><a class="botao botao-cinza botao-vender" href="colecao.php?vender='
-                         . (int) $carta['id_jogador'] . '">Vender &middot; '
+                         . (int) $carta['id_jogador'] . '">Vender por '
                          . valorDeVenda((int) $carta['forca_geral'])
-                         . ' <img src="img/moeda.webp" alt="moedas" class="moeda-botao"></a></div>';
+                         . ' <img src="img/moeda.webp?v=2" alt="moedas" class="moeda-botao"></a></div>';
         ?>
             <?php desenharCarta($carta, '', ['posicao' => $carta['posicao']], $botaoVender); ?>
         <?php endforeach; ?>

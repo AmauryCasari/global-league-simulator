@@ -146,27 +146,18 @@ $barraVisitante = corLegivelNoFundoEscuro($corVisitante);
 $posseM = (int) ($estatisticas['posse_mandante'] ?? 50);
 $posseV = (int) ($estatisticas['posse_visitante'] ?? 50);
 
-/* Para onde vai o botao "Jogar outra partida".
-   Mandar sempre para modo.php obriga o usuario a refazer TODA a escolha
-   (modo -> time -> adversario) so para jogar de novo. Aqui o botao volta
-   para o ponto mais proximo de uma nova partida:
-     - Meu Time: a tela do clube, que ja tem o botao "Jogar";
-     - Mundo:    a escolha de adversario, mantendo o time que ele escolheu
-                 (o time escolhido continua na sessao depois da partida). */
 /* Partida de campeonato: rodada, situacao do campeonato e atalho para a tabela */
 $campeonatoDaPartida = $partidaSalva['tipo_partida'] === 'Campeonato'
     ? campeonatoDaPartida((int) $partidaSalva['id_partida'])
     : null;
 
-if ($campeonatoDaPartida) {
-    $jogarDeNovo = 'campeonato.php';
-} elseif ($partidaSalva['modo_jogo'] === 'Meu Time') {
-    $jogarDeNovo = 'meu_time.php';
-} elseif (!empty($_SESSION['time_escolhido'])) {
-    $jogarDeNovo = 'mundo_adversario.php';
-} else {
-    $jogarDeNovo = 'mundo_time.php';
-}
+/* Botoes do fim da partida, um conjunto para cada modo:
+     - Campeonato: a tabela (de onde sai a proxima rodada) e voltar ao Meu Time;
+     - Meu Time:   "Jogar contra outro adversario" ja sorteia o proximo (nunca o
+                   mesmo desta partida), sem passar pelo painel, e voltar ao Meu Time;
+     - Mundo:      outro adversario para o mesmo time, trocar de time ou
+                   "Encerrar Jogo" (Figura 21), que volta para o menu. */
+$ehMeuTime = $partidaSalva['modo_jogo'] === 'Meu Time';
 
 $tituloPagina = 'Partida';
 require __DIR__ . '/php/includes/cabecalho.php';
@@ -187,11 +178,17 @@ function textoEvento(array $evento): string
 {
     return match ($evento['tipo']) {
         'gol'      => 'Gol de ' . $evento['jogador'],
-        'amarelo'  => 'Cartão amarelo — ' . $evento['jogador'],
-        'vermelho' => 'Cartão vermelho — ' . $evento['jogador']
+        'amarelo'  => 'Cartão amarelo para ' . $evento['jogador'],
+        'vermelho' => 'Cartão vermelho para ' . $evento['jogador']
                       . (($evento['motivo'] ?? '') === 'segundo amarelo' ? ' (2º amarelo)' : ''),
         default    => $evento['jogador'],
     };
+}
+
+/** Gols esperados com virgula decimal ("1,35"), ou um traco se a partida nao guardou o numero. */
+function golsEsperados($valor): string
+{
+    return is_numeric($valor) ? number_format((float) $valor, 2, ',', '') : '-';
 }
 
 /** Uma linha de estatistica com os dois valores lado a lado. */
@@ -215,25 +212,37 @@ function linhaEstatistica(string $rotulo, $valorM, $valorV, string $corM, string
 }
 ?>
 
+<?php
+/* Que partida foi esta, numa frase: "Rodada 3 de 7 do campeonato, em
+   21/10/2026 às 20:14." -- em vez de varias informacoes soltas em fila. */
+if ($campeonatoDaPartida) {
+    $descricaoPartida = 'Rodada ' . (int) $campeonatoDaPartida['rodada'] . ' de '
+                      . (int) $campeonatoDaPartida['total_rodadas'] . ' do campeonato';
+} elseif ($partidaSalva['tipo_partida'] === 'Amistoso') {
+    $descricaoPartida = 'Amistoso do ' . ($partidaSalva['modo_jogo'] === 'Mundo' ? 'Modo Mundo' : $partidaSalva['modo_jogo']);
+} else {
+    $descricaoPartida = 'Partida ' . mb_strtolower($partidaSalva['tipo_partida']) . ' do ' . $partidaSalva['modo_jogo'];
+}
+$quandoFoi = strtotime($partidaSalva['data_hora']);
+?>
+
 <h1>Resultado da partida</h1>
 <p class="subtitulo">
-    <?= h($partidaSalva['modo_jogo']) ?> &middot; <?= h($partidaSalva['tipo_partida']) ?>
-    <?php if ($campeonatoDaPartida): ?>
-        &middot; Rodada <?= (int) $campeonatoDaPartida['rodada'] ?> de <?= (int) $campeonatoDaPartida['total_rodadas'] ?>
-    <?php endif; ?>
-    &middot; <?= h(date('d/m/Y H:i', strtotime($partidaSalva['data_hora']))) ?>
+    <?= h($descricaoPartida) ?>, em <?= h(date('d/m/Y', $quandoFoi)) ?> às <?= h(date('H:i', $quandoFoi)) ?>.
 </p>
 
 <!-- ---------- Placar ---------- -->
 <div class="placar">
     <div>
-        <img src="<?= h(caminhoEscudo($partidaSalva['escudo_mandante'])) ?>" alt="Escudo" class="placar-escudo" width="48" height="48" referrerpolicy="no-referrer">
+        <img src="<?= h(caminhoEscudo($partidaSalva['escudo_mandante'])) ?>" alt="Escudo" class="placar-escudo" width="48" height="48" referrerpolicy="no-referrer"
+             onerror="this.style.visibility='hidden'">
         <div class="time-nome"><?= h($partidaSalva['time_mandante']) ?></div>
         <div class="numero"><?= $golsMandante ?></div>
     </div>
     <div class="traco">×</div>
     <div>
-        <img src="<?= h(caminhoEscudo($partidaSalva['escudo_visitante'])) ?>" alt="Escudo" class="placar-escudo" width="48" height="48" referrerpolicy="no-referrer">
+        <img src="<?= h(caminhoEscudo($partidaSalva['escudo_visitante'])) ?>" alt="Escudo" class="placar-escudo" width="48" height="48" referrerpolicy="no-referrer"
+             onerror="this.style.visibility='hidden'">
         <div class="time-nome"><?= h($partidaSalva['time_visitante']) ?></div>
         <div class="numero"><?= $golsVisitante ?></div>
     </div>
@@ -241,12 +250,13 @@ function linhaEstatistica(string $rotulo, $valorM, $valorV, string $corM, string
 
 <div class="resultado-texto <?= $classe ?>"><?= $texto ?></div>
 
+<?php /* aviso-fixo: fazem parte do resultado e ficam na tela (a classe .aviso some sozinha) */ ?>
 <?php if ((int) $partidaSalva['moedas_ganhas'] > 0): ?>
-    <div class="aviso aviso-ok">
+    <div class="aviso-fixo aviso-fixo-ok">
         Você ganhou <strong><?= (int) $partidaSalva['moedas_ganhas'] ?> moedas</strong> nesta partida!
     </div>
 <?php elseif ($partidaSalva['tipo_partida'] === 'Amistoso'): ?>
-    <div class="aviso aviso-erro">
+    <div class="aviso-fixo aviso-fixo-info">
         Partida amistosa: amistosos não dão moedas virtuais.
     </div>
 <?php endif; ?>
@@ -270,7 +280,7 @@ function linhaEstatistica(string $rotulo, $valorM, $valorV, string $corM, string
 <div class="caixa">
     <h2>Estatísticas</h2>
 
-    <div style="text-align:center;color:var(--texto-fraco);font-size:12px">Posse de bola</div>
+    <div style="text-align:center;color:var(--texto-fraco);font-size:13px">Posse de bola</div>
     <div class="barra-posse">
         <span class="p1" style="width:<?= $posseM ?>%;background:<?= h($barraMandante) ?>;color:<?= corDoNumeroNaCamisa($barraMandante) ?>"><?= $posseM ?>%</span>
         <span class="p2" style="width:<?= $posseV ?>%;background:<?= h($barraVisitante) ?>;color:<?= corDoNumeroNaCamisa($barraVisitante) ?>"><?= $posseV ?>%</span>
@@ -293,9 +303,9 @@ function linhaEstatistica(string $rotulo, $valorM, $valorV, string $corM, string
 
     <p class="subtitulo" style="margin:16px 0 0;font-size:12px">
         Gols esperados:
-        <?= h((string) ($estatisticas['gols_esperados_mandante'] ?? '-')) ?>
+        <?= h(golsEsperados($estatisticas['gols_esperados_mandante'] ?? null)) ?>
         ×
-        <?= h((string) ($estatisticas['gols_esperados_visitante'] ?? '-')) ?>
+        <?= h(golsEsperados($estatisticas['gols_esperados_visitante'] ?? null)) ?>
     </p>
 </div>
 
@@ -320,10 +330,24 @@ function linhaEstatistica(string $rotulo, $valorM, $valorV, string $corM, string
 </div>
 
 <div class="linha-botoes">
-    <a class="botao" href="<?= h($jogarDeNovo) ?>"><?= $campeonatoDaPartida ? 'Ver tabela do campeonato' : 'Jogar outra partida' ?></a>
-    <a class="botao botao-cinza" href="historico.php">Ver histórico</a>
-    <a class="botao botao-cinza" href="modo.php">Trocar de modo</a>
-    <a class="botao botao-cinza" href="menu.php">Encerrar Jogo</a>
+    <?php if ($campeonatoDaPartida): ?>
+        <a class="botao" href="campeonato.php">Ver tabela do campeonato</a>
+        <a class="botao botao-cinza" href="meu_time.php">Voltar para o menu</a>
+    <?php elseif ($ehMeuTime): ?>
+        <form method="post" action="jogar_partida.php" style="display:contents">
+            <?php campoCsrf(); ?>
+            <button type="submit" class="botao">Jogar contra outro adversário</button>
+        </form>
+        <a class="botao botao-cinza" href="meu_time.php">Voltar para o menu</a>
+    <?php else: ?>
+        <?php if (!empty($_SESSION['time_escolhido'])): ?>
+            <a class="botao" href="mundo_adversario.php">Outro adversário</a>
+            <a class="botao botao-cinza" href="mundo_time.php">Trocar de time</a>
+        <?php else: /* partida antiga aberta pelo historico: sem time escolhido na sessao */ ?>
+            <a class="botao" href="mundo_time.php">Jogar outro amistoso</a>
+        <?php endif; ?>
+        <a class="botao botao-cinza" href="menu.php">Encerrar Jogo</a>
+    <?php endif; ?>
 </div>
 
 <?php require __DIR__ . '/php/includes/rodape.php'; ?>

@@ -46,8 +46,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         irPara('perfil.php');
     }
 
-    // ---- Foto de perfil (opcional): so troca se o usuario informar um endereço
-    $foto = validarUrlFoto($_POST['foto_perfil'] ?? '', 'perfil.php') ?? $usuario['foto_perfil'];
+    // ---- Foto de perfil (opcional): o campo ja vem preenchido com a foto atual,
+    //      entao deixar em branco e pedir para voltar a foto padrao
+    $foto = validarUrlImagem($_POST['foto_perfil'] ?? '', 'perfil.php') ?? 'avatar.webp';
 
     // ---- Monta o UPDATE (a senha so entra se o usuario digitou uma nova)
     if ($novaSenha !== '') {
@@ -90,7 +91,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
 
     <div style="text-align:center;margin-bottom:10px">
         <img src="<?= h(caminhoFotoPerfil($usuario)) ?>" alt="Foto de perfil" width="90" height="90"
-             referrerpolicy="no-referrer"
+             referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='img/avatar.webp'"
              style="width:90px;height:90px;border-radius:var(--canto);object-fit:cover">
     </div>
 
@@ -105,10 +106,10 @@ require __DIR__ . '/php/includes/cabecalho.php';
         <input type="email" id="email" name="email" maxlength="100" required
                value="<?= h($usuario['email']) ?>">
 
-        <label for="nova_senha">Nova senha <small>(opcional — deixe em branco para manter a atual)</small></label>
+        <label for="nova_senha">Nova senha <small>(opcional: deixe em branco para manter a atual)</small></label>
         <input type="password" id="nova_senha" name="nova_senha" placeholder="••••••">
 
-        <label for="foto_perfil">Foto de perfil <small>(opcional — endereço de uma imagem)</small></label>
+        <label for="foto_perfil">Foto de perfil <small>(opcional: endereço de uma imagem; em branco, fica a foto padrão)</small></label>
         <input type="url" id="foto_perfil" name="foto_perfil" maxlength="255"
                placeholder="https://exemplo.com/minha-foto.jpg"
                value="<?= str_starts_with($usuario['foto_perfil'], 'http') ? h($usuario['foto_perfil']) : '' ?>">

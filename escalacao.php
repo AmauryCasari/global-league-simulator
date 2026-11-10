@@ -152,7 +152,9 @@ require __DIR__ . '/php/includes/cabecalho.php';
 
 <h1>Escalação: <?= h($meuTime['nome_time']) ?></h1>
 
-<!-- Trocar esquema/estilo: o formulario se envia sozinho ao mudar o select -->
+<!-- Trocar o esquema recarrega a tela com a nova formacao. Trocar o estilo NAO
+     recarrega (isso desfazia as trocas ainda nao confirmadas no campo): o
+     js/gerenciar_time.js so atualiza o texto e o valor enviado pelos formularios. -->
 <form method="get" action="escalacao.php" class="caixa" id="form-tatica">
     <div class="duas-colunas">
         <div>
@@ -167,7 +169,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
         </div>
         <div>
             <label for="estilo">Estilo de jogo</label>
-            <select id="estilo" name="estilo" onchange="document.getElementById('form-tatica').submit()">
+            <select id="estilo" name="estilo">
                 <?php foreach (ESTILOS as $nomeEstilo => $dados): ?>
                     <option value="<?= h($nomeEstilo) ?>" <?= $nomeEstilo === $estilo ? 'selected' : '' ?>>
                         <?= h($nomeEstilo) ?>
@@ -176,7 +178,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
             </select>
         </div>
     </div>
-    <p class="subtitulo" style="margin:14px 0 0">
+    <p class="subtitulo" style="margin:14px 0 0" id="texto-estilo">
         <strong><?= h($estilo) ?>:</strong> <?= h(ESTILOS[$estilo]['texto']) ?>
     </p>
 </form>
@@ -242,6 +244,8 @@ const COLECAO    = <?= json_encode(array_map(fn($j) => [
 const COMPATIVEIS = <?= json_encode(POSICOES_COMPATIVEIS, JSON_UNESCAPED_UNICODE) ?>;
 const ESCALACAO_INICIAL = <?= json_encode($titularesAtuais, JSON_UNESCAPED_UNICODE) ?>;
 const COR_TIME = <?= json_encode($meuTime['cor_principal'] ?? '#C9962F') ?>;
+/* Explicacao de cada estilo de jogo, para trocar o texto sem recarregar a tela */
+const ESTILOS_TEXTO = <?= json_encode(array_map(fn($e) => $e['texto'], ESTILOS), JSON_UNESCAPED_UNICODE) ?>;
 
 /* Descontos de over de quem joga fora de posicao. Vem do PHP para a regra
    existir num lugar so: se ela mudar em funcoes.php, muda aqui junto e o
@@ -253,6 +257,6 @@ const PENALIDADES = <?= json_encode([
     'minima'       => FORCA_MINIMA_POSICAO,
 ]) ?>;
 </script>
-<script src="js/gerenciar_time.js?v=13"></script>
+<script src="js/gerenciar_time.js?v=15"></script>
 
 <?php require __DIR__ . '/php/includes/rodape.php'; ?>

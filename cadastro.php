@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $senhaHash = password_hash($senha, PASSWORD_DEFAULT);
 
     // ---- Foto de perfil (opcional): quem nao informar fica com o avatar padrao
-    $foto = validarUrlFoto($_POST['foto_perfil'] ?? '', 'cadastro.php') ?? 'avatar.webp';
+    $foto = validarUrlImagem($_POST['foto_perfil'] ?? '', 'cadastro.php') ?? 'avatar.webp';
 
     try {
         $insere = $banco->prepare(
@@ -99,7 +99,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
 
 <div class="caixa caixa-estreita tela-auth-card">
     <div class="selo-auth" aria-hidden="true">
-        <img src="img/comp_transparente.png" alt="">
+        <img src="img/comp_transparente.webp" alt="" width="720" height="240">
     </div>
     <h1>Cadastro</h1>
     <p class="subtitulo">Crie sua conta para começar a simular partidas.</p>
@@ -119,7 +119,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
         <input type="password" id="senha" name="senha" required
                placeholder="mínimo de 4 caracteres">
 
-        <label for="foto_perfil">Foto de perfil <small>(opcional — endereço de uma imagem)</small></label>
+        <label for="foto_perfil">Foto de perfil <small>(opcional: endereço de uma imagem)</small></label>
         <input type="url" id="foto_perfil" name="foto_perfil" maxlength="255"
                placeholder="https://exemplo.com/minha-foto.jpg">
 

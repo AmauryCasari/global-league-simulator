@@ -55,7 +55,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
 
                 $estatisticas = json_decode($p['estatisticas'], true) ?: [];
                 $tatica = ($estatisticas['esquema_mandante'] ?? '-')
-                        . ' · ' . ($estatisticas['estilo_mandante'] ?? '-');
+                        . ', ' . ($estatisticas['estilo_mandante'] ?? '-');
 
                 $gm = (int) $p['placar_mandante'];
                 $gv = (int) $p['placar_visitante'];
@@ -74,9 +74,9 @@ require __DIR__ . '/php/includes/cabecalho.php';
                             <a href="partida.php?id=<?= (int) $p['id_partida'] ?>">
                                 <?= h($p['time_mandante']) ?> × <?= h($p['time_visitante']) ?>
                             </a>
-                            <div class="tabela-sub">
-                                <?= h($p['modo_jogo']) ?> · <?= h($p['tipo_partida']) ?>
-                            </div>
+                            <span class="tabela-sub">
+                                <?= h($p['tipo_partida']) ?> (<?= h($p['modo_jogo']) ?>)
+                            </span>
                         </span>
                     </td>
                     <td data-rotulo="Tática"><?= h($tatica) ?></td>

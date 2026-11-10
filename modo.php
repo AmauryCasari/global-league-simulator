@@ -75,7 +75,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
 
         <button type="submit" name="modo" value="Mundo" class="menu-linha">
             <span class="menu-linha-icone">
-                <img src="img/mundo.webp" alt="" width="64" height="64">
+                <img src="img/mundo.webp?v=3" alt="" width="64" height="64">
             </span>
             <span class="menu-linha-titulo">Mundo</span>
         </button>
@@ -83,7 +83,8 @@ require __DIR__ . '/php/includes/cabecalho.php';
         <button type="submit" name="modo" value="Meu Time" class="menu-linha">
             <span class="menu-linha-icone">
                 <img src="<?= h(caminhoEscudo($clube['escudo'] ?? '')) ?>" alt=""
-                     width="34" height="34" referrerpolicy="no-referrer">
+                     width="34" height="34" referrerpolicy="no-referrer"
+                     onerror="this.onerror=null;this.src='img/escudo_padrao.webp'">
             </span>
             <span class="menu-linha-titulo">Meu Time</span>
         </button>

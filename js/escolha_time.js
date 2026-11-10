@@ -20,12 +20,7 @@ const botoesLiga = document.querySelectorAll('.liga');            // filtro de l
 const gradesLiga = document.querySelectorAll('.grade-times');
 const painelInicial = painelTime.innerHTML;                      // conteudo de antes de escolher alguem
 
-/* Evita que um nome com "<" ou "&" quebre o HTML montado abaixo */
-function esc(texto) {
-    const div = document.createElement('div');
-    div.textContent = String(texto);
-    return div.innerHTML;
-}
+/* esc() e corDoNumero() vem de js/geral.js */
 
 /* Caminho do escudo: arquivo local ("escudos/flamengo.webp") ou URL completa
    da internet ("https://..."), igual a funcao caminhoEscudo() do PHP. */
@@ -51,21 +46,6 @@ function estrelasHtml(quantas) {
 /* Um dos tres numeros do cartao (ATA, MEI, DEF) */
 function numeroHtml(rotulo, valor) {
     return '<div class="cartao-time-numero"><span>' + rotulo + '</span><strong>' + esc(valor) + '</strong></div>';
-}
-
-/* Cor do numero dentro da bolinha: escura quando a cor do time e clara
-   (ex.: branco, amarelo) e branca quando e escura (ex.: azul, vinho). */
-function corDoNumero(corFundo) {
-    const hex = String(corFundo || '').replace('#', '');
-    if (!/^[0-9a-f]{6}$/i.test(hex)) { return '#17120a'; }
-
-    const canais = [0, 2, 4].map(function (i) {
-        const c = parseInt(hex.substr(i, 2), 16) / 255;
-        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
-    });
-    const luminancia = 0.2126 * canais[0] + 0.7152 * canais[1] + 0.0722 * canais[2];
-
-    return luminancia > 0.18 ? '#17120a' : '#ffffff';
 }
 
 /* Campinho deitado com a escalacao base do time: o gol fica na esquerda e o
@@ -98,9 +78,9 @@ function cartaoHtml(time, etiqueta) {
         + '<div class="cartao-time-pais">' + esc(subtitulo) + '</div>'
         + estrelasHtml(time.estrelas)
         + '<div class="cartao-time-numeros">'
-        +   numeroHtml('ATA', time.ata)
-        +   numeroHtml('MEI', time.mei)
-        +   numeroHtml('DEF', time.def)
+        +   numeroHtml('Ataque', time.ata)
+        +   numeroHtml('Meio',   time.mei)
+        +   numeroHtml('Defesa', time.def)
         + '</div>'
         + campinhoHtml(time)
         + (btnConfirmar ? '' : '<button type="submit" class="botao botao-largo">Confirmar</button>');

@@ -9,6 +9,7 @@ require_once __DIR__ . '/php/includes/protege.php';
 require_once __DIR__ . '/php/includes/campo.php';
 require_once __DIR__ . '/php/simulacao/preparar_partida.php';
 
+$haviaAdversario = !empty($_SESSION['adversario_escolhido']);
 $partida = prepararTimesDaPartida();
 
 if ($partida === null) {
@@ -21,8 +22,11 @@ if ($partida === null) {
        so avisamos que aquela partida acabou e levamos para onde da para
        comecar outra, sem precisar refazer tudo. */
     if (empty($_SESSION['adversario_escolhido'])) {
-        definirAvisoTexto(
-            'Essa partida já foi simulada. Escolha um adversário para jogar de novo.', 'erro');
+        /* Se havia um adversario e a preparacao o descartou, e porque ele era
+           do outro modo de jogo (ver prepararTimesDaPartida). */
+        definirAvisoTexto($haviaAdversario
+            ? 'Você trocou de modo de jogo. Escolha o adversário de novo.'
+            : 'Essa partida já foi simulada. Escolha um adversário para jogar de novo.', 'erro');
         irPara($modo === 'Meu Time'
             ? 'meu_time.php'
             : (!empty($_SESSION['time_escolhido']) ? 'mundo_adversario.php' : 'mundo_time.php'));
@@ -54,7 +58,7 @@ function colunaDoTime(array $time): void
 
         <div class="nome-grande"><?= h($time['nome']) ?></div>
         <div class="subtitulo" style="margin:0">
-            <?= h($time['esquema']) ?> &middot; <?= h($time['estilo']) ?>
+            Esquema <?= h($time['esquema']) ?>, estilo <?= h($time['estilo']) ?>
         </div>
         <div style="color:var(--destaque);font-weight:700;font-size:14px;margin:6px 0 12px">
             Força média: <?= mediaForca($time['titulares']) ?>
@@ -62,7 +66,7 @@ function colunaDoTime(array $time): void
 
         <?php
         // Reindexa os titulares na ordem das vagas do esquema para desenhar o campo
-        desenharCampo($time['esquema'], array_values($time['titulares']), false, $time['cor']);
+        desenharCampo($time['esquema'], array_values($time['titulares']), $time['cor']);
         ?>
 
         <ul class="lista-titulares">
@@ -72,7 +76,7 @@ function colunaDoTime(array $time): void
                         <span class="lp">
                             <?= h($jogador['vaga']['pos'] ?? $jogador['posicao']) ?>
                         </span>
-                        <?= h($jogador['nome']) ?>
+                        <span class="nome-jogador"><?= h($jogador['nome']) ?></span>
                     </span>
                     <span><?= htmlForcaTitular($jogador) ?></span>
                 </li>
@@ -86,12 +90,12 @@ function colunaDoTime(array $time): void
 <h1>Formações</h1>
 <p class="subtitulo">
     <?php if ($partida['tipo'] === 'Amistoso'): ?>
-        Partida amistosa — este jogo não dá moedas.
+        Partida amistosa: este jogo não dá moedas.
     <?php elseif ($jogoCampeonato): ?>
-        Campeonato — rodada <?= (int) $jogoCampeonato['rodada'] ?> de <?= (int) $jogoCampeonato['total_rodadas'] ?>:
+        Rodada <?= (int) $jogoCampeonato['rodada'] ?> de <?= (int) $jogoCampeonato['total_rodadas'] ?> do campeonato:
         a partida vale pontos na tabela e moedas conforme o resultado.
     <?php else: ?>
-        Partida competitiva — você ganha moedas conforme o resultado.
+        Partida competitiva: você ganha moedas conforme o resultado.
     <?php endif; ?>
 </p>
 
@@ -120,7 +124,7 @@ function colunaDoTime(array $time): void
 <form method="post" action="partida.php">
     <?php campoCsrf(); ?>
     <button type="submit" class="botao botao-largo" style="font-size:18px;padding:16px">
-        SIMULAR PARTIDA
+        Simular partida
     </button>
 </form>
 

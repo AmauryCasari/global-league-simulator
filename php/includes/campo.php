@@ -1,9 +1,11 @@
 <?php
 /* =====================================================================
-   DESENHO DO CAMPO DE FUTEBOL
-   Usado na tela de escalacao (Figura 19) e na tela de gerenciamento do
-   time (Figuras 26 a 28). O campo em si e feito so com CSS; aqui
-   posicionamos os 11 jogadores em cima dele.
+   DESENHO DO CAMPO DE FUTEBOL (versao parada, so para olhar)
+   Usado na tela das formacoes (Figura 20), que mostra os dois times lado
+   a lado. O campo em si e feito so com CSS; aqui posicionamos os 11
+   jogadores em cima dele. O campo CLICAVEL das telas de escalacao
+   (Figuras 19 e 26 a 28) e desenhado em JavaScript (js/gerenciar_time.js).
+   Aqui ficam tambem as contas de cor usadas nas telas de partida.
    ===================================================================== */
 
 /**
@@ -12,11 +14,9 @@
  * @param string $esquema    ex: "4-4-2"
  * @param array  $escalacao  array indexado pela vaga (0 a 10) com os dados
  *                           do jogador. Vagas sem jogador ficam vazias.
- * @param bool   $clicavel   se true, cada posicao vira um botao que abre o
- *                           painel lateral (usado no "Gerenciar Time").
  * @param string $cor        cor das camisas (hexadecimal)
  */
-function desenharCampo(string $esquema, array $escalacao, bool $clicavel = false, string $cor = '#c9962f'): void
+function desenharCampo(string $esquema, array $escalacao, string $cor = '#c9962f'): void
 {
     $vagas = ESQUEMAS[$esquema]['vagas'] ?? ESQUEMAS['4-4-2']['vagas'];
     ?>
@@ -27,7 +27,6 @@ function desenharCampo(string $esquema, array $escalacao, bool $clicavel = false
         <?php foreach ($vagas as $indice => $vaga):
             $jogador = $escalacao[$indice] ?? null;
             $vazia   = ($jogador === null);
-            $etiqueta = $clicavel ? 'button' : 'div';
 
             /* Na camisa aparece o over que ele TEM NAQUELA VAGA: quem esta
                fora de posicao mostra o valor ja descontado e ganha uma
@@ -42,29 +41,24 @@ function desenharCampo(string $esquema, array $escalacao, bool $clicavel = false
                 $perda = (int) $jogador['forca_geral'] - $forcaNaVaga;
             }
         ?>
-            <<?= $etiqueta ?>
-                <?= $clicavel ? 'type="button"' : '' ?>
+            <div
                 class="jogador-campo<?= $vazia ? ' vazio' : '' ?><?= $perda > 0 ? ' fora-posicao' : '' ?>"
                 <?php if ($perda > 0): ?>
                     title="<?= h($jogador['nome'] . ' é ' . nomePosicao($jogador['posicao'])
                               . ' jogando de ' . nomePosicao($vaga['pos']) . ': -' . $perda . ' de over') ?>"
                 <?php endif; ?>
                 style="left:<?= (float) $vaga['x'] ?>%; top:<?= (float) $vaga['y'] ?>%"
-                <?php if ($clicavel): ?>
-                    data-vaga="<?= (int) $indice ?>"
-                    data-posicao="<?= h($vaga['pos']) ?>"
-                <?php endif; ?>
             >
                 <span class="camisa" <?= $vazia ? '' : 'style="background:' . h($cor) . ';color:' . corDoNumeroNaCamisa($cor) . '"' ?>>
-                    <?= $vazia ? '+' : (int) $forcaNaVaga ?>
+                    <?= $vazia ? '&ndash;' : (int) $forcaNaVaga ?>
                 </span>
                 <span class="rotulo">
-                    <?= $vazia ? 'Escolher' : h(primeiroNomeCurto($jogador['nome'])) ?>
+                    <?= $vazia ? 'Vaga livre' : h(nomeCurtoDoJogador($jogador['nome'])) ?>
                 </span>
                 <span class="rotulo rotulo-pos">
                     <?= h($vaga['pos']) ?>
                 </span>
-            </<?= $etiqueta ?>>
+            </div>
         <?php endforeach; ?>
     </div>
     <?php
@@ -82,12 +76,7 @@ function corDoNumeroNaCamisa(string $cor): string
         return '#17120a';
     }
 
-    $canais = array_map(function ($parte) {
-        $c = hexdec($parte) / 255;
-        return $c <= 0.03928 ? $c / 12.92 : pow(($c + 0.055) / 1.055, 2.4);
-    }, str_split($hex, 2));
-
-    $luminancia = 0.2126 * $canais[0] + 0.7152 * $canais[1] + 0.0722 * $canais[2];
+    $luminancia = luminanciaDeRgb(array_map('hexdec', str_split($hex, 2)));
 
     return $luminancia > 0.18 ? '#17120a' : '#ffffff';
 }
@@ -130,17 +119,4 @@ function corLegivelNoFundoEscuro(string $cor): string
     }
 
     return sprintf('#%02x%02x%02x', $rgb[0], $rgb[1], $rgb[2]);
-}
-
-/**
- * Encurta o nome do jogador para caber embaixo da camisa.
- * Ex: "Gabriel Paulista" -> "G. Paulista"
- */
-function primeiroNomeCurto(string $nome): string
-{
-    $partes = preg_split('/\s+/', trim($nome));
-    if (count($partes) === 1) {
-        return $partes[0];
-    }
-    return mb_substr($partes[0], 0, 1) . '. ' . end($partes);
 }

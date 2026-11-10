@@ -21,8 +21,10 @@ $corpoClasse = $corpoClasse ?? '';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= h($tituloPagina) ?> | Global League Simulator</title>
-    <link rel="stylesheet" href="css/fontes.css?v=3">
-    <link rel="stylesheet" href="css/estilo.css?v=122">
+    <link rel="stylesheet" href="css/fontes.css?v=4">
+    <link rel="stylesheet" href="css/estilo.css?v=131">
+    <?php /* geral.js vem antes dos scripts de cada tela, que usam as funcoes dele */ ?>
+    <script src="js/geral.js?v=3"></script>
     <script>
     /* Impede esta pagina de ficar no "bfcache" (o cache de navegacao usado
        nos botoes Voltar/Avancar, que guarda a pagina inteira em memoria).
@@ -52,7 +54,7 @@ $corpoClasse = $corpoClasse ?? '';
      apresentacao), com um degrade escurecendo por cima para o card de
      login continuar legivel. -->
 <div class="cena-estadio" aria-hidden="true">
-    <img src="img/fundo_estadio.jpg" alt="">
+    <img src="img/fundo_estadio.webp" alt="">
 </div>
 <?php endif; ?>
 
@@ -62,11 +64,12 @@ $corpoClasse = $corpoClasse ?? '';
     <?php if ($usuarioLogado): ?>
         <div class="topo-usuario">
             <span class="moedas" title="Suas moedas virtuais">
-                <img src="img/moeda.webp" alt="" class="moeda-icone">
+                <img src="img/moeda.webp?v=2" alt="" class="moeda-icone">
                 <?= (int) $usuarioLogado['saldo_moedas'] ?>
             </span>
             <a href="perfil.php" class="topo-link topo-perfil">
-                <img src="<?= h(caminhoFotoPerfil($usuarioLogado)) ?>" alt="" class="topo-avatar" width="40" height="40" referrerpolicy="no-referrer">
+                <img src="<?= h(caminhoFotoPerfil($usuarioLogado)) ?>" alt="" class="topo-avatar" width="40" height="40" referrerpolicy="no-referrer"
+                     onerror="this.onerror=null;this.src='img/avatar.webp'">
                 <?= h($usuarioLogado['nome_usuario']) ?>
             </a>
             <a href="logout.php" class="topo-link topo-sair">Sair</a>

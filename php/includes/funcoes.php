@@ -147,6 +147,26 @@ function irPara(string $pagina): void
 }
 
 /* ---------------------------------------------------------------------
+   TEXTOS
+   Pequenas ajudas para escrever frases certas na tela ("1 carta", "3
+   cartas"), em vez de "carta(s)".
+   --------------------------------------------------------------------- */
+
+/** O numero seguido da palavra no singular ou no plural: "1 carta", "3 cartas". */
+function plural(int $quantidade, string $singular, string $plural): string
+{
+    return $quantidade . ' ' . ($quantidade === 1 ? $singular : $plural);
+}
+
+/** Uma lista do jeito que se fala: ["MC", "ME", "VOL"] vira "MC, ME e VOL". */
+function juntarComE(array $itens): string
+{
+    $itens  = array_values($itens);
+    $ultimo = array_pop($itens);
+    return $itens ? implode(', ', $itens) . ' e ' . $ultimo : (string) $ultimo;
+}
+
+/* ---------------------------------------------------------------------
    USUARIO LOGADO
    --------------------------------------------------------------------- */
 
@@ -163,19 +183,24 @@ function idUsuario(): int
 }
 
 /**
- * Valida o endereço de imagem digitado no campo "Foto de perfil".
- * Se vazio, devolve null (usuario nao quer alterar/definir foto).
+ * Valida o endereço de imagem digitado num formulario (foto de perfil ou
+ * escudo do clube).
+ * Se vazio, devolve null (sem imagem: quem chamou usa a imagem padrao).
  * Se invalido, guarda o aviso de erro e redireciona de volta para
  * $paginaVolta (mesmo padrao usado nas validacoes do TCC).
  */
-function validarUrlFoto(string $valor, string $paginaVolta): ?string
+function validarUrlImagem(string $valor, string $paginaVolta): ?string
 {
     $valor = trim($valor);
     if ($valor === '') {
         return null;
     }
-    if (!filter_var($valor, FILTER_VALIDATE_URL) || !str_starts_with($valor, 'http')) {
+    if (!filter_var($valor, FILTER_VALIDATE_URL) || !preg_match('#^https?://#i', $valor)) {
         definirAvisoTexto('Digite um endereço de imagem válido (começando com http:// ou https://).', 'erro');
+        irPara($paginaVolta);
+    }
+    if (mb_strlen($valor) > 255) {      // tamanho da coluna no banco: maior que isso seria cortado
+        definirAvisoTexto('O endereço da imagem é muito longo (o limite é de 255 caracteres).', 'erro');
         irPara($paginaVolta);
     }
     return $valor;
@@ -287,7 +312,7 @@ function desenharCarta(array $carta, string $classeExtra = '', array $dados = []
             <div class="carta-arte"><?= seloRaridade($carta['raridade']) ?></div>
             <div class="carta-direita">
                 <?php if (!empty($carta['imagem_liga'])): ?>
-                    <img class="carta-liga" src="img/<?= h($carta['imagem_liga']) ?>"
+                    <img class="carta-liga" src="img/<?= h($carta['imagem_liga']) ?>?v=2"
                          alt="<?= h($carta['nome_liga'] ?? '') ?>" title="<?= h($carta['nome_liga'] ?? '') ?>">
                 <?php endif; ?>
                 <?php if (array_key_exists('escudo', $carta)): ?>
@@ -302,7 +327,7 @@ function desenharCarta(array $carta, string $classeExtra = '', array $dados = []
         </div>
         <div class="nome"><?= h($carta['nome']) ?></div>
         <?php if (!empty($carta['posicoes_secundarias'])): ?>
-            <div class="pos-sec">tb. joga: <?= h(implode(' / ', $carta['posicoes_secundarias'])) ?></div>
+            <div class="pos-sec">Também joga de <?= h(juntarComE($carta['posicoes_secundarias'])) ?></div>
         <?php endif; ?>
         <?= $rodape /* HTML ja pronto (ex.: botao Vender da colecao) */ ?>
     </div>
@@ -657,6 +682,21 @@ function nomePosicao(string $sigla): string
         'PD'  => 'Ponta Direita',    'PE'  => 'Ponta Esquerda', 'ATA' => 'Atacante',
     ];
     return $nomes[$sigla] ?? $sigla;
+}
+
+/**
+ * Encurta o nome do jogador para caber embaixo da camisa, nos campinhos: so
+ * o primeiro nome vira inicial. Ex.: "Gabriel Magalhaes" -> "G. Magalhaes".
+ * (O campo clicavel faz a mesma coisa em JavaScript: nomeCurto(), em
+ * js/gerenciar_time.js.)
+ */
+function nomeCurtoDoJogador(string $nome): string
+{
+    $partes = preg_split('/\s+/u', trim($nome));
+    if (count($partes) === 1) {
+        return $partes[0];
+    }
+    return mb_substr($partes[0], 0, 1) . '. ' . end($partes);
 }
 
 /* ---------------------------------------------------------------------

@@ -142,8 +142,8 @@ require __DIR__ . '/php/includes/cabecalho.php';
     <!-- ---------- Proximo jogo ---------- -->
     <div class="caixa proximo-jogo">
         <div class="proximo-jogo-rodada">
-            Campeonato nº <?= (int) $emAndamento['numero'] ?> &middot;
-            Rodada <?= (int) $emAndamento['rodada_atual'] ?> de <?= (int) $emAndamento['total_rodadas'] ?>
+            Campeonato nº <?= (int) $emAndamento['numero'] ?>,
+            rodada <?= (int) $emAndamento['rodada_atual'] ?> de <?= (int) $emAndamento['total_rodadas'] ?>
         </div>
 
         <?php if ($proximoJogo): ?>

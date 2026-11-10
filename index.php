@@ -63,7 +63,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
 
 <div class="caixa caixa-estreita tela-auth-card">
     <div class="selo-auth" aria-hidden="true">
-        <img src="img/comp_transparente.png" alt="">
+        <img src="img/comp_transparente.webp" alt="" width="720" height="240">
     </div>
     <h1>Login</h1>
     <p class="subtitulo">Entre com a sua conta para jogar.</p>

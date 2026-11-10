@@ -164,13 +164,15 @@ require __DIR__ . '/php/includes/cabecalho.php';
 <?php endforeach; ?>
 
 <?php if (count($colecao) < 11): ?>
-    <div class="aviso aviso-erro">
-        Você tem <?= count($colecao) ?> jogador(es) na coleção e precisa de 11 para escalar um time.
+    <div class="aviso-fixo">
+        Você tem <?= h(plural(count($colecao), 'jogador', 'jogadores')) ?> na coleção e precisa de 11 para escalar um time.
         <a href="loja.php">Compre pacotes na loja</a> para completar o elenco.
     </div>
 <?php endif; ?>
 
-<!-- Troca de esquema e estilo: recarrega a tela com a nova formacao -->
+<!-- Trocar o esquema recarrega a tela com a nova formacao. Trocar o estilo NAO
+     recarrega (isso desfazia as trocas ainda nao confirmadas no campo): o
+     js/gerenciar_time.js so atualiza o texto e o valor enviado pelos formularios. -->
 <form method="get" action="gerenciar_time.php" class="caixa" id="form-tatica">
     <div class="duas-colunas">
         <div>
@@ -185,7 +187,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
         </div>
         <div>
             <label for="estilo">Estilo de jogo</label>
-            <select id="estilo" name="estilo" onchange="document.getElementById('form-tatica').submit()">
+            <select id="estilo" name="estilo">
                 <?php foreach (ESTILOS as $nomeEstilo => $dados): ?>
                     <option value="<?= h($nomeEstilo) ?>" <?= $nomeEstilo === $estilo ? 'selected' : '' ?>>
                         <?= h($nomeEstilo) ?>
@@ -194,7 +196,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
             </select>
         </div>
     </div>
-    <p class="subtitulo" style="margin:14px 0 0">
+    <p class="subtitulo" style="margin:14px 0 0" id="texto-estilo">
         <strong><?= h($estilo) ?>:</strong> <?= h(ESTILOS[$estilo]['texto']) ?>
     </p>
 </form>
@@ -231,10 +233,6 @@ require __DIR__ . '/php/includes/cabecalho.php';
             </button>
         </form>
 
-        <div class="linha-botoes">
-            <a class="botao botao-cinza" href="<?= h($mostrarVoltar) ?>">Voltar</a>
-            <a class="botao botao-cinza" href="loja.php">Comprar jogadores</a>
-        </div>
     </div>
 
 </div>
@@ -262,6 +260,8 @@ const COLECAO    = <?= json_encode(array_map(fn($j) => [
 const COMPATIVEIS = <?= json_encode(POSICOES_COMPATIVEIS, JSON_UNESCAPED_UNICODE) ?>;
 const ESCALACAO_INICIAL = <?= json_encode($titularesAtuais, JSON_UNESCAPED_UNICODE) ?>;
 const COR_TIME = <?= json_encode($clube['cor_principal']) ?>;
+/* Explicacao de cada estilo de jogo, para trocar o texto sem recarregar a tela */
+const ESTILOS_TEXTO = <?= json_encode(array_map(fn($e) => $e['texto'], ESTILOS), JSON_UNESCAPED_UNICODE) ?>;
 
 /* Descontos de over de quem joga fora de posicao. Vem do PHP para a regra
    existir num lugar so: se ela mudar em funcoes.php, muda aqui junto e o
@@ -273,6 +273,6 @@ const PENALIDADES = <?= json_encode([
     'minima'       => FORCA_MINIMA_POSICAO,
 ]) ?>;
 </script>
-<script src="js/gerenciar_time.js?v=13"></script>
+<script src="js/gerenciar_time.js?v=15"></script>
 
 <?php require __DIR__ . '/php/includes/rodape.php'; ?>

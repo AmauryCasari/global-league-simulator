@@ -28,7 +28,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $nomeTime = trim($_POST['nome_time'] ?? '');
-    $escudo   = trim($_POST['escudo'] ?? '');
     $cor      = trim($_POST['cor_principal'] ?? '#C9962F');
 
     // ---- Nome e obrigatorio
@@ -40,14 +39,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $nomeTime = mb_substr($nomeTime, 0, 100);
     }
 
-    // ---- Escudo e opcional; se vier preenchido precisa ser um endereco valido
-    if ($escudo !== '' && (!filter_var($escudo, FILTER_VALIDATE_URL) || !preg_match('#^https?://#i', $escudo))) {
-        definirAvisoTexto('O endereço do escudo precisa começar com http:// ou https://.', 'erro');
-        irPara('criar_time.php');
-    }
-    if ($escudo === '') {
-        $escudo = 'escudo_padrao.webp';   // usa o escudo padrao do sistema
-    }
+    // ---- Escudo e opcional: um endereco de imagem valido, ou o escudo padrao do sistema
+    $escudo = validarUrlImagem($_POST['escudo'] ?? '', 'criar_time.php') ?? 'escudo_padrao.webp';
 
     // ---- Cor e opcional; precisa estar no formato #RRGGBB
     if (!preg_match('/^#[0-9A-Fa-f]{6}$/', $cor)) {
@@ -105,7 +98,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
                value="<?= h($clube['nome_time'] ?? '') ?>">
 
         <label for="escudo">URL do escudo <small>(opcional)</small></label>
-        <input type="url" id="escudo" name="escudo"
+        <input type="url" id="escudo" name="escudo" maxlength="255"
                placeholder="https://exemplo.com/escudo.png"
                value="<?= h(($clube && str_starts_with($clube['escudo'], 'http')) ? $clube['escudo'] : '') ?>">
 

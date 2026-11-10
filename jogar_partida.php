@@ -12,6 +12,16 @@
 
 require_once __DIR__ . '/php/includes/protege.php';
 
+/* So se chega aqui pelo botao "Jogar" da tela Meu Time (formulario POST com
+   o token CSRF). Abrir este endereco direto no navegador nao sorteia nada. */
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    irPara('meu_time.php');
+}
+if (!validarCsrf()) {
+    definirAvisoTexto('Sessão expirada. Tente novamente.', 'erro');
+    irPara('meu_time.php');
+}
+
 $_SESSION['modo_jogo'] = 'Meu Time';
 
 $clube = timeDoUsuario(idUsuario());
@@ -58,6 +68,19 @@ if (empty($times)) {
 }
 
 // ordena do mais parecido para o menos parecido
+/* Quem o usuario acabou de enfrentar no Meu Time fica fora deste sorteio:
+   "jogar de novo" e sempre contra outro adversario. */
+$ultimo = conectar()->prepare(
+    "SELECT time_visitante FROM simulacoes_partidas
+     WHERE id_usuario = ? AND modo_jogo = 'Meu Time'
+     ORDER BY id_partida DESC LIMIT 1"
+);
+$ultimo->execute([idUsuario()]);
+$ultimoAdversario = $ultimo->fetchColumn();
+if ($ultimoAdversario !== false && count($times) > 1) {
+    $times = array_values(array_filter($times, fn($t) => $t['nome_time'] !== $ultimoAdversario));
+}
+
 usort($times, function ($a, $b) use ($forcaUsuario) {
     $diferencaA = abs((int) $a['nivel_forca'] - $forcaUsuario);
     $diferencaB = abs((int) $b['nivel_forca'] - $forcaUsuario);

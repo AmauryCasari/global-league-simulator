@@ -3719,7 +3719,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (124, 'Jonathan Tah', 'ZAG', 87),
 (124, 'Antonio Rüdiger', 'ZAG', 83),
 (124, 'Joshua Kimmich', 'VOL', 87),
-(124, 'Aleksandar Pavlovic', 'VOL', 83),
+(124, 'Aleksandar Pavlović', 'VOL', 83),
 (124, 'Florian Wirtz', 'MAT', 87),
 (124, 'Jamal Musiala', 'MAT', 86),
 (124, 'Angelo Stiller', 'VOL', 82),
@@ -3903,7 +3903,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (131, 'Dominik Livakovic', 'GOL', 78),
 (131, 'Dominik Kotarski', 'GOL', 75),
 (131, 'Josip Stanisic', 'LD', 81),
-(131, 'Josko Gvardiol', 'LE', 85),
+(131, 'Joško Gvardiol', 'LE', 85),
 (131, 'Luka Vuskovic', 'ZAG', 78),
 (131, 'Josip Sutalo', 'ZAG', 77),
 (131, 'Marin Pongracic', 'ZAG', 77),
@@ -4182,7 +4182,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (141, 'Érik Lira', 'VOL', 75),
 (141, 'Orbelín Pineda', 'MC', 75),
 (141, 'Obed Vargas', 'MC', 74),
-(141, 'Santiago Gimenez', 'ATA', 77),
+(141, 'Santiago Giménez', 'ATA', 77),
 (141, 'Raúl Jiménez', 'ATA', 76),
 (141, 'Alexis Vega', 'PE', 75),
 (141, 'Julián Quiñones', 'ATA', 75);
@@ -6512,7 +6512,7 @@ INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) VALUES
 (1972, 'ME'),                              -- Nathaniel Brown (LE)
 (1973, 'LE'),                              -- Nico Schlotterbeck (ZAG)
 (1976, 'MC'),                              -- Joshua Kimmich (VOL)
-(1977, 'MC'),                              -- Aleksandar Pavlovic (VOL)
+(1977, 'MC'),                              -- Aleksandar Pavlović (VOL)
 (1978, 'PD'), (1978, 'PE'),                -- Florian Wirtz (MAT)
 (1979, 'MC'), (1979, 'PE'),                -- Jamal Musiala (MAT)
 (1980, 'MC'),                              -- Angelo Stiller (VOL)
@@ -6596,7 +6596,7 @@ INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao) VALUES
 (2080, 'PD'), (2080, 'PE'),                -- Soufiane Rahimi (ATA)
 -- Croácia
 (2083, 'LE'), (2083, 'ZAG'),               -- Josip Stanisic (LD)
-(2084, 'ZAG'),                             -- Josko Gvardiol (LE)
+(2084, 'ZAG'),                             -- Joško Gvardiol (LE)
 (2088, 'MAT'), (2088, 'VOL'),              -- Luka Modrić (MC)
 (2089, 'MAT'), (2089, 'VOL'),              -- Mateo Kovacic (MC)
 (2090, 'MC'), (2090, 'PE'),                -- Martin Baturina (MAT)

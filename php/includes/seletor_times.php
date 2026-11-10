@@ -1,9 +1,9 @@
 <?php
 /* =====================================================================
    SELETOR DE TIMES (Modo Mundo) - usado na escolha do time e do adversario
-   Um filtro de liga (tabela ligas) escolhe quais times aparecem. Os times saem como quadrados com o escudo.
-   Clicar em um quadrado abre,
-   logo abaixo, um cartao com escudo, nome, estrelas, a forca de ataque,
+   Um filtro de liga (tabela ligas) escolhe quais times aparecem. Os times
+   saem como quadrados com o escudo. Clicar em um quadrado abre, logo
+   abaixo, um cartao com escudo, nome, estrelas, a forca de ataque,
    meio-campo e defesa do time e um campinho com a escalacao base.
    Antes de dar require neste arquivo, defina:
        $times          -> lista de times (id_time_real, nome_time, escudo, pais_origem, tipo, nivel_forca, id_liga)
@@ -15,16 +15,6 @@
    ===================================================================== */
 
 require_once __DIR__ . '/../simulacao/motor.php';   // forcaDoSetor()
-
-/* "Gabriel Magalhaes" -> "G. Magalhaes" (so o primeiro nome vira inicial) */
-function nomeCurtoDoJogador(string $nome): string
-{
-    $partes = preg_split('/\s+/u', trim($nome));
-    if (count($partes) === 1) {
-        return $partes[0];
-    }
-    return mb_substr($partes[0], 0, 1) . '. ' . end($partes);
-}
 
 /* Acrescenta ao time a forca de cada setor, as estrelas e a escalacao base.
    A forca sai do mesmo calculo do motor da partida: os 11 melhores do time
@@ -94,12 +84,12 @@ if ($modoConfronto) {
 
 /* Filtro de liga: as ligas vem da tabela ligas (na ordem dela) e cada time aponta
    para a sua pela coluna id_liga. Liga sem nenhum time nao aparece no filtro, e
-   time sem liga cai em "Outros clubes". Imagem NULL = icone de mundo (Selecoes). */
+   time sem liga cai em "Outros clubes". Liga sem imagem (NULL) ganha um icone de mundo. */
 $ligas = [];
 foreach (conectar()->query('SELECT id_liga, nome_liga, imagem FROM ligas ORDER BY ordem, id_liga') as $l) {
     $ligas[(int) $l['id_liga']] = [
         'nome'   => $l['nome_liga'],
-        'imagem' => $l['imagem'] !== null ? 'img/' . $l['imagem'] : null,
+        'imagem' => $l['imagem'] !== null ? 'img/' . $l['imagem'] . '?v=2' : null,
     ];
 }
 $ligas[0] = ['nome' => 'Outros clubes', 'imagem' => 'img/escudo_padrao.webp'];   // times sem liga
@@ -174,4 +164,4 @@ $ligaInicial  = $ligasComTime[0] ?? null;
 const TIMES    = <?= json_encode(array_values($times), JSON_UNESCAPED_UNICODE) ?>;
 const MEU_TIME = <?= $modoConfronto ? json_encode($meuTimeCartao, JSON_UNESCAPED_UNICODE) : 'null' ?>;
 </script>
-<script src="js/escolha_time.js?v=14"></script>
+<script src="js/escolha_time.js?v=16"></script>

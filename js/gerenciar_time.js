@@ -10,8 +10,10 @@
    4) monta a lista de titulares e preenche o campo escondido que o
       formulario "Confirmar" envia para o PHP.
 
-   As variaveis VAGAS, COLECAO, COMPATIVEIS, ESCALACAO_INICIAL e COR_TIME
-   vem do PHP (json_encode) na propria pagina que carrega este arquivo.
+   As variaveis VAGAS, COLECAO, COMPATIVEIS, PENALIDADES, ESCALACAO_INICIAL,
+   COR_TIME e ESTILOS_TEXTO vem do PHP (json_encode) na propria pagina que
+   carrega este arquivo. As funcoes esc(), rgbDe(), luminanciaDe() e
+   corDoNumero() vem de js/geral.js.
    No Modo Mundo a COLECAO e o elenco do time real escolhido; no Modo Meu
    Time sao as cartas do usuario. O resto da logica e igual nos dois.
    ===================================================================== */
@@ -78,31 +80,6 @@ function perdaNaVaga(jogador, vaga) {
 /* ------------------------------------------------------------------
    1) DESENHA O CAMPO
    ------------------------------------------------------------------ */
-/* Luminancia relativa (0 = preto, 1 = branco) de uma cor [r, g, b] de 0 a 255.
-   E a mesma conta usada no calculo de contraste de acessibilidade. */
-function luminanciaDe(rgb) {
-    const canais = rgb.map(function (valor) {
-        const c = valor / 255;
-        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
-    });
-    return 0.2126 * canais[0] + 0.7152 * canais[1] + 0.0722 * canais[2];
-}
-
-/* "#RRGGBB" -> [r, g, b] (ou null se a cor nao estiver nesse formato) */
-function rgbDe(hex) {
-    const limpo = String(hex).replace('#', '');
-    if (!/^[0-9a-f]{6}$/i.test(limpo)) { return null; }
-    return [0, 2, 4].map(function (i) { return parseInt(limpo.substr(i, 2), 16); });
-}
-
-/* Cor do numero dentro da camisa: escura quando a cor do time e clara
-   (ex.: branco, amarelo) e branca quando e escura (ex.: azul, vinho). */
-function corDoNumero(corFundo) {
-    const rgb = rgbDe(corFundo);
-    if (!rgb) { return '#17120a'; }
-    return luminanciaDe(rgb) > 0.18 ? '#17120a' : '#ffffff';
-}
-
 /* Cor do time para usar em TEXTO e detalhes sobre o fundo escuro da tela:
    se for escura demais para ler (ex.: azul-marinho), vai clareando aos
    poucos, misturando com branco, ate o contraste ficar bom. */
@@ -152,10 +129,10 @@ function desenharCampo() {
               + (perda > 0 ? ' title="' + jogador.posicao + ' jogando de ' + vaga.pos
                              + ': -' + perda + ' de over"' : '')
               + ' data-vaga="' + indice + '">'
-              + '<span class="camisa"' + (vazia ? '' : ' style="background:' + COR_TIME + ';color:' + corDoNumero(COR_TIME) + '"') + '>'
+              + '<span class="camisa"' + (vazia ? '' : ' style="background:' + esc(COR_TIME) + ';color:' + corDoNumero(COR_TIME) + '"') + '>'
               + (vazia ? '+' : forcaNaVaga)
               + '</span>'
-              + '<span class="rotulo">' + (vazia ? 'Escolher' : nomeCurto(jogador.nome)) + '</span>'
+              + '<span class="rotulo">' + (vazia ? 'Escolher' : esc(nomeCurto(jogador.nome))) + '</span>'
               + '<span class="rotulo rotulo-pos">' + vaga.pos + '</span>'
               + '</button>';
     });
@@ -201,7 +178,7 @@ function atualizarLista() {
 
         html += '<li>'
               + '<span><span class="lp">' + vaga.pos + '</span>'
-              + (jogador ? '<span class="nome-jogador">' + jogador.nome + '</span>' : '<em style="color:var(--texto-fraco)">vaga livre</em>')
+              + (jogador ? '<span class="nome-jogador">' + esc(jogador.nome) + '</span>' : '<em style="color:var(--texto-fraco)">vaga livre</em>')
               + '</span>'
               + '<span>' + celulaForca + '</span>'
               + '</li>';
@@ -289,11 +266,10 @@ function desenharPainel() {
     if (titulares.length === 0) { abaPainel = 'reservas'; }
 
     painelSub.textContent = (abaPainel === 'reservas')
-        ? reservas.length + ' jogador(es) disponível(is). '
-          + 'O número mostrado já é o over que ele teria NESTA vaga — '
-          + 'quem joga fora da posição rende menos.'
+        ? (reservas.length === 1 ? '1 jogador disponível. ' : reservas.length + ' jogadores disponíveis. ')
+          + 'O número é o over que cada um teria nesta vaga: fora de posição, o jogador rende menos.'
         : 'Escolha um titular para trocar de lugar com quem está aqui. '
-          + 'O número é o over que ele teria NESTA vaga; as trocas que menos custam vêm primeiro.';
+          + 'O número é o over que ele teria nesta vaga; as trocas que menos custam vêm primeiro.';
 
     let html = '';
 
@@ -330,11 +306,12 @@ function desenharPainel() {
                   + (escolhido ? ' escolhido' : '') + (perda > 0 ? ' fora-posicao' : '')
                   + '" data-id="' + j.id + '">'
                   + '<span class="of">' + forcaNaVaga + '</span>'
-                  + '<span><strong class="nome-jogador">' + j.nome + '</strong><br>'
-                  + '<span class="op">' + j.posicao + ' &middot; ' + rotuloRaridade(j.raridade) + ' &middot; ' + j.clube
+                  + '<span><strong class="nome-jogador">' + esc(j.nome) + '</strong><br>'
+                  + '<span class="op">' + j.posicao
                   + ((j.posicoesSecundarias && j.posicoesSecundarias.length)
-                        ? ' &middot; tb. joga: ' + j.posicoesSecundarias.join('/')
+                        ? ' (também ' + j.posicoesSecundarias.join(', ') + ')'
                         : '')
+                  + ', ' + rotuloRaridade(j.raridade) + ', ' + esc(j.clube)
                   + (perda > 0
                         ? '<br><span class="op-queda">fora de posição: '
                           + j.forca + ' &rarr; ' + forcaNaVaga + ' (&minus;' + perda + ')</span>'
@@ -361,14 +338,14 @@ function desenharPainel() {
                   + ((perda > 0 || perdaDoAtual > 0) ? ' fora-posicao' : '')
                   + '" data-id="' + j.id + '" data-troca="1">'
                   + '<span class="of">' + forcaNaVaga + '</span>'
-                  + '<span><strong class="nome-jogador">' + j.nome + '</strong><br>'
-                  + '<span class="op">' + j.posicao + ' &middot; hoje joga de ' + vagaDele.pos + '</span>'
+                  + '<span><strong class="nome-jogador">' + esc(j.nome) + '</strong><br>'
+                  + '<span class="op">' + j.posicao + ', hoje joga de ' + vagaDele.pos + '</span>'
                   + (perda > 0
                         ? '<br><span class="op-queda">aqui fica fora de posição: '
                           + j.forca + ' &rarr; ' + forcaNaVaga + ' (&minus;' + perda + ')</span>'
                         : '')
                   + (atual
-                        ? '<br><span class="op">' + nomeCurto(atual.nome) + ' iria jogar de ' + vagaDele.pos
+                        ? '<br><span class="op">' + esc(nomeCurto(atual.nome)) + ' iria jogar de ' + vagaDele.pos
                           + (perdaDoAtual > 0
                                 ? ' <span class="op-queda">(&minus;' + perdaDoAtual + ' de over)</span>'
                                 : '')
@@ -430,6 +407,28 @@ document.getElementById('fechar-painel').addEventListener('click', fecharPainel)
 document.addEventListener('keydown', function (evento) {
     if (evento.key === 'Escape') { fecharPainel(); }
 });
+
+/* ------------------------------------------------------------------
+   4) ESTILO DE JOGO
+   Trocar o estilo NAO recarrega a tela: recarregar desfazia as trocas
+   ainda nao confirmadas no campo. Aqui so mudam a explicacao do estilo e
+   o valor que os formularios (Confirmar / Escalar automaticamente) enviam.
+   ------------------------------------------------------------------ */
+const seletorEstilo = document.getElementById('estilo');
+const textoEstilo   = document.getElementById('texto-estilo');
+
+if (seletorEstilo) {
+    seletorEstilo.addEventListener('change', function () {
+        const estilo = seletorEstilo.value;
+
+        document.querySelectorAll('input[type="hidden"][name="estilo"]').forEach(function (campo) {
+            campo.value = estilo;
+        });
+        if (textoEstilo) {
+            textoEstilo.innerHTML = '<strong>' + esc(estilo) + ':</strong> ' + esc(ESTILOS_TEXTO[estilo] || '');
+        }
+    });
+}
 
 /* ------------------------------------------------------------------
    Desenha tudo pela primeira vez

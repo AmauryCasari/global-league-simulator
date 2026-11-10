@@ -3,9 +3,17 @@
    ---------------------------------------------------------------------
    IDEIA DO VISUAL: "programa de jogo" / grafismo de transmissao de
    futebol. Fundo cor de tinta, texto creme, ambar como cor da marca.
-   Titulos em fonte condensada e caixa alta (como placar de estadio),
-   numeros em fonte monoespacada para alinharem certinho.
    Cantos quase retos e fios de 1px no lugar de sombras e brilhos.
+
+   LETRAS -- tres papeis, cada um com a sua fonte:
+     - titulos e nomes de times e de jogadores: IBM Plex Sans Condensed,
+       estreita como a letra das camisas e dos caracteres da TV;
+     - texto, botoes e tabelas: IBM Plex Sans;
+     - placar da partida e a marca do topo: Orbitron, que lembra o placar
+       eletronico do estadio -- e so aparece nesses dois lugares.
+   CAIXA ALTA so para o que e do futebol: nomes de times e de jogadores, o
+   resultado da partida e a marca. Titulos de tela, botoes e rotulos ficam
+   em texto normal.
    ===================================================================== */
 
 /* ---- Variaveis (mude aqui para mudar o site inteiro) --------------- */
@@ -47,16 +55,17 @@
     /* texto escuro usado em cima dos fundos ambar (botoes, barras) */
     --sobre-ambar:  #17120a;
 
-    /* Tipografia: IBM Plex, com os arquivos na pasta /fontes do projeto
-       (ver css/fontes.css). As tres variacoes vem da mesma familia, entao
-       tudo combina. Depois da virgula ficam as fontes de emergencia, caso
-       os arquivos nao carreguem.
-         Corpo   -> IBM Plex Sans           (texto normal)
-         Titulos -> Orbitron                (placar, escalacao, secoes)
-         Numeros -> IBM Plex Mono           (placar e forca alinhados) */
+    /* Tipografia, com os arquivos na pasta /fontes do projeto (ver
+       css/fontes.css). Depois da virgula ficam as fontes de emergencia,
+       caso os arquivos nao carreguem.
+         Corpo   -> IBM Plex Sans            (texto, botoes, tabelas, numeros)
+         Titulos -> IBM Plex Sans Condensed  (titulos, nomes de times e jogadores)
+         Placar  -> Orbitron                 (so o placar da partida e a marca)
+       Os algarismos da IBM Plex tem todos a mesma largura, entao as colunas
+       de numeros alinham sem precisar de uma fonte monoespacada. */
     --fonte-corpo:  "IBM Plex Sans", "Segoe UI", Arial, Helvetica, sans-serif;
-    --fonte-titulo: "Orbitron", "IBM Plex Sans Condensed", "Arial Narrow", "Franklin Gothic Medium", sans-serif;
-    --fonte-numero: "IBM Plex Mono", "Consolas", "Courier New", monospace;
+    --fonte-titulo: "IBM Plex Sans Condensed", "Arial Narrow", "Franklin Gothic Medium", "IBM Plex Sans", sans-serif;
+    --fonte-placar: "Orbitron", "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
 
     --canto: 3px;      /* canto padrao: quase reto */
 }
@@ -98,7 +107,7 @@ a:hover { text-decoration: underline; }
     align-items: center;
     gap: 10px;
     color: var(--texto);
-    font-family: var(--fonte-titulo);
+    font-family: var(--fonte-placar);
     font-weight: 700;
     letter-spacing: 1.5px;
     font-size: 26px;
@@ -139,41 +148,14 @@ a:hover { text-decoration: underline; }
     margin: 0 auto;
     padding: 34px 18px 60px;
 }
-.rodape {
-    text-align: center;
-    color: #5a5f56;
-    font-size: 12px;
-    padding: 16px;
-    border-top: 1px solid var(--borda);
-}
-
 /* ---- Titulos ------------------------------------------------------- */
-h1, h2, h3 { margin: 0 0 14px; font-family: var(--fonte-titulo); }
-h1 {
-    font-size: 34px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .5px;
-    line-height: 1.1;
-}
-h2 {
-    font-size: 17px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
-    color: var(--texto);
-    display: flex;
-    align-items: center;
-    gap: 9px;
-}
-/* tracinho verde antes de cada titulo de secao */
-h2::before {
-    content: "";
-    width: 3px; height: 15px;
-    background: var(--texto-fraco);     /* risco neutro; na tela de escalacao ele usa a cor do time */
-    flex-shrink: 0;
-}
-h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .8px; }
+h1, h2, h3 { margin: 0 0 14px; font-family: var(--fonte-titulo); font-weight: 700; }
+h1 { font-size: 40px; line-height: 1.1; }
+h2 { font-size: 23px; line-height: 1.2; color: var(--texto); }
+h3 { font-size: 18px; line-height: 1.25; }
+/* nome de time usado como titulo (ex.: o clube do usuario): caixa alta, como
+   os outros nomes de time do site */
+.nome-de-time { text-transform: uppercase; letter-spacing: .02em; }
 
 .subtitulo {
     font-family: var(--fonte-corpo);
@@ -184,7 +166,9 @@ h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .8px; }
 /* mesmo tamanho e peso do botao Voltar (usado na loja e na colecao) */
 .subtitulo.subtitulo-grande { font-size: 17px; font-weight: 600; }
 
-/* Aviso que fica na tela (nao some sozinho), ex.: jogador suspenso */
+/* Aviso que FICA na tela (os da classe .aviso somem sozinhos): jogador
+   suspenso, motivo de nao poder vender uma carta, escalacao incompleta.
+   Vermelho por padrao; verde para boa noticia e neutro para informacao. */
 .aviso-fixo {
     padding: 12px 16px; margin: 0 0 16px;
     border-left: 3px solid var(--vermelho);
@@ -192,8 +176,10 @@ h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .8px; }
     border-radius: var(--canto);
     font-size: 15px; line-height: 1.5;
 }
+.aviso-fixo-ok   { border-left-color: var(--verde); background: rgba(76, 185, 111, .10); }
+.aviso-fixo-info { border-left-color: var(--texto-fraco); background: var(--fundo-caixa); }
 
-/* ---- Avisos (Msg1 a Msg14) ----------------------------------------- */
+/* ---- Avisos (Msg1 a Msg15) ----------------------------------------- */
 .aviso {
     padding: 11px 14px;
     border-radius: var(--canto);
@@ -227,12 +213,10 @@ h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .8px; }
 label {
     display: block;
     margin: 16px 0 6px;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--texto-fraco);
+    font-size: 14px;
+    font-weight: 600;
 }
-label small { text-transform: none; letter-spacing: 0; font-size: 11px; }
+label small { font-size: 13px; font-weight: 400; color: var(--texto-fraco); }
 
 input[type=text], input[type=email], input[type=password], input[type=url], select {
     width: 100%;
@@ -298,11 +282,9 @@ input[type=color] {
     border: none;
     border-radius: var(--canto);
     padding: 12px 26px;
-    font-family: var(--fonte-titulo);
+    font-family: var(--fonte-corpo);
     font-size: 16px;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
     cursor: pointer;
     text-align: center;
     text-decoration: none;
@@ -355,37 +337,71 @@ input[type=color] {
     text-align: left;
     font: inherit;
     cursor: pointer;
-    transition: background .15s, padding-left .2s, border-left-color .15s;
+    transition: background .15s, border-left-color .15s;
 }
 .menu-lista .menu-linha:last-child { border-bottom: none; }
-.menu-linha:hover {
+/* com o mouse em cima (ou chegando pelo teclado): fundo mais claro e o risco
+   ambar na esquerda -- um sinal so, sem a linha se mexer */
+.menu-linha:hover, .menu-linha:focus-visible {
     background: var(--fundo-caixa2);
     border-left-color: var(--azul);
     text-decoration: none;
-    padding-left: 40px;
 }
 .menu-linha-desativada { opacity: .45; cursor: not-allowed; }
-.menu-linha-desativada:hover { background: var(--fundo-caixa); border-left-color: transparent; padding-left: 32px; }
-.menu-linha-icone {
-    width: 64px; height: 64px;
-    color: var(--azul);
-    opacity: .92;
-    flex-shrink: 0;
-    transition: opacity .15s;
-}
-.menu-linha-icone svg,
+.menu-linha-desativada:hover { background: var(--fundo-caixa); border-left-color: transparent; }
+.menu-linha-icone { width: 64px; height: 64px; flex-shrink: 0; }
 .menu-linha-icone img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.menu-linha:hover .menu-linha-icone { opacity: 1; }
 .menu-linha-titulo {
     font-family: var(--fonte-titulo);
-    font-size: 30px;
+    font-size: 32px;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--texto-fraco);
-    transition: color .15s;
+    line-height: 1.1;
+    color: var(--texto);
 }
-.menu-linha:hover .menu-linha-titulo { color: var(--texto); }
+
+/* ---- Menu principal: tres blocos grandes --------------------------
+   Tres blocos iguais, lado a lado: icone grande e o nome embaixo,
+   separados por um fio. A faixa
+   dourada no pe do bloco acende com o mouse. No celular, viram uma coluna. */
+.menu-principal {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+}
+.menu-bloco {
+    display: flex; flex-direction: column; align-items: center;
+    background: var(--fundo-caixa);
+    border: 1px solid var(--borda);
+    border-bottom: 3px solid var(--borda);
+    border-radius: var(--canto);
+    color: var(--texto);
+    overflow: hidden;
+    transition: border-color .15s, background .15s;
+}
+.menu-bloco:hover, .menu-bloco:focus-visible {
+    border-color: #3d423a;
+    border-bottom-color: var(--azul);
+    background: var(--fundo-caixa2);
+    text-decoration: none;
+}
+.menu-bloco-icone {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%;
+    padding: 44px 20px 36px;
+}
+.menu-bloco-icone img {
+    width: 120px; height: 120px; object-fit: contain; display: block;
+    transition: transform .2s;
+}
+.menu-bloco:hover .menu-bloco-icone img { transform: scale(1.06); }
+.menu-bloco-titulo {
+    width: 100%;
+    padding: 18px 12px 20px;
+    border-top: 1px solid var(--borda);
+    text-align: center;
+    font-family: var(--fonte-titulo); font-size: 30px; font-weight: 700; line-height: 1.1;
+}
 
 /* ---- Grade de cartas de jogador (colecao, pacote aberto) ----------- */
 .grade-cartas {
@@ -398,6 +414,7 @@ input[type=color] {
    selo da raridade (a silhueta do jogador); embaixo, o nome. A borda em volta
    tem a cor da raridade (--cor-raridade, definida nas classes r-* abaixo). */
 .carta {
+    display: flex; flex-direction: column;      /* coluna: o rodape vai para o pe da carta */
     background: var(--fundo-caixa);
     border: 3px solid var(--cor-raridade, var(--borda));
     border-radius: var(--canto);
@@ -415,14 +432,14 @@ input[type=color] {
 }
 .carta-direita { gap: 8px; }
 .carta .forca {
-    font-family: var(--fonte-numero);
-    font-size: 30px;
+    font-family: var(--fonte-titulo);
+    font-size: 34px;
     font-weight: 700;
     line-height: 1;
 }
 .carta .sigla {
     font-family: var(--fonte-titulo);
-    font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    font-size: 14px; font-weight: 700; letter-spacing: .04em;
     color: var(--texto-fraco);
 }
 .carta .carta-escudo { width: 44px; height: 44px; object-fit: contain; display: block; }
@@ -439,21 +456,21 @@ input[type=color] {
     margin: 12px 0 4px; min-height: 46px;
     display: flex; align-items: center; justify-content: center;
 }
-.carta .pos-sec { font-size: 11px; color: var(--texto-fraco); margin-top: 3px; }
+.carta .pos-sec { font-size: 12px; color: var(--texto-fraco); margin-top: 3px; }
 /* Botao "Vender" no pe da carta (Minha Colecao): a carta e uma coluna e o
    rodape vai para o fim dela, entao os botoes ficam alinhados entre as cartas */
-.carta { display: flex; flex-direction: column; }
 .carta .carta-rodape { margin-top: auto; padding-top: 12px; }
 .carta .botao-vender {
     display: block; width: 100%;
-    padding: 8px 6px; font-size: 12px; letter-spacing: .6px; white-space: nowrap;
+    padding: 8px 6px; font-size: 14px; white-space: nowrap;
 }
 .carta .copias {
-    font-family: var(--fonte-numero);
     color: var(--texto-fraco);
-    font-size: 12px; font-weight: 700;
+    font-size: 13px; font-weight: 700;
 }
-/* Cores por raridade: so a tarja de cima e o numero mudam.
+/* Cores por raridade. Na carta mudam a borda, o numero e o brilho atras do
+   selo; nas listas (painel de escolha de jogador, conteudo do pacote), so a
+   tarja de cima e o numero.
    A escada vai do apagado ao precioso, no padrao dos jogos de cartas:
    cinza (comum) -> azul (raro) -> roxo (epico) -> dourado (lendario),
    e por cima de todas a vermelha (prime). */
@@ -473,7 +490,7 @@ input[type=color] {
 .filtro {
     background: none; border: 1px solid var(--borda);
     color: var(--texto-fraco); padding: 6px 13px; border-radius: var(--canto);
-    font-size: 12px; text-transform: uppercase; letter-spacing: .6px;
+    font-size: 13px; font-weight: 600;
     cursor: pointer; font-family: inherit;
 }
 .filtro:hover { border-color: #3d423a; color: var(--texto); }
@@ -492,42 +509,34 @@ input[type=color] {
     padding: 18px 12px;
     text-align: center;
     /* coluna: o preco e o botao ficam sempre embaixo, alinhados entre os cards,
-       mesmo quando o texto de raridade quebra em mais linhas que o do vizinho */
+       mesmo quando o nome do pacote quebra em mais linhas que o do vizinho */
     display: flex; flex-direction: column; align-items: center;
 }
 .pacote:hover { border-color: #3d423a; }
 .pacote .icone { font-size: 38px; margin-bottom: 8px; }
 /* Botoes do card (Comprar / Ver pacote): largura do card, sempre em uma linha */
-.pacote .botao { display: block; width: 100%; padding: 11px 8px; font-size: 14px; letter-spacing: .6px; white-space: nowrap; }
-/* "Saldo insuficiente" no card estreito: a caixa ocupa so a largura do card e o texto quebra em duas linhas */
-.pacote .botao-desativado {
-    display: block; width: 100%;
-    padding: 10px 8px;
-    font-size: 13px; line-height: 1.25; letter-spacing: .6px;
-}
+.pacote .botao { display: block; width: 100%; padding: 11px 8px; font-size: 15px; white-space: nowrap; }
 /* Imagem do pacotinho (img/pacote_N.webp, ja recortada, sem fundo) */
 .pacote .pacote-imagem {
     display: block; width: 100%; max-width: 170px;
     aspect-ratio: 1 / 1; object-fit: contain;      /* caixa quadrada: todos os cards ficam alinhados */
     margin: 0 auto 14px;
-    transition: transform .2s;
 }
-.pacote:hover .pacote-imagem { transform: translateY(-3px) scale(1.03); }
 .confirmar-pacote { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
 /* "Voce esta comprando o pacote X por N moedas" */
 .texto-compra { font-size: 20px; line-height: 1.4; margin: 0; }
+.texto-compra + .subtitulo { margin: 6px 0 0; }
 .pacote-imagem-confirmar { width: 110px; height: auto; flex-shrink: 0; }
 /* Lista de quem pode vir no pacote, separada por faixa de over */
 .conteudo-pacote { margin-top: 26px; border-top: 1px solid var(--borda); padding-top: 18px; }
-.conteudo-pacote h3 { font-size: 15px; letter-spacing: .8px; text-transform: uppercase; margin-bottom: 12px; }
+.conteudo-pacote h3 { margin-bottom: 12px; }
 .faixa-pacote {
     display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;
-    font-family: var(--fonte-titulo); font-size: 13px; font-weight: 700;
-    letter-spacing: .6px; text-transform: uppercase;
+    font-family: var(--fonte-titulo); font-size: 17px; font-weight: 700;
     margin: 14px 0 8px;
 }
-.faixa-pacote span { font-family: var(--fonte-corpo); font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--texto-fraco); }
-.faixa-pacote strong { color: var(--amarelo); font-family: var(--fonte-numero); }
+.faixa-pacote span { font-family: var(--fonte-corpo); font-size: 13px; font-weight: 600; color: var(--texto-fraco); }
+.faixa-pacote strong { color: var(--amarelo); }
 .lista-pacote {
     list-style: none; margin: 0; padding: 0;
     display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px;
@@ -539,28 +548,26 @@ input[type=color] {
     font-size: 14px; font-weight: 600;
 }
 .lista-pacote img { width: 22px; height: 22px; object-fit: contain; flex-shrink: 0; }
-.lista-pacote .forca { font-family: var(--fonte-numero); font-weight: 700; min-width: 22px; }
+.lista-pacote .forca { font-weight: 700; min-width: 22px; }
 .lista-pacote .lp-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lista-pacote .lp-pos { margin-left: auto; font-size: 11px; color: var(--texto-fraco); letter-spacing: .5px; }
+.lista-pacote .lp-pos { margin-left: auto; font-size: 12px; color: var(--texto-fraco); }
 .pacote .nome-pacote {
     font-family: var(--fonte-titulo);
-    font-size: 14px; font-weight: 700;
-    text-transform: uppercase; letter-spacing: .4px;
-    margin-bottom: 8px;
+    font-size: 21px; font-weight: 700; line-height: 1.15;
+    margin-bottom: 6px;
     overflow-wrap: anywhere;
     /* reserva duas linhas: nomes longos nao desalinham o preco e o botao dos vizinhos */
-    min-height: 3em;
+    min-height: 2.3em;
     display: flex; align-items: center; justify-content: center;
 }
 .pacote .info {
-    font-family: "IBM Plex Sans Condensed", var(--fonte-corpo);
-    font-size: 17px; font-weight: 600; line-height: 1.35;
-    color: var(--texto); margin: 4px 0; width: 100%;
+    font-size: 14px; line-height: 1.35;
+    color: var(--texto-fraco); margin: 4px 0; width: 100%;
 }
 .pacote .custo {
     display: inline-block; margin: auto 0 14px; padding-top: 14px;
-    color: var(--amarelo); font-family: var(--fonte-numero);
-    font-weight: 700; font-size: 19px;
+    color: var(--amarelo);
+    font-weight: 700; font-size: 18px;
 }
 
 /* ---- Campo de futebol (escalacao / gerenciar time) ----------------- */
@@ -597,11 +604,13 @@ input[type=color] {
     position: absolute;
     transform: translate(-50%, -50%);
     text-align: center;
-    width: 74px;
-    width: 20cqw;
-    cursor: pointer;
+    width: 82px;
+    width: 23cqw;
     background: none; border: none; color: inherit; font: inherit; padding: 0;
 }
+/* so o campo das telas de escalacao e clicavel (la cada jogador e um <button>);
+   o da tela de formacoes e so para olhar */
+button.jogador-campo { cursor: pointer; }
 .jogador-campo .camisa {
     width: 36px; height: 36px; margin: 0 auto;
     width: 9.5cqw; height: 9.5cqw;
@@ -610,9 +619,9 @@ input[type=color] {
     border: 1px solid rgba(255,255,255,.75);
     box-shadow: 0 1px 4px rgba(0,0,0,.45);
     color: var(--sobre-ambar);
-    font-family: var(--fonte-numero);
-    font-size: 13px; font-weight: 700;
-    font-size: max(11px, 3.4cqw);
+    font-family: var(--fonte-titulo);
+    font-size: 15px; font-weight: 700;
+    font-size: max(12px, 4cqw);
     display: flex; align-items: center; justify-content: center;
     transition: transform .12s;
 }
@@ -627,14 +636,13 @@ input[type=color] {
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .jogador-campo .rotulo-pos { font-size: 9px; font-size: max(8px, 2.1cqw); color: #fff; }
+/* nome do jogador: em caixa alta, na fonte estreita dos titulos */
 .jogador-campo .rotulo:not(.rotulo-pos) {
-    font-family: var(--fonte-titulo); font-weight: 700; font-size: 7px;
-    font-size: max(6px, 1.9cqw);
-    text-transform: uppercase; letter-spacing: 0;
+    font-family: var(--fonte-titulo); font-weight: 700; font-size: 10px;
+    font-size: max(9px, 2.2cqw);
+    text-transform: uppercase; letter-spacing: .02em;
 }
-.jogador-campo:hover .camisa { transform: scale(1.12); }
-/* anel creme: destaca no gramado verde sem se misturar com a camisa ambar */
-.jogador-campo.selecionado .camisa { box-shadow: 0 0 0 3px var(--texto); }
+button.jogador-campo:hover .camisa { transform: scale(1.12); }
 
 /* ---- Jogador fora da posicao natural ------------------------------- */
 /* Camisa com contorno tracejado vermelho: da para bater o olho no campo
@@ -647,8 +655,7 @@ input[type=color] {
 /* O over ja descontado, nas listas de titulares */
 .forca-caiu { color: var(--vermelho); cursor: help; }
 .forca-queda {
-    font-family: var(--fonte-numero);
-    font-size: 10px;
+    font-size: 11px;
     opacity: .85;
     margin-left: 2px;
 }
@@ -684,10 +691,10 @@ input[type=color] {
 }
 .opcao-jogador:hover { border-color: #3d423a; background: var(--fundo-caixa2); }
 .opcao-jogador .of {
-    font-family: var(--fonte-numero);
-    font-size: 19px; font-weight: 700; min-width: 32px;
+    font-family: var(--fonte-titulo);
+    font-size: 24px; font-weight: 700; min-width: 32px;
 }
-.opcao-jogador .op { font-size: 11px; color: var(--texto-fraco); }
+.opcao-jogador .op { font-size: 12px; color: var(--texto-fraco); }
 .opcao-jogador.escolhido { border-color: var(--azul); }
 
 /* Abas do painel de troca (Reservas / Trocar com titular), na cor do time */
@@ -708,8 +715,8 @@ input[type=color] {
 .lado-time { text-align: center; }
 .lado-time .nome-grande {
     font-family: var(--fonte-titulo);
-    font-size: 22px; font-weight: 700; margin: 10px 0 2px;
-    text-transform: uppercase; letter-spacing: .5px;
+    font-size: 28px; font-weight: 700; line-height: 1.1; margin: 10px 0 4px;
+    text-transform: uppercase; letter-spacing: .02em;
 }
 .lista-titulares { list-style: none; padding: 0; margin: 16px 0 0; font-size: 13px; }
 .lista-titulares li {
@@ -718,17 +725,18 @@ input[type=color] {
 }
 .lista-titulares li:last-child { border-bottom: none; }
 .lista-titulares li > span:last-child {
-    color: var(--azul-claro); font-family: var(--fonte-numero); font-weight: 700;
+    color: var(--azul-claro); font-weight: 700;
 }
-/* Nome do jogador: mesma fonte dos titulos, em caixa alta */
+/* Nome do jogador: em caixa alta, na fonte estreita dos titulos (como na
+   camisa e nos caracteres da TV) */
 .nome-jogador {
     font-family: var(--fonte-titulo); font-weight: 700;
-    text-transform: uppercase; letter-spacing: .3px;
+    text-transform: uppercase; letter-spacing: .02em;
 }
-.lista-titulares .nome-jogador { font-size: 12px; }
+.lista-titulares .nome-jogador { font-size: 15px; }
 /* tela de formacoes: o over de cada titular na cor do time dele (--destaque vem do PHP) */
 .lado-time .lista-titulares li > span:last-child { color: var(--destaque, var(--azul-claro)); }
-.opcao-jogador .nome-jogador { font-size: 12px; }
+.opcao-jogador .nome-jogador { font-size: 16px; }
 .lista-titulares .lp {
     color: var(--texto-fraco); font-size: 11px;
     min-width: 46px; margin-right: 8px; display: inline-block;
@@ -742,22 +750,23 @@ input[type=color] {
     border-radius: var(--canto); padding: 30px 18px; text-align: center;
 }
 .placar-escudo { width: 52px; height: 52px; object-fit: contain; margin-bottom: 10px; }
+/* Os algarismos do placar sao a unica coisa na fonte Orbitron alem da marca
+   do topo: e ela que lembra o placar eletronico do estadio. */
 .placar .numero {
-    font-family: var(--fonte-numero);
-    font-size: 62px; font-weight: 700; line-height: 1;
-    letter-spacing: -2px;
+    font-family: var(--fonte-placar);
+    font-size: 64px; font-weight: 700; line-height: 1;
 }
 .placar .traco { font-size: 26px; color: #4a4f46; }
 .placar .time-nome {
     font-family: var(--fonte-titulo);
-    font-size: 17px; font-weight: 700; margin-bottom: 12px;
-    text-transform: uppercase; letter-spacing: .8px;
+    font-size: 24px; font-weight: 700; line-height: 1.1; margin-bottom: 14px;
+    text-transform: uppercase; letter-spacing: .02em;
 }
 .resultado-texto {
     text-align: center;
     font-family: var(--fonte-titulo);
-    font-size: 22px; font-weight: 700; margin: 20px 0;
-    text-transform: uppercase; letter-spacing: 2px;
+    font-size: 30px; font-weight: 700; margin: 20px 0;
+    text-transform: uppercase; letter-spacing: .04em;
 }
 .resultado-vitoria { color: var(--verde); }
 .resultado-empate  { color: var(--texto); }      /* creme: nao compete com o ambar */
@@ -768,17 +777,15 @@ input[type=color] {
 .barra-posse .p2 { background: #3a3f36; color: var(--texto); }
 .barra-posse span {
     display: flex; align-items: center; justify-content: center;
-    font-family: var(--fonte-numero); font-size: 12px; font-weight: 700;
+    font-size: 13px; font-weight: 700;
 }
 .linha-stat {
     display: grid; grid-template-columns: 46px 1fr 46px;
-    align-items: center; gap: 12px; margin: 12px 0; font-size: 13px;
-    font-family: var(--fonte-numero);
+    align-items: center; gap: 12px; margin: 12px 0; font-size: 15px;
 }
 .linha-stat .rotulo-stat {
     text-align: center; color: var(--texto-fraco); grid-column: 1 / -1;
-    font-family: var(--fonte-corpo);
-    font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+    font-size: 13px;
 }
 
 .eventos { list-style: none; padding: 0; margin: 0; }
@@ -789,8 +796,8 @@ input[type=color] {
 .eventos li:last-child { border-bottom: none; }
 .eventos .minuto {
     min-width: 38px;
-    font-family: var(--fonte-numero); font-weight: 700;
-    color: var(--texto-fraco); font-size: 13px; text-align: right;
+    font-weight: 700;
+    color: var(--texto-fraco); font-size: 14px; text-align: right;
 }
 .eventos .icone-ev { font-size: 15px; min-width: 30px; text-align: center; }
 /* bola de gol e cartoes (img/evento_*.webp) */
@@ -803,15 +810,14 @@ input[type=color] {
 .tabela { width: 100%; border-collapse: collapse; font-size: 17px; font-weight: 600; }   /* mesmo tamanho do botao Voltar */
 .tabela th, .tabela td { padding: 12px 12px; text-align: left; border-bottom: 1px solid var(--borda); }
 .tabela th {
-    color: var(--texto-fraco); font-size: 17px;
-    text-transform: uppercase; letter-spacing: .4px; font-weight: 600;
+    color: var(--texto-fraco); font-size: 15px; font-weight: 600;
 }
-.tabela-sub { font-size: 17px; font-weight: 400; color: var(--texto-fraco); }
+.tabela-sub { display: block; font-size: 17px; font-weight: 400; color: var(--texto-fraco); }
 .tabela tr:last-child td { border-bottom: none; }
 .tabela tr:hover td { background: var(--fundo-caixa2); }
-.tag-v { color: var(--verde);    font-family: var(--fonte-numero); font-weight: 700; }
-.tag-e { color: var(--texto);    font-family: var(--fonte-numero); font-weight: 700; }
-.tag-d { color: var(--vermelho); font-family: var(--fonte-numero); font-weight: 700; }
+.tag-v { color: var(--verde);    font-weight: 700; }
+.tag-e { color: var(--texto);    font-weight: 700; }
+.tag-d { color: var(--vermelho); font-weight: 700; }
 
 /* ---- Diversos ------------------------------------------------------ */
 /* Caixa de "nada por aqui" (colecao vazia, sem historico, loja vazia).
@@ -841,8 +847,7 @@ input[type=color] {
 
 .proximo-jogo { text-align: center; }
 .proximo-jogo-rodada {
-    font-family: var(--fonte-titulo); font-size: 13px; font-weight: 700;
-    letter-spacing: 1.5px; text-transform: uppercase;
+    font-size: 15px; font-weight: 600;
     color: var(--texto-fraco); margin-bottom: 18px;
 }
 .proximo-jogo-confronto {
@@ -852,30 +857,24 @@ input[type=color] {
 .proximo-jogo-time {
     display: flex; flex-direction: column; align-items: center; gap: 10px;
     min-width: 170px;
-    font-family: var(--fonte-titulo); font-size: 18px; font-weight: 700;
-    text-transform: uppercase; letter-spacing: .8px;
+    font-family: var(--fonte-titulo); font-size: 24px; font-weight: 700; line-height: 1.1;
+    text-transform: uppercase; letter-spacing: .02em;
 }
 .proximo-jogo-time img { width: 64px; height: 64px; object-fit: contain; }
 .proximo-jogo-x { font-size: 26px; color: #4a4f46; }
 
-/* Tabela de classificacao: numeros na fonte monoespacada (alinhados) e a
-   linha do clube do usuario marcada com o risco ambar da marca. Ela NAO
-   usa a classe .tabela, que no celular vira cartoes empilhados. */
+/* Tabela de classificacao: numeros alinhados (os algarismos da fonte tem
+   todos a mesma largura) e a linha do clube do usuario marcada com o risco
+   ambar da marca. Ela NAO usa a classe .tabela, que no celular vira cartoes
+   empilhados. */
 .classificacao-rolagem { overflow-x: auto; }
 .classificacao { width: 100%; border-collapse: collapse; font-size: 16px; }
 .classificacao th, .classificacao td {
     padding: 10px 8px; text-align: center; white-space: nowrap;
     border-bottom: 1px solid var(--borda);
 }
-.classificacao th {
-    font-family: var(--fonte-titulo); font-size: 12px; font-weight: 700;
-    letter-spacing: 1px; color: var(--texto-fraco);
-}
-.classificacao td { font-family: var(--fonte-numero); }
-.classificacao .col-time {
-    width: 100%; text-align: left;
-    font-family: var(--fonte-corpo); font-weight: 600;
-}
+.classificacao th { font-size: 13px; font-weight: 600; color: var(--texto-fraco); }
+.classificacao .col-time { width: 100%; text-align: left; font-weight: 600; }
 .classificacao td.col-time img {
     width: 24px; height: 24px; object-fit: contain;
     vertical-align: middle; margin-right: 10px;
@@ -901,7 +900,7 @@ input[type=color] {
 .resultados-rodada .time-fora img { width: 26px; height: 26px; object-fit: contain; flex-shrink: 0; border-radius: var(--canto); }
 .resultados-rodada .placar-curto {
     min-width: 64px; text-align: center;
-    font-family: var(--fonte-numero); font-weight: 700; color: var(--texto);
+    font-weight: 700; color: var(--texto);
 }
 .resultados-rodada .jogo-usuario { color: var(--azul-claro); font-weight: 600; }
 
@@ -912,8 +911,14 @@ input[type=color] {
 .colunas-escalacao > .caixa:last-child { display: flex; flex-direction: column; }
 .colunas-escalacao .lista-titulares { flex: 1; display: flex; flex-direction: column; }
 .colunas-escalacao .lista-titulares li { flex: 1; align-items: center; }
-/* detalhes na cor do time (as variaveis sao definidas em js/gerenciar_time.js) */
-.colunas-escalacao h2::before { background: var(--destaque, var(--azul)); }
+/* Detalhes na cor do time (as variaveis sao definidas em js/gerenciar_time.js).
+   O risco antes do titulo de cada caixa so existe aqui, porque aqui ele diz
+   alguma coisa: de que time e a escalacao. */
+.colunas-escalacao h2 { display: flex; align-items: center; gap: 10px; }
+.colunas-escalacao h2::before {
+    content: ""; width: 4px; height: 20px; flex-shrink: 0;
+    background: var(--destaque, var(--azul));
+}
 /* over de cada titular: verde; so fica vermelho quem perde over fora de posicao (.forca-caiu) */
 .colunas-escalacao .lista-titulares li > span:last-child { color: var(--verde); }
 
@@ -927,8 +932,8 @@ input[type=color] {
     border: 1px solid var(--borda);
     border-radius: var(--canto);
     color: var(--texto-fraco);
-    font-family: var(--fonte-titulo); font-weight: 700;
-    font-size: 13px; letter-spacing: .8px; text-transform: uppercase;
+    font-family: inherit; font-weight: 600;
+    font-size: 15px;
     cursor: pointer;
     transition: border-color .15s, background .15s, color .15s;
 }
@@ -936,7 +941,6 @@ input[type=color] {
 svg.liga-icone { width: 34px; color: var(--azul); }
 .liga:hover { border-color: #3d423a; background: var(--fundo-caixa2); color: var(--texto); }
 .liga.ativa { border-color: var(--azul); background: var(--fundo-caixa2); color: var(--texto); }
-.liga:focus-visible { outline: 2px solid var(--azul-claro); outline-offset: 2px; }
 .grade-times[hidden] { display: none; }
 .grade-times {
     display: grid;
@@ -957,14 +961,13 @@ svg.liga-icone { width: 34px; color: var(--azul); }
     transition: border-color .15s, background .15s, color .15s;
 }
 .tile-time img { width: 64px; height: 64px; object-fit: contain; }
-.tile-time span { font-size: 12px; font-weight: 600; text-align: center; line-height: 1.2; }
+.tile-time span { font-size: 13px; font-weight: 600; text-align: center; line-height: 1.2; }
 .tile-time:hover { border-color: #3d423a; background: var(--fundo-caixa2); color: var(--texto); }
 .tile-time.selecionado { border-color: var(--azul); background: var(--fundo-caixa2); color: var(--texto); }
-.tile-time:focus-visible { outline: 2px solid var(--azul-claro); outline-offset: 2px; }
 
 /* Cartao do time escolhido (estilo "ficha" de jogo de futebol) */
 .cartao-time {
-    margin-top: 24px;
+    margin: 24px auto 0;                        /* centralizado embaixo da grade de times */
     max-width: 380px;
     padding: 28px 24px 24px;
     background: var(--fundo-caixa);
@@ -974,14 +977,14 @@ svg.liga-icone { width: 34px; color: var(--azul); }
 }
 .cartao-time-escudo { width: 96px; height: 96px; object-fit: contain; margin-bottom: 14px; }
 .cartao-time-nome {
-    font-family: var(--fonte-titulo); font-size: 24px; font-weight: 700;
-    text-transform: uppercase; letter-spacing: .5px;
+    font-family: var(--fonte-titulo); font-size: 32px; font-weight: 700; line-height: 1.1;
+    text-transform: uppercase; letter-spacing: .02em;
 }
 .cartao-time-pais { color: var(--texto-fraco); font-size: 13px; margin: 2px 0 14px; }
 /* Lado a lado (seu time x adversario): o nome sempre ocupa duas linhas, centralizado,
    para um nome comprido (ex.: Red Bull Bragantino) nao desalinhar os dois cartoes */
 .confronto-cartoes .cartao-time-nome {
-    min-height: 2.5em; line-height: 1.25;
+    min-height: 2.2em;
     display: flex; align-items: center; justify-content: center;
 }
 
@@ -999,11 +1002,11 @@ svg.liga-icone { width: 34px; color: var(--azul); }
 .cartao-time-numero { padding: 14px 4px; }
 .cartao-time-numero + .cartao-time-numero { border-left: 1px solid var(--borda); }
 .cartao-time-numero span {
-    display: block; margin-bottom: 4px;
-    font-size: 11px; letter-spacing: 1.5px; color: var(--texto-fraco);
+    display: block; margin-bottom: 2px;
+    font-size: 13px; color: var(--texto-fraco);
 }
 .cartao-time-numero strong {
-    font-family: var(--fonte-numero); font-size: 30px; font-weight: 700; color: var(--texto);
+    font-family: var(--fonte-titulo); font-size: 36px; font-weight: 700; line-height: 1.1; color: var(--texto);
 }
 
 /* Campinho deitado com a escalacao base (gol na esquerda, ataque na direita) */
@@ -1032,7 +1035,7 @@ svg.liga-icone { width: 34px; color: var(--azul); }
 .mini-area-dir { right: 0; border-right: none; }
 .mini-campo-esquema {
     position: absolute; left: 6px; top: 4px; z-index: 1;
-    font-family: var(--fonte-numero); font-size: 9px; font-weight: 700; letter-spacing: 1px;
+    font-size: 10px; font-weight: 700;
     color: rgba(255,255,255,.45);
 }
 .mini-jogador {
@@ -1045,10 +1048,10 @@ svg.liga-icone { width: 34px; color: var(--azul); }
     display: flex; align-items: center; justify-content: center;
     background: var(--azul); border: 1px solid rgba(255,255,255,.75);
     color: var(--sobre-ambar);
-    font-family: var(--fonte-numero); font-size: 9px; font-weight: 700;
+    font-family: var(--fonte-titulo); font-size: 11px; font-weight: 700;
 }
 .mini-nome {
-    font-family: var(--fonte-titulo); font-weight: 700; font-size: 7.5px;
+    font-family: var(--fonte-titulo); font-weight: 700; font-size: 9px; letter-spacing: .02em;
     text-transform: uppercase; white-space: nowrap;
     color: #fff; text-shadow: 0 1px 2px #000;
 }
@@ -1057,17 +1060,17 @@ svg.liga-icone { width: 34px; color: var(--azul); }
    tela de pre-jogo de um jogo de futebol), e o botao embaixo dos dois */
 .confronto-cartoes {
     display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 16px;
-    max-width: 820px; margin-top: 24px;
+    max-width: 820px; margin: 24px auto 0;      /* centralizado embaixo da grade de times */
 }
-.confronto-cartoes .cartao-time { margin-top: 0; max-width: none; }
+.confronto-cartoes .cartao-time { margin: 0; max-width: none; }   /* dentro da grade: ocupa a coluna inteira */
 .confronto-x {
     align-self: center;
     font-family: var(--fonte-titulo); font-size: 28px; font-weight: 700; color: var(--texto-fraco);
 }
-.botao-confronto { max-width: 820px; display: block; }
+.botao-confronto { max-width: 820px; display: block; margin-left: auto; margin-right: auto; }
 .cartao-time-etiqueta {
     margin-bottom: 14px;
-    font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--texto-fraco);
+    font-size: 14px; font-weight: 600; color: var(--texto-fraco);
 }
 .cartao-time-vazio { border-style: dashed; display: flex; flex-direction: column; }
 .cartao-time-interrogacao {
@@ -1075,25 +1078,20 @@ svg.liga-icone { width: 34px; color: var(--azul); }
     font-family: var(--fonte-titulo); font-size: 72px; font-weight: 700; color: var(--borda);
 }
 
-/* =====================================================================
-   RESPONSIVO
-   ---------------------------------------------------------------------
-   Tres tamanhos de tela, do maior para o menor. Cada um so mexe no que
-   realmente precisa mudar naquela largura -- o resto continua valendo do
-   bloco de cima.
-
-     ate 900px  tablet deitado: aperta os espacos maiores
-     ate 700px  tablet em pe / celular grande: o que era lado a lado
-                passa a ficar um embaixo do outro
-     ate 480px  celular: reduz tamanhos de fonte e transforma a tabela
-                do historico em cartoes
-   ===================================================================== */
+/* ---- Teclado e movimento --------------------------------------------
+   Quem navega pelo teclado precisa ver onde esta: contorno ambar em tudo
+   que e clicavel (os campos de formulario ja mudam a cor da borda). E quem
+   pediu "menos movimento" no sistema nao ve as transicoes. */
+a:focus-visible, button:focus-visible { outline: 2px solid var(--azul-claro); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+}
 
 /* =====================================================================
    TELAS DE LOGIN E CADASTRO -- cenario de estadio a noite
    ---------------------------------------------------------------------
    So aparece quando cabecalho.php recebe $corpoClasse = 'tela-auth'
-   (index.php e cadastro.php). Foto de estadio (img/fundo_estadio.jpg),
+   (index.php e cadastro.php). Foto de estadio (img/fundo_estadio.webp),
    escurecida por um degrade, com o topo e o card de login "flutuando"
    por cima, meio translucidos.
    ===================================================================== */
@@ -1159,23 +1157,42 @@ body.tela-auth .conteudo { position: relative; z-index: 1; }
 }
 .selo-auth img { width: 100%; height: auto; display: block; }
 
+/* =====================================================================
+   RESPONSIVO
+   ---------------------------------------------------------------------
+   Tres tamanhos de tela, do maior para o menor. Cada um so mexe no que
+   realmente precisa mudar naquela largura -- o resto continua valendo do
+   bloco de cima.
+
+     ate 900px  tablet deitado: aperta os espacos maiores
+     ate 700px  tablet em pe / celular grande: o que era lado a lado
+                passa a ficar um embaixo do outro
+     ate 480px  celular: reduz tamanhos de fonte e transforma a tabela
+                do historico em cartoes
+   ===================================================================== */
+
 /* ---- Tablet deitado ------------------------------------------------ */
 @media (max-width: 900px) {
     .conteudo { padding: 26px 16px 46px; }
-    h1 { font-size: 30px; }
+    h1 { font-size: 35px; }
 
     .menu-linha { padding: 24px 28px; }
-    .menu-linha-titulo { font-size: 26px; }
-
+    .menu-linha-titulo { font-size: 29px; }
 }
 
 /* ---- Tablet em pe / celular grande --------------------------------- */
 @media (max-width: 700px) {
+    /* menu principal: um bloco embaixo do outro, icone ao lado do nome */
+    .menu-principal { grid-template-columns: 1fr; gap: 10px; }
+    .menu-bloco { flex-direction: row; }
+    .menu-bloco-icone { width: auto; padding: 16px 20px; }
+    .menu-bloco-icone img { width: 64px; height: 64px; }
+    .menu-bloco-titulo { border-top: none; text-align: left; padding: 0 12px; font-size: 26px; }
     /* o que era em duas colunas passa a empilhar */
     .duas-colunas, .colunas-escalacao, .confronto { grid-template-columns: 1fr; }
     .confronto .versus { text-align: center; }
 
-    h1 { font-size: 27px; }
+    h1 { font-size: 31px; }
     .placar .numero { font-size: 48px; }
 
     /* o campo de futebol nao precisa ocupar a tela toda */
@@ -1212,9 +1229,7 @@ body.tela-auth .conteudo { position: relative; z-index: 1; }
     .tabela td::before {
         content: attr(data-rotulo);
         color: var(--texto-fraco);
-        font-size: 11px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
+        font-size: 13px;
         text-align: left;
         flex-shrink: 0;
     }
@@ -1224,8 +1239,8 @@ body.tela-auth .conteudo { position: relative; z-index: 1; }
 @media (max-width: 480px) {
     .conteudo { padding: 20px 13px 40px; }
     .caixa { padding: 16px 14px; }
-    h1 { font-size: 23px; }
-    h2 { font-size: 15px; }
+    h1 { font-size: 27px; }
+    h2 { font-size: 20px; }
     .subtitulo { font-size: 13px; margin-bottom: 18px; }
 
     /* topo: encolhe a marca e aperta os espacos para caber mais coisa */
@@ -1238,20 +1253,19 @@ body.tela-auth .conteudo { position: relative; z-index: 1; }
     /* menus de navegacao (menu principal, modo de jogo, painel do time) */
     .menu-lista { margin-top: 16px; }
     .menu-linha { padding: 20px 20px; gap: 16px; }
-    .menu-linha:hover { padding-left: 24px; }
     .menu-linha-icone { width: 48px; height: 48px; }
-    .menu-linha-titulo { font-size: 20px; }
+    .menu-linha-titulo { font-size: 25px; }
 
     /* cartas de jogador: cabem duas por linha com folga */
     .grade-cartas { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
     .carta { padding: 11px 8px 12px; }
     .carta-lado, .carta-direita { width: 38px; }
-    .carta .forca { font-size: 22px; }
-    .carta .sigla { font-size: 10px; letter-spacing: .5px; }
+    .carta .forca { font-size: 26px; }
+    .carta .sigla { font-size: 12px; }
     .carta .carta-escudo { width: 32px; height: 32px; }
     .carta .carta-liga { width: 26px; height: 26px; }
     .carta .selo-raridade { height: 80px; }
-    .carta .botao-vender { font-size: 10px; letter-spacing: .2px; padding: 7px 3px; }
+    .carta .botao-vender { font-size: 12px; padding: 7px 3px; }
     .texto-compra { font-size: 17px; }
     .carta .nome { font-size: 15px; min-height: 38px; margin-top: 9px; }
 
@@ -1259,7 +1273,7 @@ body.tela-auth .conteudo { position: relative; z-index: 1; }
     .grade-times { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; }
     .tile-time { padding: 12px 8px; gap: 8px; }
     .filtro-ligas { gap: 8px; margin: 18px 0 14px; }
-    .liga { padding: 8px 12px 8px 10px; gap: 9px; font-size: 12px; }
+    .liga { padding: 8px 12px 8px 10px; gap: 9px; font-size: 14px; }
     .liga-icone { height: 28px; max-width: 40px; }
     svg.liga-icone { width: 28px; }
     .tile-time img { width: 48px; height: 48px; }
@@ -1270,15 +1284,16 @@ body.tela-auth .conteudo { position: relative; z-index: 1; }
     .confronto-cartoes { gap: 8px; }
     .confronto-cartoes .cartao-time { padding: 16px 8px 12px; }
     .confronto-cartoes .cartao-time-escudo { width: 56px; height: 56px; margin-bottom: 10px; }
-    .confronto-cartoes .cartao-time-nome { font-size: 15px; letter-spacing: 0; overflow-wrap: anywhere; }
+    .confronto-cartoes .cartao-time-nome { font-size: 19px; overflow-wrap: anywhere; }
     .confronto-cartoes .cartao-time-pais { margin-bottom: 10px; }
     .confronto-cartoes .estrelas svg { width: 15px; height: 15px; }
     .confronto-cartoes .estrelas-vazias, .confronto-cartoes .estrelas-cheias { gap: 2px; }
     .confronto-cartoes .cartao-time-numeros { margin: 14px 0 6px; }
     .confronto-cartoes .cartao-time-numero { padding: 10px 0; }
-    .confronto-cartoes .cartao-time-numero strong { font-size: 20px; }
+    .confronto-cartoes .cartao-time-numero strong { font-size: 24px; }
+    .confronto-cartoes .cartao-time-numero span { font-size: 11px; }
     .confronto-cartoes .mini-nome { display: none; }
-    .confronto-cartoes .mini-camisa { width: 15px; height: 15px; font-size: 7px; }
+    .confronto-cartoes .mini-camisa { width: 15px; height: 15px; font-size: 9px; }
     .confronto-cartoes .mini-campo-esquema { display: none; }
     .confronto-cartoes .mini-campo { margin-bottom: 8px; }
     .confronto-x { font-size: 18px; }
@@ -1289,26 +1304,24 @@ body.tela-auth .conteudo { position: relative; z-index: 1; }
     .pacote { padding: 16px 12px; }
     .pacote .icone { font-size: 30px; }
     .pacote .pacote-imagem { max-width: 130px; }
-    .pacote .nome-pacote { font-size: 13px; }
+    .pacote .nome-pacote { font-size: 18px; }
 
     /* placar da partida */
     .placar { padding: 20px 10px; gap: 8px; }
-    .placar .numero { font-size: 40px; letter-spacing: -1px; }
-    .placar .time-nome { font-size: 14px; margin-bottom: 8px; }
+    .placar .numero { font-size: 40px; }
+    .placar .time-nome { font-size: 17px; margin-bottom: 8px; }
     .placar-escudo { width: 40px; height: 40px; margin-bottom: 7px; }
     .placar .traco { font-size: 20px; }
-    .resultado-texto { font-size: 18px; letter-spacing: 1.5px; }
+    .resultado-texto { font-size: 24px; }
 
     /* eventos da partida: deixa quebrar em vez de espremer */
     .eventos li { gap: 10px; font-size: 13px; flex-wrap: wrap; }
     .eventos .quem-time { font-size: 11px; }
 
-    /* campo de futebol: jogadores menores para os nomes nao se sobreporem */
-
     /* formularios e botoes com area de toque confortavel */
     .botao { padding: 13px 20px; }
     .caixa-estreita { margin: 24px auto; }
-    .filtro { padding: 6px 11px; font-size: 11px; }
+    .filtro { padding: 6px 11px; font-size: 12px; }
 
     .selo-auth { margin-bottom: 14px; }
 
@@ -1320,7 +1333,7 @@ body.tela-auth .conteudo { position: relative; z-index: 1; }
     .classificacao .col-ed { display: none; }
     .classificacao .col-time { white-space: normal; }
     .classificacao td.col-time img { width: 20px; height: 20px; margin-right: 6px; }
-    .proximo-jogo-time { min-width: 0; font-size: 15px; }
+    .proximo-jogo-time { min-width: 0; font-size: 19px; }
     .proximo-jogo-time img { width: 52px; height: 52px; }
     .resultados-rodada li { font-size: 13px; gap: 8px; }
 }

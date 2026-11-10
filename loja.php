@@ -55,8 +55,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     /* ---- Compra dentro de uma TRANSACAO (RNF03) --------------------
        O passo importante e o UPDATE com "AND saldo_moedas >= custo":
-       o proprio banco so desconta se o dinheiro estiver la. Se o usuario
-       clicar duas vezes bem rapido, a segunda compra nao passa. */
+       o proprio banco so desconta se o dinheiro estiver la, entao o saldo
+       nunca fica negativo, nem com dois pedidos chegando juntos. (O duplo
+       clique no botao e barrado antes, no navegador: ver js/geral.js.) */
     try {
         $banco->beginTransaction();
 
@@ -224,7 +225,7 @@ function sortearCartasDoPacote(array $cartasPossiveis, int $quantidade, array $b
 /* =================== VITRINE (RF6) ================================== */
 try {
     $pacotes = $banco->query(
-        'SELECT id_pacote, nome_pacote, custo_moedas, raridade_contida, quantidade_jogadores
+        'SELECT id_pacote, nome_pacote, custo_moedas, quantidade_jogadores
          FROM pacotes_loja ORDER BY custo_moedas, id_pacote'
     )->fetchAll();
 } catch (PDOException $e) {
@@ -283,7 +284,9 @@ function imagemDoPacote(int $idPacote): ?string
 }
 
 $tituloPagina  = 'Loja';
-$mostrarVoltar = 'menu.php';
+/* Voltar: da tela de um pacote volta para a vitrine; da vitrine, para o
+   Meu Time, que e de onde se chega na loja. */
+$mostrarVoltar = $pacoteConfirm ? 'loja.php' : 'meu_time.php';
 require __DIR__ . '/php/includes/cabecalho.php';
 ?>
 
@@ -348,8 +351,8 @@ require __DIR__ . '/php/includes/cabecalho.php';
                 <?php foreach ($jogadoresPorFaixa as $faixa => $jogadores): ?>
                     <div class="faixa-pacote">
                         Over <?= h(rotuloDaFaixa($faixa)) ?>
-                        <span><?= count($jogadores) ?> jogador(es) &middot;
-                            <strong><?= h(formatarPorcentagem($chancesConfirm[$faixa] ?? 0)) ?></strong> por carta</span>
+                        <span><?= h(plural(count($jogadores), 'jogador', 'jogadores')) ?>,
+                            <strong><?= h(formatarPorcentagem($chancesConfirm[$faixa] ?? 0)) ?></strong> de chance por carta</span>
                     </div>
                     <ul class="lista-pacote">
                         <?php foreach ($jogadores as $j): ?>
