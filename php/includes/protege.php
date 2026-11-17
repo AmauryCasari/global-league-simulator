@@ -53,6 +53,14 @@ if (!usuarioAtual()) {
     irPara('index.php');
 }
 
+/* Pacote comprado e ainda nao revelado: o usuario so sai da abertura do
+   pacote depois de ver todas as cartas (ver abrir_pacote.php). Qualquer outra
+   tela -- inclusive pelo botao Voltar do navegador -- traz ele de volta. */
+if (!empty($_SESSION['pacote_aberto']) && basename($_SERVER['SCRIPT_NAME']) !== 'abrir_pacote.php') {
+    definirAvisoTexto('Revele as cartas do pacote antes de sair.', 'erro');
+    irPara('abrir_pacote.php');
+}
+
 /* Regenera o id da sessao de tempos em tempos.
    Dificulta o roubo de sessao (session fixation). */
 if (empty($_SESSION['ultima_regeneracao'])) {

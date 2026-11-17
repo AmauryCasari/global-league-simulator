@@ -829,6 +829,7 @@ button.jogador-campo:hover .camisa { transform: scale(1.12); }
     padding: 46px 20px; border: 1px dashed var(--borda); border-radius: var(--canto);
 }
 .linha-botoes { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.linha-botoes[hidden] { display: none; }   /* o display:flex acima venceria o atributo hidden */
 
 /* ---- Campeonato do Meu Time (RF15) ----------------------------------
    Faixa de resultado (fim do campeonato): parece um aviso, mas NAO usa a

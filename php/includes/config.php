@@ -28,8 +28,8 @@ define('MOEDAS_INICIAIS', 100);
 
 /* Pacotes da loja (RF7). Cada carta e sorteada entre os jogadores que
    podem sair no pacote (tabela pacotes_jogadores: nos pacotes de liga, na Copa
-   do Mundo e no Prime, o elenco inteiro; na Libertadores e na Champions, over
-   75 ou mais). Cada jogador entra no sorteio com um numero de
+   do Mundo e no Prime, o elenco inteiro; na Libertadores, over 69 ou mais; na
+   Champions, over 75 ou mais). Cada jogador entra no sorteio com um numero de
    "bilhetes" que depende da faixa do over dele -- mais bilhetes, mais
    chance. Na mesma abertura o jogador nao se repete.
    FAIXAS_OVER: onde comeca cada faixa (ate 74, 75-79, 80-84, 85-89, 90+).
@@ -38,7 +38,7 @@ define('MOEDAS_INICIAIS', 100);
 define('FAIXAS_OVER', [0, 75, 80, 85, 90]);
 define('BILHETES_PACOTE', [
     'padrao'           => [4, 8, 4, 2, 1],
-    'Libertadores'     => [0, 4, 8, 4, 2],
+    'Libertadores'     => [1, 5, 6, 4, 3],
     'Champions League' => [0, 2, 4, 4, 4],
     'Copa do Mundo'    => [1, 4, 6, 4, 3],
     'Prime'            => [0, 6, 5, 3, 2],
@@ -46,7 +46,7 @@ define('BILHETES_PACOTE', [
 
 /* Venda de jogadores da colecao: quantas moedas o usuario recebe por UMA
    carta, pelo over dele (a chave e o over minimo de cada faixa). Os valores
-   ficam bem abaixo do preco dos pacotes (20 a 100 moedas por 3 cartas), para
+   ficam bem abaixo do preco dos pacotes (60 a 600 moedas por 3 cartas), para
    que comprar e vender nunca de lucro. */
 define('VALOR_VENDA', [
     0  => 2,    // abaixo de 75 (elenco inicial)

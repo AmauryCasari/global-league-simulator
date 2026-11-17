@@ -482,7 +482,7 @@ const ESQUEMAS = [
             ['pos' => 'ATA', 'x' => 50, 'y' => 16],
         ],
     ],
-    /* 3 zagueiros, alas nas laterais do meio (LE e LD), um volante e um
+    /* 3 zagueiros, meias abertos pelos lados (ME e MD), um volante e um
        meia por dentro e o trio de ataque do 4-3-3. Mais gente na frente que
        o 3-5-2, entao ataca mais e fica mais exposto atras. */
     '3-4-3' => [
@@ -491,8 +491,8 @@ const ESQUEMAS = [
             ['pos' => 'GOL', 'x' => 50, 'y' => 90],
             ['pos' => 'ZAG', 'x' => 30, 'y' => 73], ['pos' => 'ZAG', 'x' => 50, 'y' => 74],
             ['pos' => 'ZAG', 'x' => 70, 'y' => 73],
-            ['pos' => 'LE',  'x' => 11, 'y' => 52], ['pos' => 'VOL', 'x' => 37, 'y' => 56],
-            ['pos' => 'MC',  'x' => 63, 'y' => 56], ['pos' => 'LD',  'x' => 89, 'y' => 52],
+            ['pos' => 'ME',  'x' => 11, 'y' => 52], ['pos' => 'VOL', 'x' => 37, 'y' => 56],
+            ['pos' => 'MC',  'x' => 63, 'y' => 56], ['pos' => 'MD',  'x' => 89, 'y' => 52],
             ['pos' => 'PE',  'x' => 17, 'y' => 24], ['pos' => 'ATA', 'x' => 50, 'y' => 17],
             ['pos' => 'PD',  'x' => 83, 'y' => 24],
         ],
@@ -503,9 +503,9 @@ const ESQUEMAS = [
             ['pos' => 'GOL', 'x' => 50, 'y' => 90],
             ['pos' => 'ZAG', 'x' => 30, 'y' => 73], ['pos' => 'ZAG', 'x' => 50, 'y' => 74],
             ['pos' => 'ZAG', 'x' => 70, 'y' => 73],
-            ['pos' => 'LE',  'x' => 11, 'y' => 55], ['pos' => 'MC',  'x' => 32, 'y' => 47],
+            ['pos' => 'ME',  'x' => 11, 'y' => 55], ['pos' => 'MC',  'x' => 32, 'y' => 47],
             ['pos' => 'VOL', 'x' => 50, 'y' => 61], ['pos' => 'MC',  'x' => 68, 'y' => 47],
-            ['pos' => 'LD',  'x' => 89, 'y' => 55],
+            ['pos' => 'MD',  'x' => 89, 'y' => 55],
             ['pos' => 'ATA', 'x' => 38, 'y' => 20], ['pos' => 'ATA', 'x' => 62, 'y' => 20],
         ],
     ],

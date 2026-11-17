@@ -844,7 +844,7 @@ INSERT INTO times_reais SET
     escudo           = 'escudos/inter_de_milao.webp',
     pais_origem      = 'Itália',
     tipo             = 'Clube',
-    esquema_padrao   = '3-5-2',
+    esquema_padrao   = '5-3-2',
     cor_principal    = '#0B3B8C',
     id_liga          = 4,         -- Serie A
     disponivel_mundo = 1;
@@ -1223,7 +1223,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
 (32, 'Grêmio', 'escudos/gremio.webp', 'Brasil', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
-UPDATE times_reais SET esquema_padrao = '3-4-3', cor_principal = '#0D80BF' WHERE id_time_real = 32;
+UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#0D80BF' WHERE id_time_real = 32;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Brasileirão') WHERE id_time_real = 32;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -1925,7 +1925,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
 (58, 'Celta de Vigo', 'escudos/celta_de_vigo.webp', 'Espanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
-UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#8AC3EE' WHERE id_time_real = 58;
+UPDATE times_reais SET esquema_padrao = '5-3-2', cor_principal = '#8AC3EE' WHERE id_time_real = 58;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'LaLiga') WHERE id_time_real = 58;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -2141,7 +2141,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
 (66, 'Getafe', 'escudos/getafe.webp', 'Espanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
-UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#005999' WHERE id_time_real = 66;
+UPDATE times_reais SET esquema_padrao = '5-3-2', cor_principal = '#005999' WHERE id_time_real = 66;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'LaLiga') WHERE id_time_real = 66;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -2195,7 +2195,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
 (68, 'Alavés', 'escudos/alaves.webp', 'Espanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
-UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#0761AF' WHERE id_time_real = 68;
+UPDATE times_reais SET esquema_padrao = '5-3-2', cor_principal = '#0761AF' WHERE id_time_real = 68;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'LaLiga') WHERE id_time_real = 68;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -2249,7 +2249,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
 (70, 'Málaga', 'escudos/malaga.webp', 'Espanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
-UPDATE times_reais SET esquema_padrao = '3-4-3', cor_principal = '#5AB4E5' WHERE id_time_real = 70;
+UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#5AB4E5' WHERE id_time_real = 70;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'LaLiga') WHERE id_time_real = 70;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -2519,7 +2519,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
 (80, 'Torino', 'escudos/torino.webp', 'Itália', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
-UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#881F19' WHERE id_time_real = 80;
+UPDATE times_reais SET esquema_padrao = '5-3-2', cor_principal = '#881F19' WHERE id_time_real = 80;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Serie A') WHERE id_time_real = 80;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -2573,7 +2573,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
 (82, 'Udinese', 'escudos/udinese.webp', 'Itália', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
-UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#1C1C1C' WHERE id_time_real = 82;
+UPDATE times_reais SET esquema_padrao = '5-3-2', cor_principal = '#1C1C1C' WHERE id_time_real = 82;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Serie A') WHERE id_time_real = 82;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -2627,7 +2627,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
 (84, 'Cagliari', 'escudos/cagliari.webp', 'Itália', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
-UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#A6192E' WHERE id_time_real = 84;
+UPDATE times_reais SET esquema_padrao = '5-3-2', cor_principal = '#A6192E' WHERE id_time_real = 84;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Serie A') WHERE id_time_real = 84;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -2654,7 +2654,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
 (85, 'Venezia', 'escudos/venezia.webp', 'Itália', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
-UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#1C1C1C' WHERE id_time_real = 85;
+UPDATE times_reais SET esquema_padrao = '5-3-2', cor_principal = '#1C1C1C' WHERE id_time_real = 85;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Serie A') WHERE id_time_real = 85;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -3140,7 +3140,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
 (103, 'Le Havre', 'escudos/le_havre.webp', 'França', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
-UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#80BFFF' WHERE id_time_real = 103;
+UPDATE times_reais SET esquema_padrao = '5-3-2', cor_principal = '#80BFFF' WHERE id_time_real = 103;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Ligue 1') WHERE id_time_real = 103;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -3194,7 +3194,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
 (105, 'Le Mans', 'escudos/le_mans.webp', 'França', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
-UPDATE times_reais SET esquema_padrao = '3-4-3', cor_principal = '#E30613' WHERE id_time_real = 105;
+UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#E30613' WHERE id_time_real = 105;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Ligue 1') WHERE id_time_real = 105;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -3221,7 +3221,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
 (106, 'Borussia Dortmund', 'escudos/borussia_dortmund.webp', 'Alemanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
-UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#FDE100' WHERE id_time_real = 106;
+UPDATE times_reais SET esquema_padrao = '5-3-2', cor_principal = '#FDE100' WHERE id_time_real = 106;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Bundesliga') WHERE id_time_real = 106;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -3491,7 +3491,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
 (116, 'Hamburger SV', 'escudos/hamburger_sv.webp', 'Alemanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
-UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#F2F2F2' WHERE id_time_real = 116;
+UPDATE times_reais SET esquema_padrao = '5-3-2', cor_principal = '#F2F2F2' WHERE id_time_real = 116;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Bundesliga') WHERE id_time_real = 116;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -3572,7 +3572,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
 (119, 'Union Berlin', 'escudos/union_berlin.webp', 'Alemanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
-UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#EB1923' WHERE id_time_real = 119;
+UPDATE times_reais SET esquema_padrao = '5-3-2', cor_principal = '#EB1923' WHERE id_time_real = 119;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Bundesliga') WHERE id_time_real = 119;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -3599,7 +3599,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
 (120, 'Schalke 04', 'escudos/schalke_04.webp', 'Alemanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
-UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#004D9D' WHERE id_time_real = 120;
+UPDATE times_reais SET esquema_padrao = '4-4-2', cor_principal = '#004D9D' WHERE id_time_real = 120;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Bundesliga') WHERE id_time_real = 120;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -3626,7 +3626,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
 (121, 'Elversberg', 'escudos/elversberg.webp', 'Alemanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
-UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#1C1C1C' WHERE id_time_real = 121;
+UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#1C1C1C' WHERE id_time_real = 121;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Bundesliga') WHERE id_time_real = 121;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -3653,7 +3653,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
 (122, 'Paderborn 07', 'escudos/paderborn_07.webp', 'Alemanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
-UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#005CA9' WHERE id_time_real = 122;
+UPDATE times_reais SET esquema_padrao = '3-4-3', cor_principal = '#005CA9' WHERE id_time_real = 122;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Bundesliga') WHERE id_time_real = 122;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -3815,7 +3815,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
 (128, 'Bélgica', 'escudos/belgica.webp', 'Bélgica', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
-UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#E30613' WHERE id_time_real = 128;
+UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#E30613' WHERE id_time_real = 128;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 128;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -4058,7 +4058,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
 (137, 'Japão', 'escudos/japao.webp', 'Japão', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
-UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#0A2A8C' WHERE id_time_real = 137;
+UPDATE times_reais SET esquema_padrao = '3-4-3', cor_principal = '#0A2A8C' WHERE id_time_real = 137;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 137;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -4247,7 +4247,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
 (144, 'Equador', 'escudos/equador.webp', 'Equador', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
-UPDATE times_reais SET esquema_padrao = '3-4-3', cor_principal = '#FFD100' WHERE id_time_real = 144;
+UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#FFD100' WHERE id_time_real = 144;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 144;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -4571,7 +4571,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
 (156, 'Haiti', 'escudos/haiti.webp', 'Haiti', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
-UPDATE times_reais SET esquema_padrao = '3-4-3', cor_principal = '#00209F' WHERE id_time_real = 156;
+UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#00209F' WHERE id_time_real = 156;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Seleções') WHERE id_time_real = 156;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -4868,7 +4868,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
 (167, 'Barcelona 2012', 'escudos/barcelona_2012.webp', 'Espanha', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
-UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#A50044' WHERE id_time_real = 167;
+UPDATE times_reais SET esquema_padrao = '5-3-2', cor_principal = '#A50044' WHERE id_time_real = 167;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Times Especiais') WHERE id_time_real = 167;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -4998,7 +4998,7 @@ SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 168 AND nome = 'Nani
 INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
 (169, 'Brasil 1970', 'escudos/brasil.webp', 'Brasil', 'Selecao');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
-UPDATE times_reais SET esquema_padrao = '3-4-3', cor_principal = '#FFDC02' WHERE id_time_real = 169;
+UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#FFDC02' WHERE id_time_real = 169;
 UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Times Especiais') WHERE id_time_real = 169;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
@@ -5046,6 +5046,1484 @@ INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
 SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 169 AND nome = 'Tostão';
 INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
 SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 169 AND nome = 'Edu';
+
+-- ---- Boca Juniors (Clube, Argentina) --------------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(170, 'Boca Juniors', 'escudos/boca_juniors.webp', 'Argentina', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#103F79' WHERE id_time_real = 170;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(170, 'Álvaro Montero', 'GOL', 74),
+(170, 'Leandro Brey', 'GOL', 72),
+(170, 'Lautaro Di Lollo', 'ZAG', 77),
+(170, 'Ayrton Costa', 'ZAG', 76),
+(170, 'Facundo Herrera', 'ZAG', 76),
+(170, 'Marco Pellegrino', 'ZAG', 74),
+(170, 'Leandro Lozano', 'LD', 75),
+(170, 'Lautaro Blanco', 'LE', 75),
+(170, 'Milton Delgado', 'VOL', 78),
+(170, 'Santiago Ascacíbar', 'VOL', 76),
+(170, 'Leandro Paredes', 'VOL', 79),
+(170, 'Tomás Aranda', 'MAT', 78),
+(170, 'Sebastián Villa', 'PE', 76),
+(170, 'Leonel Flores', 'PD', 77),
+(170, 'Miguel Merentiel', 'ATA', 75),
+(170, 'Adam Bareiro', 'ATA', 74);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 170 AND nome = 'Leandro Lozano';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 170 AND nome = 'Lautaro Blanco';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 170 AND nome = 'Milton Delgado';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 170 AND nome = 'Santiago Ascacíbar';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 170 AND nome = 'Leandro Paredes';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 170 AND nome = 'Tomás Aranda';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 170 AND nome = 'Sebastián Villa';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 170 AND nome = 'Sebastián Villa';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 170 AND nome = 'Leonel Flores';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 170 AND nome = 'Leonel Flores';
+
+-- ---- Estudiantes (Clube, Argentina) ---------------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(171, 'Estudiantes', 'escudos/estudiantes.webp', 'Argentina', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#E30613' WHERE id_time_real = 171;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(171, 'Fernando Muslera', 'GOL', 74),
+(171, 'Fabricio Iacovich', 'GOL', 69),
+(171, 'Tomás Palacios', 'ZAG', 77),
+(171, 'Santiago Núñez', 'ZAG', 73),
+(171, 'Leandro González Pírez', 'ZAG', 70),
+(171, 'Eros Mancuso', 'LD', 73),
+(171, 'Santiago Arzamendia', 'LE', 73),
+(171, 'Jalil Elías', 'VOL', 72),
+(171, 'Gabriel Neves', 'VOL', 71),
+(171, 'Alexis Castro', 'MC', 71),
+(171, 'Baltasar Rodríguez', 'MAT', 75),
+(171, 'Miguel Monsalve', 'MAT', 74),
+(171, 'Joaquín Tobio Burgos', 'PE', 74),
+(171, 'Tiago Palacios', 'PD', 75),
+(171, 'Joaquín Correa', 'ATA', 73),
+(171, 'Adolfo Gaich', 'ATA', 71);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 171 AND nome = 'Eros Mancuso';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 171 AND nome = 'Santiago Arzamendia';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 171 AND nome = 'Jalil Elías';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 171 AND nome = 'Gabriel Neves';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 171 AND nome = 'Alexis Castro';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 171 AND nome = 'Alexis Castro';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 171 AND nome = 'Baltasar Rodríguez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 171 AND nome = 'Miguel Monsalve';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 171 AND nome = 'Joaquín Tobio Burgos';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 171 AND nome = 'Joaquín Tobio Burgos';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 171 AND nome = 'Tiago Palacios';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 171 AND nome = 'Tiago Palacios';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 171 AND nome = 'Joaquín Correa';
+
+-- ---- Rosario Central (Clube, Argentina) -----------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(172, 'Rosario Central', 'escudos/rosario_central.webp', 'Argentina', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#0D3B8C' WHERE id_time_real = 172;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(172, 'Conan Ledesma', 'GOL', 72),
+(172, 'Axel Werner', 'GOL', 69),
+(172, 'Ignacio Ovando', 'ZAG', 77),
+(172, 'Gastón Ávila', 'ZAG', 74),
+(172, 'Juan Giménez', 'ZAG', 73),
+(172, 'Emanuel Coronel', 'LD', 73),
+(172, 'Agustín Sández', 'LE', 73),
+(172, 'Franco Ibarra', 'VOL', 76),
+(172, 'Vicente Pizarro', 'VOL', 75),
+(172, 'Alan Rodríguez', 'MC', 73),
+(172, 'Jáminton Campaz', 'PE', 76),
+(172, 'Giovanni Cantizano', 'PE', 74),
+(172, 'Julián Fernández', 'PD', 74),
+(172, 'Ángel Di María', 'PD', 79),
+(172, 'Tomás Badaloni', 'ATA', 75),
+(172, 'Enzo Copetti', 'ATA', 73);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 172 AND nome = 'Emanuel Coronel';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 172 AND nome = 'Agustín Sández';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 172 AND nome = 'Franco Ibarra';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 172 AND nome = 'Vicente Pizarro';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 172 AND nome = 'Alan Rodríguez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 172 AND nome = 'Alan Rodríguez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 172 AND nome = 'Jáminton Campaz';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 172 AND nome = 'Jáminton Campaz';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 172 AND nome = 'Giovanni Cantizano';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 172 AND nome = 'Giovanni Cantizano';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 172 AND nome = 'Julián Fernández';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 172 AND nome = 'Julián Fernández';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 172 AND nome = 'Ángel Di María';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 172 AND nome = 'Ángel Di María';
+
+-- ---- Independiente Rivadavia (Clube, Argentina) ---------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(173, 'Independiente Rivadavia', 'escudos/independiente_rivadavia.webp', 'Argentina', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '5-3-2', cor_principal = '#1F2A6B' WHERE id_time_real = 173;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(173, 'Nicolás Bolcato', 'GOL', 74),
+(173, 'Ramiro Macagno', 'GOL', 69),
+(173, 'Sheyko Studer', 'ZAG', 76),
+(173, 'Alejo Osella', 'ZAG', 71),
+(173, 'Leonard Costa', 'ZAG', 71),
+(173, 'Luciano Gómez', 'LD', 70),
+(173, 'Juan Elordi', 'LE', 69),
+(173, 'Leonel Bucca', 'VOL', 70),
+(173, 'Stefano Moreyra', 'VOL', 70),
+(173, 'José Florentín', 'MC', 73),
+(173, 'Matías Fernández', 'MAT', 76),
+(173, 'Diego Crego', 'PE', 68),
+(173, 'Rodrigo Atencio', 'PD', 73),
+(173, 'Maximiliano Salas', 'ATA', 75),
+(173, 'Álex Arce', 'ATA', 73),
+(173, 'Fabrizio Sartori', 'ATA', 74);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 173 AND nome = 'Luciano Gómez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 173 AND nome = 'Juan Elordi';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 173 AND nome = 'Leonel Bucca';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 173 AND nome = 'Stefano Moreyra';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 173 AND nome = 'José Florentín';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 173 AND nome = 'José Florentín';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 173 AND nome = 'Matías Fernández';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 173 AND nome = 'Diego Crego';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 173 AND nome = 'Diego Crego';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 173 AND nome = 'Rodrigo Atencio';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 173 AND nome = 'Rodrigo Atencio';
+
+-- ---- Lanús (Clube, Argentina) ---------------------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(174, 'Lanús', 'escudos/lanus.webp', 'Argentina', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#7A1E2C' WHERE id_time_real = 174;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(174, 'Nahuel Losada', 'GOL', 74),
+(174, 'Franco Petroli', 'GOL', 72),
+(174, 'José Canale', 'ZAG', 73),
+(174, 'Ronaldo Dejesús', 'ZAG', 71),
+(174, 'Gonzalo Pérez', 'ZAG', 71),
+(174, 'Tomás Guidara', 'LD', 71),
+(174, 'Sasha Marcich', 'LE', 74),
+(174, 'Agustín Medina', 'VOL', 75),
+(174, 'Agustín Cardozo', 'VOL', 73),
+(174, 'Felipe Peña Biafore', 'VOL', 73),
+(174, 'Marcelino Moreno', 'MAT', 75),
+(174, 'Matías Sepúlveda', 'ME', 71),
+(174, 'Ramiro Carrera', 'MD', 71),
+(174, 'Eduardo Salvio', 'PD', 72),
+(174, 'Yoshan Valois', 'ATA', 74),
+(174, 'Allan Wlk', 'ATA', 73);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 174 AND nome = 'Tomás Guidara';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 174 AND nome = 'Sasha Marcich';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 174 AND nome = 'Agustín Medina';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 174 AND nome = 'Agustín Cardozo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 174 AND nome = 'Felipe Peña Biafore';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 174 AND nome = 'Marcelino Moreno';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 174 AND nome = 'Matías Sepúlveda';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 174 AND nome = 'Matías Sepúlveda';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 174 AND nome = 'Ramiro Carrera';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 174 AND nome = 'Ramiro Carrera';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 174 AND nome = 'Eduardo Salvio';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 174 AND nome = 'Eduardo Salvio';
+
+-- ---- Platense (Clube, Argentina) ------------------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(175, 'Platense', 'escudos/platense.webp', 'Argentina', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 175;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(175, 'Juan Pablo Cozzani', 'GOL', 74),
+(175, 'Nicolás Sumavil', 'GOL', 69),
+(175, 'Ignacio Vázquez', 'ZAG', 73),
+(175, 'Eugenio Raggio', 'ZAG', 71),
+(175, 'Santiago Quirós', 'ZAG', 70),
+(175, 'Juan Ignacio Saborido', 'LD', 72),
+(175, 'Tomás Silva', 'LE', 73),
+(175, 'Maximiliano Amarfil', 'VOL', 73),
+(175, 'Iván Gómez', 'VOL', 71),
+(175, 'Pablo Ferreira', 'MC', 73),
+(175, 'Franco Zapiola', 'MAT', 73),
+(175, 'Gastón Togni', 'PE', 72),
+(175, 'Guido Mainero', 'PD', 73),
+(175, 'Nicolás Retamar', 'PD', 71),
+(175, 'Tomás Nasif', 'ATA', 71),
+(175, 'Nicolás López', 'ATA', 70);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 175 AND nome = 'Juan Ignacio Saborido';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 175 AND nome = 'Tomás Silva';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 175 AND nome = 'Maximiliano Amarfil';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 175 AND nome = 'Iván Gómez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 175 AND nome = 'Pablo Ferreira';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 175 AND nome = 'Pablo Ferreira';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 175 AND nome = 'Franco Zapiola';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 175 AND nome = 'Gastón Togni';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 175 AND nome = 'Gastón Togni';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 175 AND nome = 'Guido Mainero';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 175 AND nome = 'Guido Mainero';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 175 AND nome = 'Nicolás Retamar';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 175 AND nome = 'Nicolás Retamar';
+
+-- ---- Independiente del Valle (Clube, Equador) -----------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(176, 'Independiente del Valle', 'escudos/independiente_del_valle.webp', 'Equador', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#0B1F4D' WHERE id_time_real = 176;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(176, 'Aldair Quintana', 'GOL', 71),
+(176, 'Guido Villar', 'GOL', 71),
+(176, 'Mateo Carabajal', 'ZAG', 70),
+(176, 'Juan Viacava', 'ZAG', 69),
+(176, 'Andy Velasco', 'ZAG', 69),
+(176, 'Daykol Romero', 'LD', 72),
+(176, 'Layan Loor', 'LE', 72),
+(176, 'Jordy Alcívar', 'VOL', 73),
+(176, 'Jhegson Méndez', 'VOL', 70),
+(176, 'Hugo Quintana', 'MC', 73),
+(176, 'Patrik Mercado', 'MAT', 76),
+(176, 'Emerson Pata', 'PE', 74),
+(176, 'Edwin Quintero', 'PD', 74),
+(176, 'Matías Perelló', 'PD', 73),
+(176, 'Djorkaeff Reasco', 'ATA', 71),
+(176, 'Carlos González', 'ATA', 70);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 176 AND nome = 'Daykol Romero';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 176 AND nome = 'Layan Loor';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 176 AND nome = 'Jordy Alcívar';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 176 AND nome = 'Jhegson Méndez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 176 AND nome = 'Hugo Quintana';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 176 AND nome = 'Hugo Quintana';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 176 AND nome = 'Patrik Mercado';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 176 AND nome = 'Emerson Pata';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 176 AND nome = 'Emerson Pata';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 176 AND nome = 'Edwin Quintero';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 176 AND nome = 'Edwin Quintero';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 176 AND nome = 'Matías Perelló';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 176 AND nome = 'Matías Perelló';
+
+-- ---- Peñarol (Clube, Uruguai) ---------------------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(177, 'Peñarol', 'escudos/penarol.webp', 'Uruguai', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#FFD100' WHERE id_time_real = 177;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(177, 'Washington Aguerre', 'GOL', 69),
+(177, 'Sebastián Britos', 'GOL', 66),
+(177, 'Nahuel Herrera', 'ZAG', 74),
+(177, 'Lucas Ferreira', 'ZAG', 72),
+(177, 'Mauricio Lemos', 'ZAG', 69),
+(177, 'Brian Barboza', 'LD', 68),
+(177, 'Thiago Espinosa', 'LE', 72),
+(177, 'Eric Remedi', 'VOL', 71),
+(177, 'Jesús Trindade', 'VOL', 69),
+(177, 'Nicolás Fernández', 'MC', 73),
+(177, 'Leonardo Fernández', 'MAT', 75),
+(177, 'Leonel Jaime', 'PE', 74),
+(177, 'Luis Angulo', 'PE', 72),
+(177, 'Stiven Muhlethaler', 'MD', 68),
+(177, 'Matías Arezo', 'ATA', 75),
+(177, 'Facundo Batista', 'ATA', 70);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 177 AND nome = 'Brian Barboza';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 177 AND nome = 'Thiago Espinosa';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 177 AND nome = 'Eric Remedi';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 177 AND nome = 'Jesús Trindade';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 177 AND nome = 'Nicolás Fernández';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 177 AND nome = 'Nicolás Fernández';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 177 AND nome = 'Leonardo Fernández';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 177 AND nome = 'Leonel Jaime';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 177 AND nome = 'Leonel Jaime';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 177 AND nome = 'Luis Angulo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 177 AND nome = 'Luis Angulo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 177 AND nome = 'Stiven Muhlethaler';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 177 AND nome = 'Stiven Muhlethaler';
+
+-- ---- Cerro Porteño (Clube, Paraguai) --------------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(178, 'Cerro Porteño', 'escudos/cerro_porteno.webp', 'Paraguai', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#C8102E' WHERE id_time_real = 178;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(178, 'Manuel Roffo', 'GOL', 73),
+(178, 'Ángel Martínez', 'GOL', 68),
+(178, 'Lucas Quintana', 'ZAG', 75),
+(178, 'Lucas Merolla', 'ZAG', 71),
+(178, 'Alexis Cañete', 'ZAG', 70),
+(178, 'Fabricio Domínguez', 'LD', 71),
+(178, 'Blas Riveros', 'LE', 71),
+(178, 'Jorge Morel', 'VOL', 71),
+(178, 'Piris da Motta', 'VOL', 70),
+(178, 'Agustín Almendra', 'MC', 73),
+(178, 'Cristhian Paredes', 'MC', 71),
+(178, 'Mateo Klimowicz', 'MAT', 72),
+(178, 'Ignacio Aliseda', 'PE', 72),
+(178, 'Gabriel Aguayo', 'PD', 72),
+(178, 'Jonatan Torres', 'ATA', 70),
+(178, 'Juan Iturbe', 'ATA', 69);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 178 AND nome = 'Fabricio Domínguez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 178 AND nome = 'Blas Riveros';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 178 AND nome = 'Jorge Morel';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 178 AND nome = 'Piris da Motta';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 178 AND nome = 'Agustín Almendra';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 178 AND nome = 'Agustín Almendra';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 178 AND nome = 'Cristhian Paredes';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 178 AND nome = 'Cristhian Paredes';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 178 AND nome = 'Mateo Klimowicz';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 178 AND nome = 'Ignacio Aliseda';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 178 AND nome = 'Ignacio Aliseda';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 178 AND nome = 'Gabriel Aguayo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 178 AND nome = 'Gabriel Aguayo';
+
+-- ---- Libertad (Clube, Paraguai) -------------------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(179, 'Libertad', 'escudos/libertad.webp', 'Paraguai', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#1A1A1A' WHERE id_time_real = 179;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(179, 'Rodrigo Morínigo', 'GOL', 70),
+(179, 'Ángel González', 'GOL', 68),
+(179, 'Robert Rojas', 'ZAG', 71),
+(179, 'Gilberto Flores', 'ZAG', 71),
+(179, 'Thiago Fernández', 'ZAG', 69),
+(179, 'Estiven Villalba', 'LD', 70),
+(179, 'Néstor Giménez', 'LE', 71),
+(179, 'Álvaro Campuzano', 'VOL', 70),
+(179, 'Hernesto Caballero', 'VOL', 68),
+(179, 'Agustín Manzur', 'MC', 73),
+(179, 'Lucas Sanabria', 'MC', 70),
+(179, 'Elvio Vera', 'PE', 70),
+(179, 'Rodrigo Villalba', 'PD', 72),
+(179, 'Iván Franco', 'PD', 71),
+(179, 'Iván Ramírez', 'ATA', 71),
+(179, 'Gustavo Aguilar', 'ATA', 69);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 179 AND nome = 'Estiven Villalba';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 179 AND nome = 'Néstor Giménez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 179 AND nome = 'Álvaro Campuzano';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 179 AND nome = 'Hernesto Caballero';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 179 AND nome = 'Agustín Manzur';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 179 AND nome = 'Agustín Manzur';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 179 AND nome = 'Lucas Sanabria';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 179 AND nome = 'Lucas Sanabria';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 179 AND nome = 'Elvio Vera';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 179 AND nome = 'Elvio Vera';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 179 AND nome = 'Rodrigo Villalba';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 179 AND nome = 'Rodrigo Villalba';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 179 AND nome = 'Iván Franco';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 179 AND nome = 'Iván Franco';
+
+-- ---- LDU Quito (Clube, Equador) -------------------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(180, 'LDU Quito', 'escudos/ldu_quito.webp', 'Equador', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 180;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(180, 'Gonzalo Valle', 'GOL', 72),
+(180, 'Alexis Villa', 'GOL', 67),
+(180, 'Luis Segovia', 'ZAG', 71),
+(180, 'Richard Mina', 'ZAG', 70),
+(180, 'Gian Franco Allala', 'ZAG', 69),
+(180, 'Marcelo Weigandt', 'LD', 72),
+(180, 'José Carabalí', 'LE', 70),
+(180, 'Juanse Rodríguez', 'VOL', 71),
+(180, 'Iván Zambrano', 'VOL', 70),
+(180, 'Gabriel Villamíl', 'MC', 71),
+(180, 'Cristian Tobar', 'MC', 71),
+(180, 'Lucas Rodríguez', 'MAT', 73),
+(180, 'Alexander Alvarado', 'PE', 71),
+(180, 'Janner Corozo', 'PD', 70),
+(180, 'Michael Estrada', 'ATA', 70),
+(180, 'Deyverson', 'ATA', 69);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 180 AND nome = 'Marcelo Weigandt';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 180 AND nome = 'José Carabalí';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 180 AND nome = 'Juanse Rodríguez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 180 AND nome = 'Iván Zambrano';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 180 AND nome = 'Gabriel Villamíl';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 180 AND nome = 'Gabriel Villamíl';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 180 AND nome = 'Cristian Tobar';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 180 AND nome = 'Cristian Tobar';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 180 AND nome = 'Lucas Rodríguez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 180 AND nome = 'Alexander Alvarado';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 180 AND nome = 'Alexander Alvarado';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 180 AND nome = 'Janner Corozo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 180 AND nome = 'Janner Corozo';
+
+-- ---- Nacional (Clube, Uruguai) --------------------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(181, 'Nacional', 'escudos/nacional_uruguai.webp', 'Uruguai', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 181;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(181, 'Ignacio Suárez', 'GOL', 68),
+(181, 'Luis Mejía', 'GOL', 64),
+(181, 'Francisco Calvo', 'ZAG', 69),
+(181, 'Tomás Viera', 'ZAG', 68),
+(181, 'Agustín Rogel', 'ZAG', 68),
+(181, 'Gastón Martirena', 'LD', 75),
+(181, 'Emiliano Ancheta', 'LD', 71),
+(181, 'Benjamín Núñez', 'LE', 68),
+(181, 'Bruno Zuculini', 'VOL', 69),
+(181, 'Juan Ignacio García', 'VOL', 67),
+(181, 'Luciano Boggio', 'MC', 71),
+(181, 'Santiago Silva', 'MC', 70),
+(181, 'Alejandro Martínez', 'PE', 69),
+(181, 'Tomás Verón Lupi', 'PD', 70),
+(181, 'Maxi Gómez', 'ATA', 73),
+(181, 'Maximiliano Silvera', 'ATA', 72);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 181 AND nome = 'Gastón Martirena';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 181 AND nome = 'Emiliano Ancheta';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 181 AND nome = 'Benjamín Núñez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 181 AND nome = 'Bruno Zuculini';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 181 AND nome = 'Juan Ignacio García';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 181 AND nome = 'Luciano Boggio';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 181 AND nome = 'Luciano Boggio';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 181 AND nome = 'Santiago Silva';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 181 AND nome = 'Santiago Silva';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 181 AND nome = 'Alejandro Martínez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 181 AND nome = 'Alejandro Martínez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 181 AND nome = 'Tomás Verón Lupi';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 181 AND nome = 'Tomás Verón Lupi';
+
+-- ---- Universidad Católica (Clube, Chile) ----------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(182, 'Universidad Católica', 'escudos/universidad_catolica.webp', 'Chile', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 182;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(182, 'Vicente Bernedo', 'GOL', 70),
+(182, 'Darío Melo', 'GOL', 67),
+(182, 'Daniel González', 'ZAG', 72),
+(182, 'Juan Ignacio Díaz', 'ZAG', 70),
+(182, 'Branco Ampuero', 'ZAG', 69),
+(182, 'Sebastián Arancibia', 'LD', 71),
+(182, 'Nicolás L''Huillier', 'LE', 68),
+(182, 'Jhojan Valencia', 'VOL', 71),
+(182, 'Alfred Canales', 'VOL', 70),
+(182, 'Jimmy Martínez', 'MC', 71),
+(182, 'Matías Palavecino', 'MAT', 71),
+(182, 'Justo Giani', 'PE', 74),
+(182, 'Clemente Montes', 'PE', 72),
+(182, 'Cristian Cuevas', 'PE', 70),
+(182, 'Diego Valencia', 'ATA', 69),
+(182, 'Juan Francisco Rossel', 'ATA', 69);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 182 AND nome = 'Sebastián Arancibia';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 182 AND nome = 'Nicolás L''Huillier';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 182 AND nome = 'Jhojan Valencia';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 182 AND nome = 'Alfred Canales';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 182 AND nome = 'Jimmy Martínez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 182 AND nome = 'Jimmy Martínez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 182 AND nome = 'Matías Palavecino';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 182 AND nome = 'Justo Giani';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 182 AND nome = 'Justo Giani';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 182 AND nome = 'Clemente Montes';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 182 AND nome = 'Clemente Montes';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 182 AND nome = 'Cristian Cuevas';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 182 AND nome = 'Cristian Cuevas';
+
+-- ---- Barcelona de Guayaquil (Clube, Equador) ------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(183, 'Barcelona de Guayaquil', 'escudos/barcelona_guayaquil.webp', 'Equador', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#FFD100' WHERE id_time_real = 183;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(183, 'José Contreras', 'GOL', 71),
+(183, 'José Angulo', 'GOL', 68),
+(183, 'Álex Rangel', 'ZAG', 72),
+(183, 'Gustavo Vallecilla', 'ZAG', 71),
+(183, 'Javier Báez', 'ZAG', 68),
+(183, 'Bryan Carabalí', 'LD', 70),
+(183, 'Jonathan Perlaza', 'LE', 70),
+(183, 'Jefferson Intriago', 'VOL', 71),
+(183, 'Matías Lugo', 'VOL', 70),
+(183, 'Jhonny Quiñónez', 'VOL', 70),
+(183, 'Tomás Martínez', 'MAT', 69),
+(183, 'Luis Cano', 'PE', 70),
+(183, 'Jefferson Wila', 'PE', 70),
+(183, 'Héctor Villalba', 'PD', 70),
+(183, 'Tomás Rodríguez', 'ATA', 71),
+(183, 'Sergio Díaz', 'ATA', 68);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 183 AND nome = 'Bryan Carabalí';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 183 AND nome = 'Jonathan Perlaza';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 183 AND nome = 'Jefferson Intriago';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 183 AND nome = 'Matías Lugo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 183 AND nome = 'Jhonny Quiñónez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 183 AND nome = 'Tomás Martínez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 183 AND nome = 'Luis Cano';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 183 AND nome = 'Luis Cano';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 183 AND nome = 'Jefferson Wila';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 183 AND nome = 'Jefferson Wila';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 183 AND nome = 'Héctor Villalba';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 183 AND nome = 'Héctor Villalba';
+
+-- ---- Junior Barranquilla (Clube, Colômbia) --------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(184, 'Junior Barranquilla', 'escudos/junior_barranquilla.webp', 'Colômbia', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#C8102E' WHERE id_time_real = 184;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(184, 'Mauro Silveira', 'GOL', 71),
+(184, 'Jefersson Martínez', 'GOL', 68),
+(184, 'Jean Carlos Pestaña', 'ZAG', 70),
+(184, 'Jermein Peña', 'ZAG', 70),
+(184, 'Daniel Rivera', 'ZAG', 69),
+(184, 'Edwin Herrera', 'LD', 70),
+(184, 'Yeison Suárez', 'LE', 70),
+(184, 'Juan David Ríos', 'VOL', 68),
+(184, 'Guillermo Celis', 'VOL', 68),
+(184, 'Jesús Rivas', 'MC', 70),
+(184, 'Jannenson Sarmiento', 'MAT', 70),
+(184, 'Deiber Caicedo', 'PE', 70),
+(184, 'Joel Canchimbo', 'PD', 72),
+(184, 'Cristian Barrios', 'PD', 71),
+(184, 'Guillermo Paiva', 'ATA', 70),
+(184, 'Luis Muriel', 'ATA', 72);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 184 AND nome = 'Edwin Herrera';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 184 AND nome = 'Yeison Suárez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 184 AND nome = 'Juan David Ríos';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 184 AND nome = 'Guillermo Celis';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 184 AND nome = 'Jesús Rivas';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 184 AND nome = 'Jesús Rivas';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 184 AND nome = 'Jannenson Sarmiento';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 184 AND nome = 'Deiber Caicedo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 184 AND nome = 'Deiber Caicedo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 184 AND nome = 'Joel Canchimbo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 184 AND nome = 'Joel Canchimbo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 184 AND nome = 'Cristian Barrios';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 184 AND nome = 'Cristian Barrios';
+
+-- ---- Universitario (Clube, Peru) ------------------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(185, 'Universitario', 'escudos/universitario.webp', 'Peru', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#F2E8C9' WHERE id_time_real = 185;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(185, 'Diego Romero', 'GOL', 71),
+(185, 'Miguel Vargas', 'GOL', 69),
+(185, 'Anderson Santamaría', 'ZAG', 69),
+(185, 'Williams Riveros', 'ZAG', 68),
+(185, 'Caín Fara', 'ZAG', 68),
+(185, 'César Inga', 'LE', 71),
+(185, 'Jorge Gutiérrez', 'LE', 70),
+(185, 'Jorge Murrugarra', 'VOL', 69),
+(185, 'Juan Manuel Requena', 'VOL', 69),
+(185, 'Jairo Concha', 'MC', 72),
+(185, 'Adrián Quiroz', 'MC', 69),
+(185, 'Piero Quispe', 'MAT', 72),
+(185, 'Bryan Reyna', 'PE', 69),
+(185, 'Andy Polo', 'MD', 70),
+(185, 'Álex Valera', 'ATA', 71),
+(185, 'José Rivera', 'ATA', 70);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 185 AND nome = 'César Inga';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 185 AND nome = 'Jorge Gutiérrez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 185 AND nome = 'Jorge Murrugarra';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 185 AND nome = 'Juan Manuel Requena';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 185 AND nome = 'Jairo Concha';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 185 AND nome = 'Jairo Concha';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 185 AND nome = 'Adrián Quiroz';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 185 AND nome = 'Adrián Quiroz';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 185 AND nome = 'Piero Quispe';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 185 AND nome = 'Bryan Reyna';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 185 AND nome = 'Bryan Reyna';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 185 AND nome = 'Andy Polo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 185 AND nome = 'Andy Polo';
+
+-- ---- Independiente Medellín (Clube, Colômbia) -----------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(186, 'Independiente Medellín', 'escudos/independiente_medellin.webp', 'Colômbia', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#C8102E' WHERE id_time_real = 186;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(186, 'Salvador Ichazo', 'GOL', 68),
+(186, 'Eder Chaux', 'GOL', 68),
+(186, 'Kevin Mantilla', 'ZAG', 71),
+(186, 'Joaquín Varela', 'ZAG', 69),
+(186, 'Alfonso Simarra', 'ZAG', 68),
+(186, 'Esneyder Mena', 'LD', 70),
+(186, 'Jhan Mena', 'LE', 68),
+(186, 'Halam Loboa', 'VOL', 72),
+(186, 'Diego Moreno', 'VOL', 69),
+(186, 'Léider Berrío', 'MC', 69),
+(186, 'Juan Fernando Quintero', 'MAT', 74),
+(186, 'Agustín Martegani', 'MAT', 70),
+(186, 'John Edwin Montaño', 'PD', 71),
+(186, 'Juan Córdoba', 'PD', 70),
+(186, 'Jeison Medina', 'ATA', 69),
+(186, 'Carlos Lucumí', 'ATA', 69);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 186 AND nome = 'Esneyder Mena';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 186 AND nome = 'Jhan Mena';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 186 AND nome = 'Halam Loboa';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 186 AND nome = 'Diego Moreno';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 186 AND nome = 'Léider Berrío';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 186 AND nome = 'Léider Berrío';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 186 AND nome = 'Juan Fernando Quintero';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 186 AND nome = 'Agustín Martegani';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 186 AND nome = 'John Edwin Montaño';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 186 AND nome = 'John Edwin Montaño';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 186 AND nome = 'Juan Córdoba';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 186 AND nome = 'Juan Córdoba';
+
+-- ---- Sporting Cristal (Clube, Peru) ---------------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(187, 'Sporting Cristal', 'escudos/sporting_cristal.webp', 'Peru', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#6CB4E4' WHERE id_time_real = 187;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(187, 'Diego Enríquez', 'GOL', 71),
+(187, 'Renato Solís', 'GOL', 68),
+(187, 'Rafael Lutiger', 'ZAG', 70),
+(187, 'Luis Abram', 'ZAG', 70),
+(187, 'Miguel Araujo', 'ZAG', 69),
+(187, 'Leandro Sosa', 'LD', 69),
+(187, 'Cristiano', 'LE', 68),
+(187, 'Agustín Álvarez', 'VOL', 69),
+(187, 'Martín Távara', 'MC', 70),
+(187, 'Ian Wisdom', 'MC', 70),
+(187, 'Maxloren Castro', 'PE', 71),
+(187, 'Juan Manuel Cuesta', 'PE', 70),
+(187, 'Santiago González', 'PD', 72),
+(187, 'Luis Iberico', 'ATA', 68),
+(187, 'Michael Hoyos', 'ATA', 68),
+(187, 'Gerson Castillo', 'VOL', 66);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 187 AND nome = 'Leandro Sosa';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 187 AND nome = 'Cristiano';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 187 AND nome = 'Agustín Álvarez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 187 AND nome = 'Martín Távara';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 187 AND nome = 'Martín Távara';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 187 AND nome = 'Ian Wisdom';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 187 AND nome = 'Ian Wisdom';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 187 AND nome = 'Maxloren Castro';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 187 AND nome = 'Maxloren Castro';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 187 AND nome = 'Juan Manuel Cuesta';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 187 AND nome = 'Juan Manuel Cuesta';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 187 AND nome = 'Santiago González';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 187 AND nome = 'Santiago González';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 187 AND nome = 'Gerson Castillo';
+
+-- ---- Coquimbo Unido (Clube, Chile) ----------------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(188, 'Coquimbo Unido', 'escudos/coquimbo_unido.webp', 'Chile', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#FFD100' WHERE id_time_real = 188;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(188, 'Gonzalo Flores', 'GOL', 68),
+(188, 'Diego Sánchez', 'GOL', 66),
+(188, 'Benjamín Gazzolo', 'ZAG', 70),
+(188, 'Elvis Hernández', 'ZAG', 69),
+(188, 'Manuel Fernández', 'ZAG', 66),
+(188, 'Francisco Salinas', 'LD', 72),
+(188, 'Sebastián Cabrera', 'LE', 70),
+(188, 'Sebastián Galani', 'VOL', 71),
+(188, 'Salvador Cordero', 'VOL', 68),
+(188, 'Matías Zepeda', 'MC', 69),
+(188, 'Guido Vadalá', 'MAT', 70),
+(188, 'Benjamín Chandía', 'PE', 72),
+(188, 'Cristián Zavala', 'PD', 71),
+(188, 'Alejandro Azócar', 'PD', 70),
+(188, 'Nicolás Johansen', 'ATA', 70),
+(188, 'Facundo Pons', 'ATA', 68);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 188 AND nome = 'Francisco Salinas';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 188 AND nome = 'Sebastián Cabrera';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 188 AND nome = 'Sebastián Galani';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 188 AND nome = 'Salvador Cordero';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 188 AND nome = 'Matías Zepeda';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 188 AND nome = 'Matías Zepeda';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 188 AND nome = 'Guido Vadalá';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 188 AND nome = 'Benjamín Chandía';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 188 AND nome = 'Benjamín Chandía';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 188 AND nome = 'Cristián Zavala';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 188 AND nome = 'Cristián Zavala';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 188 AND nome = 'Alejandro Azócar';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 188 AND nome = 'Alejandro Azócar';
+
+-- ---- Deportes Tolima (Clube, Colômbia) ------------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(189, 'Deportes Tolima', 'escudos/deportes_tolima.webp', 'Colômbia', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '5-3-2', cor_principal = '#7A1E2C' WHERE id_time_real = 189;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(189, 'Miguel Ortega', 'GOL', 69),
+(189, 'Neto Volpi', 'GOL', 68),
+(189, 'Jan Ángulo', 'ZAG', 70),
+(189, 'Anderson Angulo', 'ZAG', 69),
+(189, 'Juan José Mera', 'ZAG', 69),
+(189, 'Cristian Arrieta', 'LD', 69),
+(189, 'Junior Hernández', 'LE', 70),
+(189, 'Sebastián Guzmán', 'VOL', 70),
+(189, 'Homer Martínez', 'VOL', 70),
+(189, 'Brayan Rovira', 'VOL', 70),
+(189, 'Luis Sánchez', 'MAT', 70),
+(189, 'Kelvin Flórez', 'PE', 70),
+(189, 'Luis Sandoval', 'ATA', 70),
+(189, 'Jorge Hurtado', 'ATA', 70),
+(189, 'Sergio Aguayo', 'ATA', 70),
+(189, 'Adrián Parra', 'ATA', 70);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 189 AND nome = 'Cristian Arrieta';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 189 AND nome = 'Junior Hernández';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 189 AND nome = 'Sebastián Guzmán';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 189 AND nome = 'Homer Martínez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 189 AND nome = 'Brayan Rovira';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 189 AND nome = 'Luis Sánchez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 189 AND nome = 'Kelvin Flórez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 189 AND nome = 'Kelvin Flórez';
+
+-- ---- Independiente Santa Fe (Clube, Colômbia) -----------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(190, 'Independiente Santa Fe', 'escudos/independiente_santa_fe.webp', 'Colômbia', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#C8102E' WHERE id_time_real = 190;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(190, 'Andrés Mosquera Marmolejo', 'GOL', 68),
+(190, 'Juan Espitia', 'GOL', 68),
+(190, 'Kevin Balanta', 'ZAG', 71),
+(190, 'Víctor Moreno', 'ZAG', 69),
+(190, 'Iván Scarpeta', 'ZAG', 68),
+(190, 'Luis Palacios', 'LD', 69),
+(190, 'Christian Mafla', 'LE', 68),
+(190, 'Jhojan Torres', 'VOL', 70),
+(190, 'Yilmar Velásquez', 'VOL', 70),
+(190, 'Ewil Murillo', 'VOL', 70),
+(190, 'Kilian Toscano', 'VOL', 69),
+(190, 'Alexis Zapata', 'MAT', 69),
+(190, 'Emerson Rodríguez', 'PE', 71),
+(190, 'Jáder Obrian', 'PD', 70),
+(190, 'Nahuel Bustos', 'ATA', 71),
+(190, 'Franco Fagúndez', 'ATA', 70);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 190 AND nome = 'Luis Palacios';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 190 AND nome = 'Christian Mafla';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 190 AND nome = 'Jhojan Torres';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 190 AND nome = 'Yilmar Velásquez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 190 AND nome = 'Ewil Murillo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 190 AND nome = 'Kilian Toscano';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 190 AND nome = 'Alexis Zapata';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 190 AND nome = 'Emerson Rodríguez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 190 AND nome = 'Emerson Rodríguez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 190 AND nome = 'Jáder Obrian';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 190 AND nome = 'Jáder Obrian';
+
+-- ---- Bolívar (Clube, Bolívia) ---------------------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(191, 'Bolívar', 'escudos/bolivar.webp', 'Bolívia', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '5-3-2', cor_principal = '#6CB4E4' WHERE id_time_real = 191;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(191, 'Carlos Lampe', 'GOL', 68),
+(191, 'Juan José López', 'GOL', 67),
+(191, 'Xavier Arreaga', 'ZAG', 69),
+(191, 'Leonardo Zabala', 'ZAG', 69),
+(191, 'José Sagredo', 'ZAG', 68),
+(191, 'Luis Paz', 'LD', 70),
+(191, 'Escleizon Freita', 'LD', 70),
+(191, 'Heiden Butrón', 'LE', 66),
+(191, 'Ervin Vaca', 'VOL', 70),
+(191, 'Carlos Sejas', 'VOL', 69),
+(191, 'Robson Matheus', 'MC', 70),
+(191, 'Jhon Velásquez', 'MAT', 70),
+(191, 'Billy Arce', 'PE', 69),
+(191, 'Erwin Saavedra', 'MD', 68),
+(191, 'Bruno Miranda', 'ATA', 71),
+(191, 'Dorny Romero', 'ATA', 70);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 191 AND nome = 'Luis Paz';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 191 AND nome = 'Escleizon Freita';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 191 AND nome = 'Heiden Butrón';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 191 AND nome = 'Ervin Vaca';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 191 AND nome = 'Carlos Sejas';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 191 AND nome = 'Robson Matheus';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 191 AND nome = 'Robson Matheus';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 191 AND nome = 'Jhon Velásquez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 191 AND nome = 'Billy Arce';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 191 AND nome = 'Billy Arce';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 191 AND nome = 'Erwin Saavedra';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 191 AND nome = 'Erwin Saavedra';
+
+-- ---- Cusco (Clube, Peru) --------------------------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(192, 'Cusco', 'escudos/cusco.webp', 'Peru', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#1A1A1A' WHERE id_time_real = 192;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(192, 'Pedro Díaz', 'GOL', 69),
+(192, 'Andy Vidal', 'GOL', 68),
+(192, 'Carlos Gamarra', 'ZAG', 69),
+(192, 'Gu-rum Choi', 'ZAG', 69),
+(192, 'Aldair Fuentes', 'ZAG', 68),
+(192, 'Marlon Ruidías', 'LD', 69),
+(192, 'Ricardo Lagos', 'LE', 68),
+(192, 'Oswaldo Valenzuela', 'VOL', 69),
+(192, 'Miguel Aucca', 'VOL', 69),
+(192, 'Carlo Diez', 'VOL', 68),
+(192, 'Diego Soto', 'MC', 69),
+(192, 'Iván Colman', 'MAT', 69),
+(192, 'Lucas Colitto', 'PE', 68),
+(192, 'Joel Herrera', 'PD', 68),
+(192, 'Facundo Callejo', 'ATA', 68),
+(192, 'Juan Manuel Tévez', 'ATA', 66);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 192 AND nome = 'Marlon Ruidías';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 192 AND nome = 'Ricardo Lagos';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 192 AND nome = 'Oswaldo Valenzuela';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 192 AND nome = 'Miguel Aucca';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 192 AND nome = 'Carlo Diez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 192 AND nome = 'Diego Soto';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 192 AND nome = 'Diego Soto';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 192 AND nome = 'Iván Colman';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 192 AND nome = 'Lucas Colitto';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 192 AND nome = 'Lucas Colitto';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 192 AND nome = 'Joel Herrera';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 192 AND nome = 'Joel Herrera';
+
+-- ---- Deportivo La Guaira (Clube, Venezuela) -------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(193, 'Deportivo La Guaira', 'escudos/deportivo_la_guaira.webp', 'Venezuela', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F28C28' WHERE id_time_real = 193;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(193, 'Cristopher Varela', 'GOL', 69),
+(193, 'Jorge Sánchez', 'GOL', 68),
+(193, 'Carlos Rojas', 'ZAG', 69),
+(193, 'Carlos Rivero', 'ZAG', 67),
+(193, 'Guillermo Ortiz', 'ZAG', 67),
+(193, 'Luis Casimiro Peña', 'LD', 68),
+(193, 'Genderson Ascanio', 'LE', 68),
+(193, 'Rommell Ibarra', 'VOL', 69),
+(193, 'José Correa', 'VOL', 69),
+(193, 'Carlos Faya', 'MC', 69),
+(193, 'Juan Perdomo', 'MC', 69),
+(193, 'Juan Castellano', 'MAT', 69),
+(193, 'Jesús González', 'PE', 69),
+(193, 'Sebastián Zeballos', 'PD', 69),
+(193, 'Flabián Londoño', 'ATA', 69),
+(193, 'José Alí Meza', 'ATA', 67);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 193 AND nome = 'Luis Casimiro Peña';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 193 AND nome = 'Genderson Ascanio';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 193 AND nome = 'Rommell Ibarra';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 193 AND nome = 'José Correa';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 193 AND nome = 'Carlos Faya';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 193 AND nome = 'Carlos Faya';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 193 AND nome = 'Juan Perdomo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 193 AND nome = 'Juan Perdomo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 193 AND nome = 'Juan Castellano';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 193 AND nome = 'Jesús González';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 193 AND nome = 'Jesús González';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 193 AND nome = 'Sebastián Zeballos';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 193 AND nome = 'Sebastián Zeballos';
+
+-- ---- Universidad Central (Clube, Venezuela) -------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(194, 'Universidad Central', 'escudos/universidad_central.webp', 'Venezuela', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#0B3D91' WHERE id_time_real = 194;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(194, 'Giancarlo Schiavone', 'GOL', 67),
+(194, 'Rafael Romo', 'GOL', 67),
+(194, 'Gonzalo Mottes', 'ZAG', 68),
+(194, 'Williams Velásquez', 'ZAG', 68),
+(194, 'Jorge Hernández', 'ZAG', 67),
+(194, 'Kendrys Silva', 'LD', 68),
+(194, 'Daniel Carrillo', 'LE', 68),
+(194, 'Francisco Solé', 'VOL', 70),
+(194, 'Alexander González', 'VOL', 68),
+(194, 'Vicente Rodríguez', 'MC', 68),
+(194, 'Williams Lugo', 'MAT', 68),
+(194, 'Edwin Mosquera', 'PE', 68),
+(194, 'Daniel De Sousa', 'PE', 68),
+(194, 'Samuel Sosa', 'PD', 70),
+(194, 'Juan Camilo Zapata', 'ATA', 69),
+(194, 'Roberto Sarli', 'ATA', 67);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 194 AND nome = 'Kendrys Silva';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 194 AND nome = 'Daniel Carrillo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 194 AND nome = 'Francisco Solé';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 194 AND nome = 'Alexander González';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 194 AND nome = 'Vicente Rodríguez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 194 AND nome = 'Vicente Rodríguez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 194 AND nome = 'Williams Lugo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 194 AND nome = 'Edwin Mosquera';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 194 AND nome = 'Edwin Mosquera';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 194 AND nome = 'Daniel De Sousa';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 194 AND nome = 'Daniel De Sousa';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 194 AND nome = 'Samuel Sosa';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 194 AND nome = 'Samuel Sosa';
+
+-- ---- Always Ready (Clube, Bolívia) ----------------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(195, 'Always Ready', 'escudos/always_ready.webp', 'Bolívia', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '5-3-2', cor_principal = '#F2F2F2' WHERE id_time_real = 195;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(195, 'Alain Baroja', 'GOL', 66),
+(195, 'Saidt Mustafá', 'GOL', 66),
+(195, 'Richet Gómez', 'ZAG', 69),
+(195, 'Edisson Restrepo', 'ZAG', 68),
+(195, 'Alex Rambal', 'ZAG', 68),
+(195, 'Nicolás Villarroel', 'ZAG', 67),
+(195, 'Carlitos Rodriguez', 'LD', 69),
+(195, 'Damian Medina', 'LD', 67),
+(195, 'José Herrera', 'VOL', 68),
+(195, 'Alvaro Quiroga', 'VOL', 68),
+(195, 'Ramon', 'MC', 67),
+(195, 'Dario Torrico', 'MAT', 70),
+(195, 'Jesús Maraude', 'MAT', 69),
+(195, 'Javier Uzeda', 'PD', 68),
+(195, 'Carmelo Algarañaz', 'ATA', 68),
+(195, 'Juan Godoy', 'ATA', 68);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 195 AND nome = 'Carlitos Rodriguez';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 195 AND nome = 'Damian Medina';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 195 AND nome = 'José Herrera';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 195 AND nome = 'Alvaro Quiroga';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 195 AND nome = 'Ramon';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 195 AND nome = 'Ramon';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 195 AND nome = 'Dario Torrico';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 195 AND nome = 'Jesús Maraude';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 195 AND nome = 'Javier Uzeda';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PE' FROM jogadores WHERE id_time_real = 195 AND nome = 'Javier Uzeda';
+
+-- ---- Milan 1989 (Clube, Itália) -------------------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(196, 'Milan 1989', 'escudos/milan.webp', 'Itália', 'Clube');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '4-4-2', cor_principal = '#E1001A' WHERE id_time_real = 196;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Times Especiais') WHERE id_time_real = 196;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(196, 'Giovanni Galli', 'GOL', 85),
+(196, 'Andrea Pazzagli', 'GOL', 76),
+(196, 'Franco Baresi', 'ZAG', 93),
+(196, 'Alessandro Costacurta', 'ZAG', 86),
+(196, 'Filippo Galli', 'ZAG', 82),
+(196, 'Paolo Maldini', 'LE', 89),
+(196, 'Mauro Tassotti', 'LD', 86),
+(196, 'Frank Rijkaard', 'VOL', 93),
+(196, 'Carlo Ancelotti', 'MC', 87),
+(196, 'Roberto Donadoni', 'MD', 88),
+(196, 'Alberico Evani', 'ME', 82),
+(196, 'Angelo Colombo', 'MD', 80),
+(196, 'Ruud Gullit', 'MAT', 97),
+(196, 'Marco van Basten', 'ATA', 95),
+(196, 'Pietro Paolo Virdis', 'ATA', 83),
+(196, 'Daniele Massaro', 'ATA', 81);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 196 AND nome = 'Franco Baresi';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ZAG' FROM jogadores WHERE id_time_real = 196 AND nome = 'Paolo Maldini';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ZAG' FROM jogadores WHERE id_time_real = 196 AND nome = 'Mauro Tassotti';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ZAG' FROM jogadores WHERE id_time_real = 196 AND nome = 'Frank Rijkaard';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 196 AND nome = 'Frank Rijkaard';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 196 AND nome = 'Carlo Ancelotti';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'PD' FROM jogadores WHERE id_time_real = 196 AND nome = 'Roberto Donadoni';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 196 AND nome = 'Roberto Donadoni';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 196 AND nome = 'Alberico Evani';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 196 AND nome = 'Angelo Colombo';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ATA' FROM jogadores WHERE id_time_real = 196 AND nome = 'Ruud Gullit';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 196 AND nome = 'Ruud Gullit';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 196 AND nome = 'Daniele Massaro';
+
+-- ---- França 1998 (Selecao, França) ----------------------------
+-- Entra DEPOIS dos times anteriores de proposito: assim os ids dos jogadores
+-- acima nao mudam. As posicoes secundarias usam o nome (sem ids fixos).
+INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VALUES
+(197, 'França 1998', 'escudos/franca.webp', 'França', 'Selecao');
+-- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
+UPDATE times_reais SET esquema_padrao = '5-3-2', cor_principal = '#1F3F8F' WHERE id_time_real = 197;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Times Especiais') WHERE id_time_real = 197;
+
+INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
+(197, 'Fabien Barthez', 'GOL', 89),
+(197, 'Bernard Lama', 'GOL', 82),
+(197, 'Lilian Thuram', 'LD', 91),
+(197, 'Marcel Desailly', 'ZAG', 91),
+(197, 'Laurent Blanc', 'ZAG', 89),
+(197, 'Frank Leboeuf', 'ZAG', 84),
+(197, 'Bixente Lizarazu', 'LE', 89),
+(197, 'Didier Deschamps', 'VOL', 88),
+(197, 'Emmanuel Petit', 'VOL', 87),
+(197, 'Patrick Vieira', 'VOL', 84),
+(197, 'Christian Karembeu', 'MC', 84),
+(197, 'Zinédine Zidane', 'MAT', 97),
+(197, 'Youri Djorkaeff', 'MAT', 87),
+(197, 'Thierry Henry', 'PE', 84),
+(197, 'Christophe Dugarry', 'ATA', 82),
+(197, 'Stéphane Guivarc''h', 'ATA', 80);
+
+-- Posicoes secundarias (achadas pelo nome, sem depender de ids)
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ZAG' FROM jogadores WHERE id_time_real = 197 AND nome = 'Lilian Thuram';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 197 AND nome = 'Marcel Desailly';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ME' FROM jogadores WHERE id_time_real = 197 AND nome = 'Bixente Lizarazu';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 197 AND nome = 'Didier Deschamps';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 197 AND nome = 'Emmanuel Petit';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 197 AND nome = 'Patrick Vieira';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'VOL' FROM jogadores WHERE id_time_real = 197 AND nome = 'Christian Karembeu';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MD' FROM jogadores WHERE id_time_real = 197 AND nome = 'Christian Karembeu';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MC' FROM jogadores WHERE id_time_real = 197 AND nome = 'Zinédine Zidane';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ATA' FROM jogadores WHERE id_time_real = 197 AND nome = 'Youri Djorkaeff';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'ATA' FROM jogadores WHERE id_time_real = 197 AND nome = 'Thierry Henry';
+INSERT INTO jogador_posicoes_secundarias (id_jogador, posicao)
+SELECT id_jogador, 'MAT' FROM jogadores WHERE id_time_real = 197 AND nome = 'Christophe Dugarry';
 
 -- ---------------------------------------------------------------------
 -- POSICOES SECUNDARIAS
@@ -7079,16 +8557,16 @@ SET t.nivel_forca = (
 -- (ate 74, 75-79, 80-84, 85-89, 90+) e fica em php/includes/config.php
 -- (BILHETES_PACOTE); a tela da loja mostra a chance de cada faixa.
 INSERT INTO pacotes_loja (id_pacote, nome_pacote, custo_moedas, raridade_contida, quantidade_jogadores) VALUES
-(1, 'Brasileirão',      20, 'Todos', 3),
-(2, 'Libertadores',     30, 'Over 75+', 3),
-(3, 'Premier League',   40, 'Todos', 3),
-(4, 'Champions League', 50, 'Over 75+', 3),
-(5, 'Copa do Mundo',    70, 'Seleções da Copa 2026', 3),
-(6, 'LaLiga',           40, 'Todos', 3),
-(7, 'Serie A',          40, 'Todos', 3),
-(8, 'Bundesliga',       40, 'Todos', 3),
-(9, 'Ligue 1',          40, 'Todos', 3),
-(10, 'Prime',           100, 'Times Especiais', 3);
+(1, 'Brasileirão',      60, 'Todos', 3),
+(2, 'Libertadores',     90, 'Times da Libertadores 2026', 3),
+(3, 'Premier League',   120, 'Todos', 3),
+(4, 'Champions League', 180, 'Over 75+', 3),
+(5, 'Copa do Mundo',    250, 'Seleções da Copa 2026', 3),
+(6, 'LaLiga',           120, 'Todos', 3),
+(7, 'Serie A',          120, 'Todos', 3),
+(8, 'Bundesliga',       120, 'Todos', 3),
+(9, 'Ligue 1',          120, 'Todos', 3),
+(10, 'Prime',           600, 'Times Especiais', 3);
 
 -- Vincula quais cartas podem sair de cada pacote.
 -- Usamos INSERT ... SELECT para nao precisar digitar centenas de linhas, e
@@ -7104,13 +8582,24 @@ JOIN ligas l       ON l.nome_liga = p.nome_pacote
 JOIN times_reais t ON t.id_liga = l.id_liga AND t.tipo = 'Clube'
 JOIN jogadores j   ON j.id_time_real = t.id_time_real;
 
--- Libertadores: clubes sul-americanos (hoje, os do Brasileirão)
+-- Libertadores: os 32 clubes da fase de grupos da Libertadores 2026 (6
+-- brasileiros e 26 de outros paises sul-americanos), so jogadores com over 69
+-- ou mais. A chance de cada faixa fica em BILHETES_PACOTE (config.php).
 INSERT INTO pacotes_jogadores (id_pacote, id_jogador)
 SELECT 2, j.id_jogador
 FROM jogadores j
 JOIN times_reais t ON t.id_time_real = j.id_time_real AND t.tipo = 'Clube'
-JOIN ligas l       ON l.id_liga = t.id_liga
-WHERE l.nome_liga = 'Brasileirão' AND j.forca_geral >= 75;
+WHERE t.nome_time IN (
+        'Flamengo', 'Palmeiras', 'Fluminense', 'Corinthians', 'Cruzeiro',
+        'Mirassol', 'Boca Juniors', 'Estudiantes', 'Rosario Central',
+        'Independiente Rivadavia', 'Lanús', 'Platense',
+        'Independiente del Valle', 'Peñarol', 'Cerro Porteño', 'Libertad',
+        'LDU Quito', 'Nacional', 'Universidad Católica',
+        'Barcelona de Guayaquil', 'Junior Barranquilla', 'Universitario',
+        'Independiente Medellín', 'Sporting Cristal', 'Coquimbo Unido',
+        'Deportes Tolima', 'Independiente Santa Fe', 'Bolívar', 'Cusco',
+        'Deportivo La Guaira', 'Universidad Central', 'Always Ready')
+  AND j.forca_geral >= 69;
 
 -- Champions League: so os clubes do jogo que disputam a Champions 2026/27
 -- (lista do Transfermarkt; os outros participantes nao estao cadastrados)

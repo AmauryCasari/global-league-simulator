@@ -22,7 +22,7 @@ $corpoClasse = $corpoClasse ?? '';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= h($tituloPagina) ?> | Global League Simulator</title>
     <link rel="stylesheet" href="css/fontes.css?v=4">
-    <link rel="stylesheet" href="css/estilo.css?v=131">
+    <link rel="stylesheet" href="css/estilo.css?v=132">
     <?php /* geral.js vem antes dos scripts de cada tela, que usam as funcoes dele */ ?>
     <script src="js/geral.js?v=3"></script>
     <script>

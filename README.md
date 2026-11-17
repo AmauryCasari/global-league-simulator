@@ -117,9 +117,10 @@ Depois acesse <http://localhost:8000>. (O MySQL precisa estar rodando do mesmo j
 O sistema tem dois modos:
 
 ### Modo Mundo
-Você escolhe um dos 168 times reais cadastrados — clubes do Brasileirão, Premier League,
-LaLiga, Serie A, Ligue 1 e Bundesliga, as 48 seleções da Copa de 2026 e os Times Especiais
-(Brasil 2002, Brasil 1970, Barcelona 2012 e Manchester United 2008), com um filtro por liga —,
+Você escolhe um dos 196 times reais cadastrados — clubes do Brasileirão, Premier League,
+LaLiga, Serie A, Ligue 1 e Bundesliga, os outros clubes da Libertadores 2026 (em "Outros
+clubes"), as 48 seleções da Copa de 2026 e os Times Especiais (Brasil 2002, Brasil 1970,
+Barcelona 2012, Manchester United 2008, Milan 1989 e França 1998), com um filtro por liga —,
 escolhe o adversário, ajusta o esquema tático e o estilo de jogo, e simula um **amistoso**.
 Amistosos **não dão moedas**.
 
@@ -140,7 +141,7 @@ Se estiver sem moedas, jogue no Modo Meu Time para ganhar mais.
 ### Cartas, raridades e pacotes
 Cada jogador tem um **over** (força geral) e uma raridade, que sai do over:
 Comum (até 72), Raro (73–77), Épico (78–84), Lendário (85–95) e **Prime** (96 ou mais).
-A **Loja** tem pacotes de 3 cartas: um por liga, Libertadores, Champions League, Copa do Mundo
+A **Loja** tem pacotes de 3 cartas: um por liga, Libertadores (os 32 clubes da fase de grupos de 2026), Champions League, Copa do Mundo
 (seleções da Copa de 2026) e Prime (Times Especiais). Antes de comprar, a loja mostra os
 jogadores do pacote e a chance de cada faixa de over.
 

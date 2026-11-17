@@ -33,6 +33,26 @@ function revelar(carta) {
     setTimeout(function () {
         carta.classList.remove('carta-revelando');
     }, 250);
+
+    if (!document.querySelector('#cartas-pacote .carta-virada')) {
+        terminouDeRevelar();
+    }
+}
+
+/* Ultima carta revelada: avisa o servidor (o pacote sai da sessao e o usuario
+   pode ir para outras telas) e troca o "Revelar todas" pelos botoes de sair. */
+let avisouServidor = false;
+function terminouDeRevelar() {
+    if (avisouServidor) { return; }
+    avisouServidor = true;
+
+    const formulario = document.getElementById('form-revelado');
+    fetch(formulario.action, { method: 'POST', body: new FormData(formulario), credentials: 'same-origin' })
+        .finally(function () {
+            document.getElementById('botoes-revelar').hidden = true;
+            document.getElementById('aviso-revelar').hidden = true;
+            document.getElementById('botoes-sair').hidden = false;
+        });
 }
 
 // Clique em cada carta
