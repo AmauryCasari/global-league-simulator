@@ -132,8 +132,8 @@ CREATE TABLE jogador_posicoes_secundarias (
 -- ---------------------------------------------------------------------
 -- TABELA: colecao_usuario  (FK -> usuario, jogadores)
 -- Cartas que o usuario ganhou abrindo pacotes.
--- A chave unica (usuario + jogador) permite usar ON DUPLICATE KEY UPDATE
--- para somar copias em vez de criar linhas repetidas.
+-- A chave unica (usuario + jogador) garante uma linha por jogador: carta
+-- repetida soma em quantidade_copias, em vez de criar outra linha.
 -- ---------------------------------------------------------------------
 CREATE TABLE colecao_usuario (
     id_colecao         INT NOT NULL AUTO_INCREMENT,
@@ -317,9 +317,11 @@ CREATE TABLE campeonato_jogos (
 --   * esquema_padrao: o esquema que melhor encaixa no elenco (ver
 --     melhorEsquemaDoElenco(), em php/includes/funcoes.php).
 --   * cor_principal: cor da camisa titular (pinta os jogadores no campo).
---   * Selecao (tipo = 'Selecao') so existe no Modo Mundo: nao sai nos pacotes.
+--   * Selecao (tipo = 'Selecao') so sai no pacote Copa do Mundo (as historicas,
+--     dos Times Especiais, no Prime).
 --   * Jogador que esta em mais de um time (ex.: clube e selecao) tem o
---     mesmo over e a mesma posicao em todos eles.
+--     mesmo over em todos eles. A posicao pode mudar, conforme a funcao dele
+--     em cada time (ex.: Declan Rice e VOL no Arsenal e MC na Inglaterra).
 --   * raridade e nivel_forca sao calculados mais abaixo, a partir do over.
 
 -- ---- Corinthians (Clube, Brasil) ------------------------------------
@@ -446,8 +448,7 @@ INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 -- Elenco inicial que todo usuario novo ganha: jogadores ficticios, de forca
 -- modesta (63 a 73), para montar um time e jogar logo depois do cadastro.
 -- Nao aparece no Modo Mundo (disponivel_mundo = 0) e nao sai nos pacotes da
--- loja: o pais 'Inicial' fica fora dos pacotes por pais, e nenhum jogador
--- tem over de Epico ou mais para os pacotes Champions League e Copa do Mundo.
+-- loja: o time nao tem liga e nao esta nas listas da Libertadores e da Champions.
 INSERT INTO times_reais SET
     id_time_real     = 5,
     nome_time        = 'Base Global',
@@ -8579,9 +8580,9 @@ SET t.nivel_forca = (
 -- =====================================================================
 -- Os pacotes de liga, a Libertadores e a Champions sorteiam jogadores de
 -- CLUBES (o elenco inicial nao sai em pacote): os de liga trazem o elenco
--- inteiro; Libertadores e Champions, over 75 ou mais. A Copa do Mundo sorteia
--- os convocados das selecoes da Copa de 2026 e o Prime, os jogadores dos
--- Times Especiais (times historicos, como o Brasil 2002).
+-- inteiro; a Libertadores, over 69 ou mais; a Champions, over 75 ou mais.
+-- A Copa do Mundo sorteia os convocados das selecoes da Copa de 2026 e o
+-- Prime, os jogadores dos Times Especiais (times historicos, como o Brasil 2002).
 -- A chance de cada jogador sair depende da faixa do over dele
 -- (ate 74, 75-79, 80-84, 85-89, 90+) e fica em php/includes/config.php
 -- (BILHETES_PACOTE); a tela da loja mostra a chance de cada faixa.

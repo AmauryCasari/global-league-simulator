@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Busca o usuario pelo e-mail
     $consulta = conectar()->prepare(
-        'SELECT id_usuario, nome_usuario, senha FROM usuario WHERE email = ?'
+        'SELECT id_usuario, senha FROM usuario WHERE email = ?'
     );
     $consulta->execute([$email]);
     $usuario = $consulta->fetch();
@@ -43,8 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Login OK: cria a sessao
         session_regenerate_id(true);   // novo id de sessao (RNF01)
-        $_SESSION['id_usuario']  = (int) $usuario['id_usuario'];
-        $_SESSION['nome_usuario'] = $usuario['nome_usuario'];
+        $_SESSION['id_usuario'] = (int) $usuario['id_usuario'];
         $_SESSION['ultima_regeneracao'] = time();
         $_SESSION['ultima_atividade']   = time();
 

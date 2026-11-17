@@ -1,9 +1,9 @@
 <?php
 /* =====================================================================
    [MODO MUNDO] TELA DA ESCOLHA DO TIME (Figura 17) - RF10
-   Selects de Pais e Time + botao "Confirmar".
-   Ao lado, o sistema mostra escudo, nome, pais e o elenco do time
-   selecionado (os tres itens exigidos pelo RF10).
+   Filtro por liga e grade com os escudos dos times + botao "Confirmar".
+   Ao clicar num time, o sistema mostra escudo, nome, pais e a escalacao
+   base dele (ver php/includes/seletor_times.php).
    Msg10: "Time definido com sucesso para a partida" / "Erro ao carregar as equipes"
    ===================================================================== */
 

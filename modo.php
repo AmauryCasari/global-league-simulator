@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($modo === 'Mundo') {
 
         // Pre-condicao: precisa existir time real cadastrado
-        $quantos = (int) conectar()->query('SELECT COUNT(*) FROM times_reais')->fetchColumn();
+        $quantos = (int) conectar()->query('SELECT COUNT(*) FROM times_reais WHERE disponivel_mundo = 1')->fetchColumn();
         if ($quantos === 0) {
             definirAviso('Msg9', 'erro');   // "Times pré-cadastrados indisponíveis..."
             irPara('modo.php');

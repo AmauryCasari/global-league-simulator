@@ -124,6 +124,12 @@ function iniciarCampeonato(int $idUsuario, int $forcaUsuario): int
 
     $banco->beginTransaction();
     try {
+        /* Trava a linha do usuario ate o fim da transacao: dois pedidos de
+           "Comecar campeonato" chegando juntos (duas abas) passam um de cada
+           vez, e o segundo ja encontra o campeonato criado pelo primeiro. */
+        $banco->prepare('SELECT id_usuario FROM usuario WHERE id_usuario = ? FOR UPDATE')
+              ->execute([$idUsuario]);
+
         $ativo = $banco->prepare(
             "SELECT COUNT(*) FROM campeonatos WHERE id_usuario = ? AND situacao = 'Em andamento'"
         );

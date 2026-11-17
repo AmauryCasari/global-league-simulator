@@ -12,10 +12,10 @@ require_once __DIR__ . '/php/includes/protege.php';
 
 $_SESSION['modo_jogo'] = 'Meu Time';
 
-/* Veio do botao "Alterar time" da tela de formacoes (?partida=1): depois de
-   salvar, volta direto para a partida que estava para comecar. Trocar o
-   esquema/estilo recarrega a tela com ?esquema=..., e isso mantem o aviso;
-   entrar de novo pelo menu do Meu Time (sem esses parametros) desliga. */
+/* Veio do botao "Gerenciar time" da tela de formacoes (?partida=1): depois
+   de salvar, volta direto para a partida que estava para comecar. Trocar o
+   esquema recarrega a tela com ?esquema=..., e isso mantem o aviso; entrar
+   de novo pelo menu do Meu Time (sem esses parametros) desliga. */
 if (isset($_GET['partida'])) {
     $_SESSION['alterar_antes_da_partida'] = true;
 } elseif ($_SERVER['REQUEST_METHOD'] === 'GET' && !isset($_GET['esquema'])) {

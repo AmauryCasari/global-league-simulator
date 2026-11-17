@@ -46,7 +46,7 @@ $forcaUsuario = mediaForca(
 );
 
 /* ---- Sorteio do adversario ----------------------------------------
-   1) pega todos os times reais;
+   1) pega os times reais (menos os Times Especiais e o ultimo adversario);
    2) ordena pela DIFERENCA de forca em relacao ao time do usuario;
    3) fica com os 3 mais parecidos ("times do seu nivel");
    4) sorteia um deles.
@@ -67,7 +67,6 @@ if (empty($times)) {
     irPara('meu_time.php');
 }
 
-// ordena do mais parecido para o menos parecido
 /* Quem o usuario acabou de enfrentar no Meu Time fica fora deste sorteio:
    "jogar de novo" e sempre contra outro adversario. */
 $ultimo = conectar()->prepare(
@@ -81,6 +80,7 @@ if ($ultimoAdversario !== false && count($times) > 1) {
     $times = array_values(array_filter($times, fn($t) => $t['nome_time'] !== $ultimoAdversario));
 }
 
+// ordena do mais parecido para o menos parecido
 usort($times, function ($a, $b) use ($forcaUsuario) {
     $diferencaA = abs((int) $a['nivel_forca'] - $forcaUsuario);
     $diferencaB = abs((int) $b['nivel_forca'] - $forcaUsuario);

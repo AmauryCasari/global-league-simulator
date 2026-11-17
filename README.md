@@ -152,7 +152,9 @@ jogadores do pacote e a chance de cada faixa de over.
 ```
 global-league-simulator/
 ├── css/
-│   └── estilo.css              folha de estilo única (tema escuro)
+│   ├── estilo.css              folha de estilo única (tema escuro)
+│   └── fontes.css              fontes do site (arquivos locais, funcionam sem internet)
+├── fontes/                     arquivos das fontes (IBM Plex Sans e Orbitron)
 ├── js/
 │   ├── geral.js                funções usadas em todas as telas
 │   ├── escolha_time.js         filtro por liga e cartão do time escolhido

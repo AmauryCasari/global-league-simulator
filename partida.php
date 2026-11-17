@@ -34,8 +34,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $partida = prepararTimesDaPartida();
 
     if ($partida === null) {
+        /* Sem partida para simular (ex.: o formulario foi enviado de novo depois
+           de a partida ja ter sido simulada): volta para o painel do modo. */
         definirAviso('Msg5', 'erro');       // "Falha ao processar a simulação"
-        irPara('modo.php');
+        irPara(($_SESSION['modo_jogo'] ?? '') === 'Meu Time' ? 'meu_time.php' : 'modo.php');
     }
 
     /* Partida de campeonato: o jogo da rodada foi guardado na sessao pela

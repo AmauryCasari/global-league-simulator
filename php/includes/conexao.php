@@ -39,10 +39,11 @@ function conectar(): PDO
         // para o log do servidor, nao para a tela do usuario.
         error_log('Erro de conexao: ' . $e->getMessage());
         http_response_code(500);
+        header('Content-Type: text/html; charset=UTF-8');
         exit('<h2 style="font-family:sans-serif;color:#fff;background:#111;padding:30px">'
-           . 'Nao foi possivel conectar ao banco de dados.<br><br>'
-           . 'Verifique se o MySQL do XAMPP esta ligado e se o arquivo '
-           . '<code>php/includes/config.php</code> esta com usuario e senha corretos.'
+           . 'Não foi possível conectar ao banco de dados.<br><br>'
+           . 'Verifique se o MySQL do XAMPP está ligado e se o arquivo '
+           . '<code>php/includes/config.php</code> está com usuário e senha corretos.'
            . '</h2>');
     }
 

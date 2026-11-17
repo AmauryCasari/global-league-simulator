@@ -531,13 +531,13 @@ const ESTILOS = [
     'Equilibrado'   => ['ataque' => 0,  'defesa' => 0,  'posse' => 0,
                         'texto' => 'Sem exageros: nem muito ofensivo, nem muito recuado.'],
     'Ofensivo'      => ['ataque' => 10, 'defesa' => -8, 'posse' => 4,
-                        'texto' => 'Ataca mais e cria mais chances, mas fica exposto atras.'],
+                        'texto' => 'Ataca mais e cria mais chances, mas fica exposto atrás.'],
     'Defensivo'     => ['ataque' => -7, 'defesa' => 12, 'posse' => -6,
-                        'texto' => 'Prioriza nao sofrer gols; cria menos chances.'],
+                        'texto' => 'Prioriza não sofrer gols; cria menos chances.'],
     'Contra-Ataque' => ['ataque' => 5,  'defesa' => 5,  'posse' => -12,
-                        'texto' => 'Cede a bola e explora os espacos deixados pelo adversario.'],
+                        'texto' => 'Cede a bola e explora os espaços deixados pelo adversário.'],
     'Posse de Bola' => ['ataque' => 4,  'defesa' => 3,  'posse' => 12,
-                        'texto' => 'Controla o jogo com a bola no pe e cansa o adversario.'],
+                        'texto' => 'Controla o jogo com a bola no pé e cansa o adversário.'],
 ];
 
 /* ---------------------------------------------------------------------

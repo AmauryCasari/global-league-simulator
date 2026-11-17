@@ -49,7 +49,7 @@ define('BILHETES_PACOTE', [
    ficam bem abaixo do preco dos pacotes (60 a 600 moedas por 3 cartas), para
    que comprar e vender nunca de lucro. */
 define('VALOR_VENDA', [
-    0  => 2,    // abaixo de 75 (elenco inicial)
+    0  => 2,    // abaixo de 75
     75 => 4,    // 75 a 79
     80 => 8,    // 80 a 84
     85 => 15,   // 85 a 89

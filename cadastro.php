@@ -61,7 +61,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // ---- Foto de perfil (opcional): quem nao informar fica com o avatar padrao
     $foto = validarUrlImagem($_POST['foto_perfil'] ?? '', 'cadastro.php') ?? 'avatar.webp';
 
+    /* O usuario e o elenco inicial sao gravados juntos (RNF03): sem o elenco,
+       o usuario novo abriria o "Meu Time" com a colecao vazia e nao
+       conseguiria escalar ninguem. */
     try {
+        $banco->beginTransaction();
         $insere = $banco->prepare(
             'INSERT INTO usuario (nome_usuario, email, senha, foto_perfil, saldo_moedas, data_cadastro)
              VALUES (?, ?, ?, ?, ?, ?)'
@@ -70,7 +74,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $nome, $email, $senhaHash, $foto,
             MOEDAS_INICIAIS, date('Y-m-d H:i:s')
         ]);
+        $idNovo = (int) $banco->lastInsertId();
+        darElencoInicial($idNovo);
+        $banco->commit();
     } catch (PDOException $e) {
+        if ($banco->inTransaction()) {
+            $banco->rollBack();
+        }
         /* Se duas pessoas tentarem cadastrar o mesmo e-mail no mesmo
            instante, a chave UNIQUE do banco barra a segunda (RNF03). */
         definirAviso('Msg1', 'erro');
@@ -79,14 +89,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // ---- Pos-condicao do RF1: ja entra logado e vai para o menu
     session_regenerate_id(true);
-    $_SESSION['id_usuario']   = (int) $banco->lastInsertId();
-    $_SESSION['nome_usuario'] = $nome;
+    $_SESSION['id_usuario'] = $idNovo;
     $_SESSION['ultima_regeneracao'] = time();
     $_SESSION['ultima_atividade']   = time();
-
-    /* Entrega o elenco inicial, senao o usuario novo abre o "Meu Time"
-       com a colecao vazia e nao consegue escalar ninguem. */
-    darElencoInicial(idUsuario());
 
     definirAviso('Msg1', 'ok');            // "Usuário cadastrado com sucesso"
     irPara('menu.php');

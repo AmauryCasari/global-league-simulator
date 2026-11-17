@@ -70,7 +70,7 @@ function colunaDoTime(array $time): void
         ?>
 
         <ul class="lista-titulares">
-            <?php foreach (array_values($time['titulares']) as $i => $jogador): ?>
+            <?php foreach (array_values($time['titulares']) as $jogador): ?>
                 <li>
                     <span>
                         <span class="lp">

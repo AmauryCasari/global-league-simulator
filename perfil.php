@@ -69,7 +69,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $atualiza->execute([$nome, $email, $foto, idUsuario()]);
     }
 
-    $_SESSION['nome_usuario'] = $nome;
     definirAviso('Msg11', 'ok');         // "Dados do perfil alterados com sucesso"
     irPara('perfil.php');
 }

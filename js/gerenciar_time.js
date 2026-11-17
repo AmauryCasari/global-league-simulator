@@ -77,9 +77,6 @@ function perdaNaVaga(jogador, vaga) {
     return jogador.forca - forcaNaPosicao(jogador.forca, jogador.posicao, vaga.pos, jogador.posicoesSecundarias);
 }
 
-/* ------------------------------------------------------------------
-   1) DESENHA O CAMPO
-   ------------------------------------------------------------------ */
 /* Cor do time para usar em TEXTO e detalhes sobre o fundo escuro da tela:
    se for escura demais para ler (ex.: azul-marinho), vai clareando aos
    poucos, misturando com branco, ate o contraste ficar bom. */
@@ -110,6 +107,9 @@ if (raizEscalacao) {
     }
 }
 
+/* ------------------------------------------------------------------
+   1) DESENHA O CAMPO
+   ------------------------------------------------------------------ */
 function desenharCampo() {
     let html = '<div class="campo">'
              + '<div class="area-gol baixo"></div>'

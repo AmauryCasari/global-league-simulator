@@ -22,7 +22,8 @@ $escalacao      = carregarEscalacao(idUsuario(), 'Meu Time');
 $totalTitulares = $escalacao ? count($escalacao['titulares']) : 0;
 $escalacaoOk    = ($totalTitulares >= 11);
 
-$totalCartas = count(jogadoresDaColecao(idUsuario()));
+// jogadores diferentes, o mesmo numero que a Colecao mostra
+$totalJogadores = count(jogadoresDaColecao(idUsuario()));
 
 $tituloPagina  = 'Meu time';
 $mostrarVoltar = 'modo.php';
@@ -38,7 +39,7 @@ require __DIR__ . '/php/includes/cabecalho.php';
         <h1 class="nome-de-time" style="margin:0"><?= h($clube['nome_time']) ?></h1>
         <p class="subtitulo" style="margin:6px 0 0">
             Força do time: <strong style="color:<?= h(corLegivelNoFundoEscuro($clube['cor_principal'])) ?>"><?= (int) $clube['nivel_forca'] ?></strong>,
-            com <?= h(plural($totalCartas, 'carta', 'cartas')) ?> na coleção.
+            com <?= h(plural($totalJogadores, 'jogador', 'jogadores')) ?> na coleção.
         </p>
     </div>
     <a class="botao botao-cinza" style="margin-left:auto" href="criar_time.php">Editar clube</a>
