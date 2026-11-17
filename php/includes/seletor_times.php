@@ -83,8 +83,9 @@ if ($modoConfronto) {
 }
 
 /* Filtro de liga: as ligas vem da tabela ligas (na ordem dela) e cada time aponta
-   para a sua pela coluna id_liga. Liga sem nenhum time nao aparece no filtro, e
-   time sem liga cai em "Outros clubes". Liga sem imagem (NULL) ganha um icone de mundo. */
+   para a sua pela coluna id_liga. Liga sem nenhum time nao aparece no filtro.
+   Clubes de paises sem liga propria no jogo ficam na liga "Outros clubes".
+   Liga sem imagem (NULL) ganha um icone de mundo. */
 $ligas = [];
 foreach (conectar()->query('SELECT id_liga, nome_liga, imagem FROM ligas ORDER BY ordem, id_liga') as $l) {
     $ligas[(int) $l['id_liga']] = [
@@ -92,12 +93,13 @@ foreach (conectar()->query('SELECT id_liga, nome_liga, imagem FROM ligas ORDER B
         'imagem' => $l['imagem'] !== null ? 'img/' . $l['imagem'] . '?v=2' : null,
     ];
 }
-$ligas[0] = ['nome' => 'Outros clubes', 'imagem' => 'img/escudo_padrao.webp'];   // times sem liga
 
 $timesDaLiga = array_fill_keys(array_keys($ligas), []);
 foreach ($times as $t) {
     $chave = (int) ($t['id_liga'] ?? 0);
-    $timesDaLiga[isset($ligas[$chave]) ? $chave : 0][] = $t;
+    if (isset($ligas[$chave])) {
+        $timesDaLiga[$chave][] = $t;
+    }
 }
 $ligasComTime = array_keys(array_filter($timesDaLiga));    // so as que tem time, na ordem acima
 $ligaInicial  = $ligasComTime[0] ?? null;

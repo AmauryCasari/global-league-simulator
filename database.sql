@@ -60,7 +60,8 @@ INSERT INTO ligas (id_liga, nome_liga, imagem, ordem) VALUES
 (5, 'Seleções',       'liga_selecoes.webp',    7),
 (6, 'Ligue 1',        'liga_ligue1.webp',      5),
 (7, 'Bundesliga',     'liga_bundesliga.webp',  6),
-(8, 'Times Especiais', 'liga_especiais.webp',  8);   -- times historicos (ex.: Brasil 2002)
+(8, 'Times Especiais', 'liga_especiais.webp',  8),   -- times historicos (ex.: Brasil 2002)
+(9, 'Outros clubes',   'escudo_padrao.webp',   9);   -- clubes de paises sem liga propria no jogo
 
 -- ---------------------------------------------------------------------
 -- TABELA: times_reais  (FK -> ligas)
@@ -85,7 +86,8 @@ CREATE TABLE times_reais (
     -- O "Base Global" (elenco que todo usuario ganha ao se cadastrar) fica
     -- com 0 aqui, para nao aparecer na lista de times do Modo Mundo.
     disponivel_mundo TINYINT(1) NOT NULL DEFAULT 1,
-    -- Liga do time no filtro da escolha de times (NULL = aparece em "Outros clubes").
+    -- Liga do time no filtro da escolha de times (NULL = nao aparece no filtro,
+    -- caso do Base Global, que fica fora do Modo Mundo).
     id_liga       INT           NULL,
     PRIMARY KEY (id_time_real),
     KEY idx_times_liga (id_liga),
@@ -310,7 +312,8 @@ CREATE TABLE campeonato_jogos (
 --     SECUNDARIAS (mais abaixo) usa esses ids: mudar a ordem dos jogadores
 --     faz as secundarias irem para o jogador errado.
 --   * id_liga (filtro do Modo Mundo): 1 Brasileirão, 2 Premier League,
---     3 LaLiga, 4 Serie A, 5 Seleções, 6 Ligue 1, 7 Bundesliga.
+--     3 LaLiga, 4 Serie A, 5 Seleções, 6 Ligue 1, 7 Bundesliga,
+--     8 Times Especiais, 9 Outros clubes.
 --   * esquema_padrao: o esquema que melhor encaixa no elenco (ver
 --     melhorEsquemaDoElenco(), em php/includes/funcoes.php).
 --   * cor_principal: cor da camisa titular (pinta os jogadores no campo).
@@ -5054,6 +5057,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (170, 'Boca Juniors', 'escudos/boca_juniors.webp', 'Argentina', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#103F79' WHERE id_time_real = 170;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 170;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (170, 'Álvaro Montero', 'GOL', 74),
@@ -5102,6 +5106,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (171, 'Estudiantes', 'escudos/estudiantes.webp', 'Argentina', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#E30613' WHERE id_time_real = 171;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 171;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (171, 'Fernando Muslera', 'GOL', 74),
@@ -5156,6 +5161,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (172, 'Rosario Central', 'escudos/rosario_central.webp', 'Argentina', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#0D3B8C' WHERE id_time_real = 172;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 172;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (172, 'Conan Ledesma', 'GOL', 72),
@@ -5212,6 +5218,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (173, 'Independiente Rivadavia', 'escudos/independiente_rivadavia.webp', 'Argentina', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '5-3-2', cor_principal = '#1F2A6B' WHERE id_time_real = 173;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 173;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (173, 'Nicolás Bolcato', 'GOL', 74),
@@ -5262,6 +5269,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (174, 'Lanús', 'escudos/lanus.webp', 'Argentina', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#7A1E2C' WHERE id_time_real = 174;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 174;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (174, 'Nahuel Losada', 'GOL', 74),
@@ -5314,6 +5322,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (175, 'Platense', 'escudos/platense.webp', 'Argentina', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 175;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 175;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (175, 'Juan Pablo Cozzani', 'GOL', 74),
@@ -5368,6 +5377,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (176, 'Independiente del Valle', 'escudos/independiente_del_valle.webp', 'Equador', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#0B1F4D' WHERE id_time_real = 176;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 176;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (176, 'Aldair Quintana', 'GOL', 71),
@@ -5422,6 +5432,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (177, 'Peñarol', 'escudos/penarol.webp', 'Uruguai', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#FFD100' WHERE id_time_real = 177;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 177;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (177, 'Washington Aguerre', 'GOL', 69),
@@ -5476,6 +5487,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (178, 'Cerro Porteño', 'escudos/cerro_porteno.webp', 'Paraguai', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#C8102E' WHERE id_time_real = 178;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 178;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (178, 'Manuel Roffo', 'GOL', 73),
@@ -5530,6 +5542,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (179, 'Libertad', 'escudos/libertad.webp', 'Paraguai', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#1A1A1A' WHERE id_time_real = 179;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 179;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (179, 'Rodrigo Morínigo', 'GOL', 70),
@@ -5586,6 +5599,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (180, 'LDU Quito', 'escudos/ldu_quito.webp', 'Equador', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 180;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 180;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (180, 'Gonzalo Valle', 'GOL', 72),
@@ -5640,6 +5654,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (181, 'Nacional', 'escudos/nacional_uruguai.webp', 'Uruguai', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 181;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 181;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (181, 'Ignacio Suárez', 'GOL', 68),
@@ -5694,6 +5709,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (182, 'Universidad Católica', 'escudos/universidad_catolica.webp', 'Chile', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F2F2F2' WHERE id_time_real = 182;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 182;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (182, 'Vicente Bernedo', 'GOL', 70),
@@ -5748,6 +5764,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (183, 'Barcelona de Guayaquil', 'escudos/barcelona_guayaquil.webp', 'Equador', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#FFD100' WHERE id_time_real = 183;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 183;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (183, 'José Contreras', 'GOL', 71),
@@ -5800,6 +5817,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (184, 'Junior Barranquilla', 'escudos/junior_barranquilla.webp', 'Colômbia', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#C8102E' WHERE id_time_real = 184;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 184;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (184, 'Mauro Silveira', 'GOL', 71),
@@ -5854,6 +5872,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (185, 'Universitario', 'escudos/universitario.webp', 'Peru', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '3-5-2', cor_principal = '#F2E8C9' WHERE id_time_real = 185;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 185;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (185, 'Diego Romero', 'GOL', 71),
@@ -5908,6 +5927,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (186, 'Independiente Medellín', 'escudos/independiente_medellin.webp', 'Colômbia', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#C8102E' WHERE id_time_real = 186;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 186;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (186, 'Salvador Ichazo', 'GOL', 68),
@@ -5960,6 +5980,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (187, 'Sporting Cristal', 'escudos/sporting_cristal.webp', 'Peru', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#6CB4E4' WHERE id_time_real = 187;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 187;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (187, 'Diego Enríquez', 'GOL', 71),
@@ -6016,6 +6037,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (188, 'Coquimbo Unido', 'escudos/coquimbo_unido.webp', 'Chile', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#FFD100' WHERE id_time_real = 188;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 188;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (188, 'Gonzalo Flores', 'GOL', 68),
@@ -6070,6 +6092,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (189, 'Deportes Tolima', 'escudos/deportes_tolima.webp', 'Colômbia', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '5-3-2', cor_principal = '#7A1E2C' WHERE id_time_real = 189;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 189;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (189, 'Miguel Ortega', 'GOL', 69),
@@ -6114,6 +6137,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (190, 'Independiente Santa Fe', 'escudos/independiente_santa_fe.webp', 'Colômbia', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#C8102E' WHERE id_time_real = 190;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 190;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (190, 'Andrés Mosquera Marmolejo', 'GOL', 68),
@@ -6164,6 +6188,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (191, 'Bolívar', 'escudos/bolivar.webp', 'Bolívia', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '5-3-2', cor_principal = '#6CB4E4' WHERE id_time_real = 191;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 191;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (191, 'Carlos Lampe', 'GOL', 68),
@@ -6216,6 +6241,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (192, 'Cusco', 'escudos/cusco.webp', 'Peru', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#1A1A1A' WHERE id_time_real = 192;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 192;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (192, 'Pedro Díaz', 'GOL', 69),
@@ -6268,6 +6294,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (193, 'Deportivo La Guaira', 'escudos/deportivo_la_guaira.webp', 'Venezuela', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-3-3', cor_principal = '#F28C28' WHERE id_time_real = 193;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 193;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (193, 'Cristopher Varela', 'GOL', 69),
@@ -6322,6 +6349,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (194, 'Universidad Central', 'escudos/universidad_central.webp', 'Venezuela', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '4-2-3-1', cor_principal = '#0B3D91' WHERE id_time_real = 194;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 194;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (194, 'Giancarlo Schiavone', 'GOL', 67),
@@ -6376,6 +6404,7 @@ INSERT INTO times_reais (id_time_real, nome_time, escudo, pais_origem, tipo) VAL
 (195, 'Always Ready', 'escudos/always_ready.webp', 'Bolívia', 'Clube');
 -- Esquema que melhor encaixa no elenco (ver melhorEsquemaDoElenco(), em php/includes/funcoes.php) e cor da camisa
 UPDATE times_reais SET esquema_padrao = '5-3-2', cor_principal = '#F2F2F2' WHERE id_time_real = 195;
+UPDATE times_reais SET id_liga = (SELECT id_liga FROM ligas WHERE nome_liga = 'Outros clubes') WHERE id_time_real = 195;
 
 INSERT INTO jogadores (id_time_real, nome, posicao, forca_geral) VALUES
 (195, 'Alain Baroja', 'GOL', 66),
