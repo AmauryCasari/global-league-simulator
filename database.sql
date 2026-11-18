@@ -61,7 +61,7 @@ INSERT INTO ligas (id_liga, nome_liga, imagem, ordem) VALUES
 (6, 'Ligue 1',        'liga_ligue1.webp',      5),
 (7, 'Bundesliga',     'liga_bundesliga.webp',  6),
 (8, 'Times Especiais', 'liga_especiais.webp',  8),   -- times historicos (ex.: Brasil 2002)
-(9, 'Outros clubes',   'escudo_padrao.webp',   9);   -- clubes de paises sem liga propria no jogo
+(9, 'Outros clubes',   'liga_outros.webp',     9);   -- clubes de paises sem liga propria no jogo
 
 -- ---------------------------------------------------------------------
 -- TABELA: times_reais  (FK -> ligas)
