@@ -444,7 +444,9 @@ function titularesDoMeuTime(int $idUsuario): array
 /* ---------------------------------------------------------------------
    ESQUEMAS TATICOS
    Cada esquema define as 11 vagas (posicao + coordenadas x/y em % para
-   desenhar o jogador no campo) e um ajuste de ataque/defesa.
+   desenhar o jogador no campo) e um ajuste de ataque, defesa e posse.
+   Quem ganha de um lado perde do outro, para nenhum esquema ser sempre
+   a melhor escolha (o 4-4-2 e a referencia, sem ajuste).
    --------------------------------------------------------------------- */
 const ESQUEMAS = [
     '4-4-2' => [
@@ -459,7 +461,7 @@ const ESQUEMAS = [
         ],
     ],
     '4-3-3' => [
-        'ajuste' => ['ataque' => 5, 'defesa' => -3, 'posse' => 2],
+        'ajuste' => ['ataque' => 5, 'defesa' => -4, 'posse' => 2],
         'vagas'  => [
             ['pos' => 'GOL', 'x' => 50, 'y' => 90],
             ['pos' => 'LE',  'x' => 14, 'y' => 73], ['pos' => 'ZAG', 'x' => 38, 'y' => 78],
@@ -471,7 +473,7 @@ const ESQUEMAS = [
         ],
     ],
     '4-2-3-1' => [
-        'ajuste' => ['ataque' => 3, 'defesa' => 2, 'posse' => 4],
+        'ajuste' => ['ataque' => 2, 'defesa' => -3, 'posse' => 4],
         'vagas'  => [
             ['pos' => 'GOL', 'x' => 50, 'y' => 90],
             ['pos' => 'LE',  'x' => 14, 'y' => 73], ['pos' => 'ZAG', 'x' => 38, 'y' => 78],
@@ -498,7 +500,7 @@ const ESQUEMAS = [
         ],
     ],
     '3-5-2' => [
-        'ajuste' => ['ataque' => 4, 'defesa' => -5, 'posse' => 6],
+        'ajuste' => ['ataque' => 4, 'defesa' => -6, 'posse' => 6],
         'vagas'  => [
             ['pos' => 'GOL', 'x' => 50, 'y' => 90],
             ['pos' => 'ZAG', 'x' => 30, 'y' => 73], ['pos' => 'ZAG', 'x' => 50, 'y' => 74],
@@ -510,7 +512,7 @@ const ESQUEMAS = [
         ],
     ],
     '5-3-2' => [
-        'ajuste' => ['ataque' => -5, 'defesa' => 8, 'posse' => -4],
+        'ajuste' => ['ataque' => -5, 'defesa' => 7, 'posse' => -4],
         'vagas'  => [
             ['pos' => 'GOL', 'x' => 50, 'y' => 90],
             ['pos' => 'LE',  'x' => 10, 'y' => 66], ['pos' => 'ZAG', 'x' => 30, 'y' => 74],
@@ -525,19 +527,20 @@ const ESQUEMAS = [
 
 /* ---------------------------------------------------------------------
    ESTILOS DE JOGO
-   Ajustes percentuais aplicados na forca de ataque e defesa.
+   Ajustes percentuais aplicados na forca de ataque e defesa e na posse
+   de bola (que tambem pesa nos gols: ver EFEITO_POSSE no motor.php).
    --------------------------------------------------------------------- */
 const ESTILOS = [
     'Equilibrado'   => ['ataque' => 0,  'defesa' => 0,  'posse' => 0,
                         'texto' => 'Sem exageros: nem muito ofensivo, nem muito recuado.'],
-    'Ofensivo'      => ['ataque' => 10, 'defesa' => -8, 'posse' => 4,
+    'Ofensivo'      => ['ataque' => 10, 'defesa' => -9, 'posse' => 4,
                         'texto' => 'Ataca mais e cria mais chances, mas fica exposto atrás.'],
-    'Defensivo'     => ['ataque' => -7, 'defesa' => 12, 'posse' => -6,
+    'Defensivo'     => ['ataque' => -8, 'defesa' => 10, 'posse' => -6,
                         'texto' => 'Prioriza não sofrer gols; cria menos chances.'],
     'Contra-Ataque' => ['ataque' => 5,  'defesa' => 5,  'posse' => -12,
                         'texto' => 'Cede a bola e explora os espaços deixados pelo adversário.'],
-    'Posse de Bola' => ['ataque' => 4,  'defesa' => 3,  'posse' => 12,
-                        'texto' => 'Controla o jogo com a bola no pé e cansa o adversário.'],
+    'Posse de Bola' => ['ataque' => 2,  'defesa' => -9, 'posse' => 12,
+                        'texto' => 'Controla o jogo com a bola no pé, mas fica exposto a contra-ataques.'],
 ];
 
 /* ---------------------------------------------------------------------

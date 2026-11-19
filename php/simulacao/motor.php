@@ -11,7 +11,7 @@
          - ATAQUE . PD, PE, ATA
 
    2) O esquema tatico e o estilo de jogo aplicam um ajuste percentual
-      nesses valores. Exemplo: "Ofensivo" da +10% no ataque e -8% na
+      nesses valores. Exemplo: "Ofensivo" da +10% no ataque e -9% na
       defesa. Os numeros estao em funcoes.php (ESQUEMAS e ESTILOS).
 
    3) A quantidade ESPERADA de gols de cada time (chamada de "lambda")
@@ -25,17 +25,19 @@
       - o expoente PESO (3.0) faz a diferenca de forca "pesar" mais:
         um time bem mais forte tende a marcar bem mais.
 
-   4) Com o lambda em maos, sorteamos o numero de gols usando a
+   4) A POSSE DE BOLA sai da comparacao entre os meio-campos, mais os
+      ajustes do esquema e do estilo. Quem fica mais com a bola cria mais
+      chances: cada ponto de posse acima de 50% aumenta o lambda em 1%
+      (62% de posse = +12% para um time e -12% para o outro).
+
+   5) Com o lambda em maos, sorteamos o numero de gols usando a
       DISTRIBUICAO DE POISSON, que e a distribuicao usada em estatistica
       para contar eventos raros num intervalo de tempo -- exatamente o
       caso dos gols de uma partida. Usamos o algoritmo de Knuth, que so
       precisa de multiplicacoes e de numeros aleatorios simples.
 
-   5) Depois sorteamos QUEM fez cada gol (atacantes tem mais chance),
+   6) Depois sorteamos QUEM fez cada gol (atacantes tem mais chance),
       em QUE MINUTO, e os cartoes da partida.
-
-   6) A posse de bola sai da comparacao entre os meio-campos, mais o
-      ajuste do estilo de jogo escolhido.
    ===================================================================== */
 
 require_once __DIR__ . '/../includes/funcoes.php';
@@ -47,6 +49,7 @@ const MEDIA_GOLS       = 1.20;  // gols esperados quando os times sao iguais
 const PESO_DIFERENCA   = 3.0;   // o quanto a diferenca de forca importa
 const BONUS_MANDANTE   = 1.06;  // +6% de ataque para quem joga em casa
 const MAX_GOLS         = 7;     // trava de seguranca para nao dar 15 x 0
+const EFEITO_POSSE     = 0.01;  // +1% de gols esperados por ponto de posse acima de 50%
 
 /**
  * Calcula a media de forca de um setor do time.
@@ -198,15 +201,28 @@ function simularPartida(array $timeA, array $timeB): array
     $lambdaA = MEDIA_GOLS * pow($ataqueA / max($defesaB, 1), PESO_DIFERENCA);
     $lambdaB = MEDIA_GOLS * pow($ataqueB / max($defesaA, 1), PESO_DIFERENCA);
 
+    /* ---------- 4) Posse de bola, que tambem pesa nos gols ---------- */
+    $diferencaMeio = $forcaA['meio'] - $forcaB['meio'];
+    $posseA = 50
+            + ($diferencaMeio * 1.2)                               // meio mais forte, mais bola
+            + ($ajusteA['posse'] - $ajusteB['posse'])              // estilo + esquema
+            + mt_rand(-3, 3);                                      // um pouco de acaso
+
+    $posseA = (int) round(max(25, min(75, $posseA)));
+    $posseB = 100 - $posseA;
+
+    $lambdaA *= 1 + ($posseA - 50) * EFEITO_POSSE;
+    $lambdaB *= 1 + ($posseB - 50) * EFEITO_POSSE;
+
     // trava os valores num intervalo sensato
     $lambdaA = max(0.15, min(4.5, $lambdaA));
     $lambdaB = max(0.15, min(4.5, $lambdaB));
 
-    /* ---------- 4) Sorteia os gols com Poisson ---------------------- */
+    /* ---------- 5) Sorteia os gols com Poisson ---------------------- */
     $golsA = sortearPoisson($lambdaA);
     $golsB = sortearPoisson($lambdaB);
 
-    /* ---------- 5) Monta os eventos da partida ---------------------- */
+    /* ---------- 6) Monta os eventos da partida ---------------------- */
     $eventos       = [];
     $minutosUsados = [];
 
@@ -266,16 +282,7 @@ function simularPartida(array $timeA, array $timeB): array
     usort($eventos, fn($x, $y) => $x['minuto'] <=> $y['minuto']);
     $eventos = aplicarExpulsoes($eventos, $timeA['titulares'], $timeB['titulares']);
 
-    /* ---------- 6) Posse de bola e demais estatisticas -------------- */
-    $diferencaMeio = $forcaA['meio'] - $forcaB['meio'];
-    $posseA = 50
-            + ($diferencaMeio * 1.2)                               // meio mais forte, mais bola
-            + ($ajusteA['posse'] - $ajusteB['posse'])              // estilo + esquema
-            + mt_rand(-3, 3);                                      // um pouco de acaso
-
-    $posseA = (int) round(max(25, min(75, $posseA)));
-    $posseB = 100 - $posseA;
-
+    /* ---------- 7) Demais estatisticas ------------------------------ */
     // finalizacoes: proporcionais aos gols esperados
     $finalizacoesA = max($golsA, (int) round($lambdaA * 4.5) + mt_rand(0, 4));
     $finalizacoesB = max($golsB, (int) round($lambdaB * 4.5) + mt_rand(0, 4));
