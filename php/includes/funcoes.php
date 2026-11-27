@@ -846,7 +846,7 @@ function designacaoDeMenorCusto(array $custo): array
    esquema a menos de 0,2 da melhor nota entra no empate, e o desempate
    segue a ordem dos esquemas mais comuns (4-3-3, 4-2-3-1, 4-4-2, 3-5-2, 3-4-3,
    5-3-2). Assim a defesa de 3 ou de 5 so vence quando encaixa de verdade.
-   O ajuste tatico de cada esquema (ex.: o 5-3-2 da +8% de defesa) nao entra
+   O ajuste tatico de cada esquema (ex.: o 5-3-2 da +7% de defesa) nao entra
    na conta: ele e uma escolha de estilo, nao de encaixe do elenco.
 
    @param array $elenco jogadores com id_jogador, nome, posicao, forca_geral e
@@ -1038,7 +1038,7 @@ function timeDoUsuario(int $idUsuario): ?array
  * Grava a tatica em "escalacoes" e os 11 titulares em
  * "titulares_escalacao".
  *
- * Tudo dentro de uma transacao (RNF03): ou salva a tatica E os titulares,
+ * Tudo dentro de uma transacao (RNF01): ou salva a tatica E os titulares,
  * ou nao salva nada -- nunca fica uma escalacao pela metade.
  *
  * @param array $idsTitulares lista com os ids dos jogadores titulares

@@ -292,7 +292,7 @@ function clubeParaSimular(int $idTimeReal): array
  * mesma rodada e avanca o campeonato (ou o encerra, na ultima rodada).
  *
  * Roda DENTRO da transacao de salvarSimulacao(): a partida, as moedas e
- * a rodada do campeonato sao gravadas juntas, ou nada e gravado (RNF03).
+ * a rodada do campeonato sao gravadas juntas, ou nada e gravado (RNF01).
  *
  * @param array $jogoCampeonato id_campeonato, id_jogo e rodada (vindos da sessao)
  * @return array ['rodada' => int, 'encerrado' => bool, 'posicao' => ?int, 'premio' => int]

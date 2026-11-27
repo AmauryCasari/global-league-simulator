@@ -447,7 +447,7 @@ function salvarSimulacao(
         else                                      $moedas = MOEDAS_DERROTA;
     }
 
-    /* ---- Grava tudo dentro de uma TRANSACAO (RNF03) ----------------
+    /* ---- Grava tudo dentro de uma TRANSACAO (RNF01) ----------------
        Assim, ou grava a partida E credita as moedas, ou nao faz nada.
        Isso evita o usuario ganhar moedas sem a partida ser registrada
        (ou o contrario) se der algum erro no meio do caminho. */

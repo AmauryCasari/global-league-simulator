@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         irPara('loja.php');
     }
 
-    /* ---- Compra dentro de uma TRANSACAO (RNF03) --------------------
+    /* ---- Compra dentro de uma TRANSACAO (RNF01) --------------------
        O passo importante e o UPDATE com "AND saldo_moedas >= custo":
        o proprio banco so desconta se o dinheiro estiver la, entao o saldo
        nunca fica negativo, nem com dois pedidos chegando juntos. (O duplo

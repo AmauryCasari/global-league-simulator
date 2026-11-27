@@ -12,7 +12,7 @@
      salva no banco e REDIRECIONA para partida.php?id=N.
    - Assim, se o usuario apertar F5, a pagina apenas mostra de novo o
      resultado ja salvo, sem simular outra partida nem creditar moedas
-     duas vezes (RNF03).
+     duas vezes (RNF01).
    ===================================================================== */
 
 require_once __DIR__ . '/php/includes/protege.php';

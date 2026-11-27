@@ -61,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // ---- Foto de perfil (opcional): quem nao informar fica com o avatar padrao
     $foto = validarUrlImagem($_POST['foto_perfil'] ?? '', 'cadastro.php') ?? 'avatar.webp';
 
-    /* O usuario e o elenco inicial sao gravados juntos (RNF03): sem o elenco,
+    /* O usuario e o elenco inicial sao gravados juntos (RNF01): sem o elenco,
        o usuario novo abriria o "Meu Time" com a colecao vazia e nao
        conseguiria escalar ninguem. */
     try {
@@ -82,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $banco->rollBack();
         }
         /* Se duas pessoas tentarem cadastrar o mesmo e-mail no mesmo
-           instante, a chave UNIQUE do banco barra a segunda (RNF03). */
+           instante, a chave UNIQUE do banco barra a segunda (RNF01). */
         definirAviso('Msg1', 'erro');
         irPara('cadastro.php');
     }
